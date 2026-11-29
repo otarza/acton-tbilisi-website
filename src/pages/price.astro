@@ -20,6 +20,7 @@ const p = await getPage('pricePage');
         <p class="fee__line">{p.fee.year}</p>
         <p class="fee__line fee__day">{p.fee.day}</p>
         <ul class="fee__inc">{p.fee.includes.map((x) => <li><span aria-hidden="true">✓</span> {x}</li>)}</ul>
+        {p.fee.link && <a class="fee__link" href={p.fee.link.href}>{p.fee.link.label}</a>}
       </div>
       <PriceCalc />
     </div>
@@ -68,6 +69,7 @@ const p = await getPage('pricePage');
   .fee__line { margin: 0; color: var(--color-navy); line-height: 1.6; }
   .fee__day { font-weight: 700; }
   .fee__inc { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); color: var(--color-navy); line-height: 1.55; }
+  .fee__link { margin-top: 6px; font-size: var(--text-sm); font-weight: 700; color: var(--color-navy); text-decoration: underline; text-underline-offset: 3px; }
   .pcard { padding: 18px 20px; }
   .pcard__t { font-size: var(--text-base); font-weight: 800; color: var(--color-navy); margin: 0 0 6px; line-height: 1.4; }
   .pcard__p { margin: 0; font-size: var(--text-sm); line-height: 1.65; color: var(--color-ink); }
