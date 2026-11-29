@@ -43,6 +43,5 @@ cta:
 # Homepage section "08 სტატიები" (shows the 3 newest articles).
 home:
   label: "სტატიები"
-  title: "ახალი ამბები"
-  accent: "სტუდიიდან"
+  title: "ახალი ამბები სტუდიიდან"   # no highlight (2026-11-29)
   intro: "მეგზურები და მშობლები წერენ, რა ხდება სკოლაში."
