@@ -32,8 +32,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
 </script>
 <style>
-  .hdr { position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .hdr__nav { display: flex; gap: 16px; font-weight: 800; font-size: var(--text-sm); }
+  .hdr { position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px 16px; flex-wrap: wrap; }
+  .hdr__nav { display: flex; gap: 14px; font-weight: 800; font-size: var(--text-sm); }
   .hdr__nav a { color: var(--color-navy); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
   .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { border-bottom-color: var(--color-navy); }
   .hdr__actions { display: flex; align-items: center; gap: 10px; }
