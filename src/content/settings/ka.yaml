@@ -3,11 +3,11 @@
 schoolName: ექტონის აკადემია
 schoolNameShort: ექტონის აკადემია · საბურთალო
 logoSubtitle: "საბურთალო"   # the school's name is "ექტონის აკადემია - საბურთალო" (decided by Vakho 2026-11-27)
-phone: +995 500 503 605
+phone: "+995 500 50 36 05"
 phoneHref: tel:+995500503605
 email: info@americanschool.ge
-address: საბურთალო, ვაჟა-ფშაველას გამზ. [№]
-addressPlaceholder: true
+address: "გივი კარტოზიას #10, საბურთალო"   # confirmed by Vakho 2026-11-29
+addressPlaceholder: false
 responseTime: "ვპასუხობთ 1 სამუშაო დღეში"
 bookingUrl: https://calendly.com/admin-americanschool/30min
 messengerUrl: https://m.me/AmericanSchoolTbilisi
@@ -30,12 +30,12 @@ nextExhibition:
 nav:
   - label: "ჩვენ შესახებ"
     href: "/about"
+  - label: "ფილოსოფია"
+    href: "/philosophy"
   - label: "კლუბები"
     href: "/clubs"
   - label: "ერთი დღე"
     href: "/#day"
-  - label: "ქვიზი"
-    href: "/#fit"
   - label: "ფასი"
     href: "/#price"
   - label: "კითხვები"
