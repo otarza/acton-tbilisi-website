@@ -99,7 +99,6 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
               ) : (
                 <div class="ccard__days">
                   {p.days.map((d, i) => <span class:list={['cday', { 'is-on': c.days.includes(i) }]} title={d.full}>{d.short}</span>)}
-                  <span class="meta">{p.facts.time}</span>
                 </div>
               )}
               <div class="meta">{c.ages} წელი · {p.facts.time} ({p.facts.timeNote}) · <b>{price}</b></div>
