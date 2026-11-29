@@ -29,7 +29,7 @@ to hide), `nextExhibition` (`date`, `title` → countdowns on the homepage), `na
 `seo`, `hero`, `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
 `progress` (04 portfolio sample, badges), `fit` (05 "for you / not for you" + quiz with 2 audiences × 4
 questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId` to make a video play),
-`testimonials` (07 heading), `trust` (08 cards), `price` (09: amount, `includes`, `calc` = per-school-day calculator with `ourYear`/`ourDays` and add-ons, `honest` notes, `extras`), `join` (10 steps + form text), `faqPreview`,
+`testimonials` (07 heading), `trust` (08 cards), `price` (short block: `title`, `text`, `link`, `href` → /price; keeps `id="price"`), `join` (10 steps + form text), `faqPreview`,
 `clubs` (after-school clubs section, shown right after `day`: `kicker`, `title`/`accent`/`titleAfter`, `lead`,
 `facts`, exactly 3 `photos`, interest-chip label, CTA text; the tiles themselves come from `clubs/ka/`).
 
@@ -42,6 +42,11 @@ Homepage sections can be switched off with `hidden: true` (e.g. `progress`, `vid
 
 ### `pages/ka/faq.yaml`
 `seo`, `hero`, `categories` (id → Georgian name), `cta`.
+
+Articles: optional `coverPosition` (CSS object-position, e.g. "50% 18%") keeps a face in view when the cover is cropped on cards. Settings `nav[].header: false` = footer page list only.
+
+### `pages/ka/price.yaml` — admissions & fees page (/price)
+`seo`, `hero` (`label`, `title`, `lead`), `fee` (main card: `amount`, `period`, `year`, `day`, `includes`), `calc` (per-school-day calculator: `ourYear`/`ourDays`, other school's fee/days, add-ons added to OUR yearly cost; per-day numbers are computed), `extras` / `terms` (`title` + cards with `title`, `text`), `steps` (`title`, `intro`, 4 items), `cta`. Calm editorial layout; calculator component: `src/components/price/PriceCalc.astro`.
 
 ### Editorial page: `pages/ka/philosophy.md` (/philosophy)
 Calm editorial layout (`src/components/editorial/`: EditorialHead, EditorialBody, EditorialCta; `BaseLayout calmTop`).

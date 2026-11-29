@@ -36,8 +36,9 @@ nav:
     href: "/clubs"
   - label: "ერთი დღე"
     href: "/#day"
+    header: false   # footer only (Vakho, 2026-11-29)
   - label: "ფასი"
-    href: "/#price"
+    href: "/price"
   - label: "კითხვები"
     href: "/faq"
   - label: "სტატიები"

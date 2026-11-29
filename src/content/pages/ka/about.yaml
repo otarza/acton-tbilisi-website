@@ -26,6 +26,8 @@ hero:
       href: "/articles/why-we-started"
     - label: "ექტონის აკადემიის ისტორია: 2009 წლიდან დღემდე →"
       href: "/articles/network-history"
+    - label: "ერთი დღე სკოლაში →"
+      href: "/#day"
   photo:
     id: fair-yard
     caption: "ბავშვების ბაზრობა სკოლის ეზოში — მოსწავლეები თავად გეგმავენ, ამზადებენ და ყიდიან საკუთარ პროდუქტს."

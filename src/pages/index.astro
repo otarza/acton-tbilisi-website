@@ -31,7 +31,7 @@ const show = {
   testimonials: hasQuotes && !home.testimonials.hidden,
   trust: !home.trust.hidden,
 } as Record<string, boolean>;
-const numbered = ['honest', 'studios', 'day', 'progress', 'fit', 'videos', 'testimonials', 'articles', 'trust', 'price', 'join'];
+const numbered = ['honest', 'studios', 'day', 'progress', 'fit', 'videos', 'testimonials', 'articles', 'trust', 'join'];
 const visible = numbered.filter((k) => show[k] ?? true);
 const num = (k: string) => String(visible.indexOf(k) + 1).padStart(2, '0');
 ---
@@ -49,7 +49,7 @@ const num = (k: string) => String(visible.indexOf(k) + 1).padStart(2, '0');
   {show.testimonials && <Testimonials num={num('testimonials')} />}
   <LatestArticles num={num('articles')} />
   {show.trust && <Trust num={num('trust')} />}
-  <Price num={num('price')} />
+  <Price />
   <Join num={num('join')} />
   <FaqPreview />
 </BaseLayout>

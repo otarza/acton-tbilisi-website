@@ -13,7 +13,7 @@ const { hero } = await getPage('homePage');
     <p class="hero__lead">{hero.lead}</p>
     <div class="hero__actions">
       <Button href="#join" size="lg">{hero.cta}</Button>
-      <a href="#price" class="hero__link">{hero.secondaryCta}</a>
+      <a href={hero.secondaryHref} class="hero__link">{hero.secondaryCta}</a>
     </div>
   </div>
   <div class="hero__img"><Photo id={hero.photo} loading="eager" sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1400]} /></div>

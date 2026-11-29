@@ -30,7 +30,7 @@ const search = `${a.title} ${a.description} ${a.authorName} ${a.topics.map((t) =
   data-search={search}
   data-placeholder={a.placeholder || undefined}
 >
-  <div class="acard__img">
+  <div class="acard__img" style={a.coverPosition ? `--cover-pos: ${a.coverPosition}` : undefined}>
     <Photo id={a.cover} alt="" sizes={sizes} loading={eager ? 'eager' : 'lazy'} widths={variant === 'row' ? [400] : [400, 800, 1200]} />
     {variant !== 'row' && (badge
       ? <span class="tag tag--navy acard__badge">{badge}</span>
@@ -57,6 +57,7 @@ const search = `${a.title} ${a.description} ${a.authorName} ${a.topics.map((t) =
   .acard:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); color: var(--color-ink); }
   .acard[hidden] { display: none; }
   .acard__img { position: relative; height: 220px; flex: none; }
+  .acard__img :global(img) { object-position: var(--cover-pos, 50% 50%); }
   .acard__badge { position: absolute; left: 14px; top: 14px; }
   .acard__body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .acard__t { font-size: 23px; line-height: 1.22; }
