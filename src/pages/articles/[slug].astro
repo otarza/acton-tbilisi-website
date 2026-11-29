@@ -3,6 +3,7 @@
  * ONE ARTICLE: /articles/<file name without .md>.
  * Summary box, table of contents (from the "## " headings), share buttons, author card (from the team file),
  * trial-week CTA, previous/next and 3 related articles.
+ * `layout: editorial` in the article frontmatter = calm layout like /philosophy (components/editorial/).
  */
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -11,6 +12,9 @@ import Button from '@/components/ui/Button.astro';
 import ArticleCard from '@/components/articles/ArticleCard.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
 import ShareButtons from '@/components/articles/ShareButtons.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import EditorialBody from '@/components/editorial/EditorialBody.astro';
+import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import { getPage, getPhoto, slugOf } from '@/lib/content';
 import { getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl, articleUrl, readMinutes, related, splitTitle, type Article } from '@/lib/articles';
 import { formatDateKa, genitiveFirstName } from '@/lib/georgian';
@@ -42,6 +46,21 @@ const url = new URL(articleUrl(article), Astro.site).toString();
 const minutes = readMinutes(article);
 const slug = slugOf(article.id);
 ---
+{d.layout === 'editorial' ? (
+<BaseLayout title={`${d.title} · ექტონის აკადემია`} description={d.description} ogPhoto={d.cover} type="article" calmTop>
+  <article class="wrap ed" data-placeholder={d.placeholder || undefined}>
+    <EditorialHead label={d.eyebrow ?? topics[0].label} title={d.title}>
+      <p class="ed__meta"><a href={authorUrl(d.author)}>{author.data.name}</a> · {formatDateKa(d.date)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</p>
+    </EditorialHead>
+    <figure class="ed__fig">
+      <div class="ed__img"><Photo id={d.cover} loading="eager" sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1440]} /></div>
+      {d.coverCaption && <figcaption class="ed__cap">{d.coverCaption}</figcaption>}
+    </figure>
+    <EditorialBody><Content /></EditorialBody>
+  </article>
+  <EditorialCta title={d.cta?.title ?? `${p.cta.title} ${p.cta.accent}`} text={d.cta ? d.cta.text : p.cta.text} button={d.cta?.button ?? p.cta.button} href={d.cta?.href} />
+</BaseLayout>
+) : (
 <BaseLayout title={`${d.title} · ექტონის აკადემია`} description={d.description} ogPhoto={d.cover} type="article">
   <div slot="hero" class="wrap ah" data-placeholder={d.placeholder || undefined}>
     <nav aria-label={ui.breadcrumb} class="ah__crumb"><a href="/articles">{p.hero.label}</a> <span aria-hidden="true">/</span> <a href={`/articles?topic=${topics[0].key}`}>{topics[0].label}</a></nav>
@@ -147,6 +166,7 @@ const slug = slugOf(article.id);
     </section>
   )}
 </BaseLayout>
+)}
 
 <script>
   // Highlight the table-of-contents entry for the section being read.
@@ -185,6 +205,14 @@ const slug = slugOf(article.id);
 </script>
 
 <style>
+  .ed { padding-top: 40px; padding-bottom: 88px; }
+  .ed__meta { margin: 16px 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+  .ed__meta a { color: var(--color-navy); font-weight: 700; }
+  .ed__fig { max-width: 720px; margin: 0 auto 36px; }
+  .ed__img { border-radius: var(--radius-card); overflow: hidden; }
+  .ed__img :global(img) { display: block; width: 100%; height: auto; }
+  .ed__cap { margin-top: 10px; font-size: var(--text-sm); color: var(--color-muted); }
+  @media (max-width: 860px) { .ed { padding-top: 20px; padding-bottom: 56px; } }
   .ah { padding-top: 24px; padding-bottom: 150px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; container-type: inline-size; }
   .ah__crumb { font-size: 15px; font-weight: 800; }
   .ah__h { font-size: min(clamp(40px, 5.2vw, 74px), 9.4cqi); line-height: 1.06; max-width: 980px; overflow-wrap: normal; }

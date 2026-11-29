@@ -2,16 +2,13 @@
 /** ABOUT PAGE. Copy: src/content/pages/ka/about.yaml (incl. founders list). Team: src/content/team/ka/. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
-import EditorialBody from '@/components/editorial/EditorialBody.astro';
 import EditorialCta from '@/components/editorial/EditorialCta.astro';
-import { render } from 'astro:content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import TeamExplorer from '@/components/about/TeamExplorer.astro';
 import Founders from '@/components/about/Founders.astro';
 import ConsentDemo from '@/components/about/ConsentDemo.astro';
-import { getEditorial, getPage } from '@/lib/content';
+import { getPage } from '@/lib/content';
 const p = await getPage('aboutPage');
-const { Content: Story } = await render(await getEditorial('about-story'));
 const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).join(' ');
 const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--blue' } as const;
 ---
@@ -21,8 +18,9 @@ const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--b
       <div class="stats" data-placeholder={p.hero.placeholder || undefined}>
         {p.hero.stats.map((s) => <div class="stats__c"><div class="display stats__big">{s.big}</div><span class="small">{s.text}</span></div>)}
       </div>
+      {p.hero.intro && <p class="intro">{p.hero.intro}</p>}
+      {p.hero.links.length > 0 && <ul class="ilinks">{p.hero.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
     </EditorialHead>
-    <EditorialBody><Story /></EditorialBody>
   </article>
 
   <section class="wrap sec row" style="--row-gap: 48px">
@@ -76,7 +74,10 @@ const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--b
   <EditorialCta title={p.cta.title} text={p.cta.accent} button={p.cta.button} />
 </BaseLayout>
 <style>
-  .ed { padding-top: 40px; padding-bottom: 88px; }
+  .ed { padding-top: 40px; padding-bottom: 24px; }
+  .intro { margin: 28px 0 0; line-height: 1.8; color: var(--color-ink); }
+  .ilinks { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .ilinks a { color: var(--color-navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; line-height: 1.6; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
   .stats__c { background: var(--color-bg-sky); border-left: 3px solid var(--color-blue); border-radius: 0 var(--radius-card) var(--radius-card) 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
   .stats .small { color: var(--color-navy); line-height: 1.4; }

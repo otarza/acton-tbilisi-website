@@ -19,8 +19,8 @@ export async function getSettings(lang: Lang = defaultLang) {
 
 type PageKey = 'homePage' | 'aboutPage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
 
-/** An editorial text (philosophy, history, about-story) from pages/<lang>/<name>.md, for render(). */
-export async function getEditorial(name: 'philosophy' | 'history' | 'about-story', lang: Lang = defaultLang) {
+/** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
+export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
   const entry = await getEntry('editorialPages', `${lang}/${name}`);
   if (!entry) throw new Error(`Missing src/content/pages/${lang}/${name}.md`);
   return entry;

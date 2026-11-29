@@ -43,11 +43,12 @@ Homepage sections can be switched off with `hidden: true` (e.g. `progress`, `vid
 ### `pages/ka/faq.yaml`
 `seo`, `hero`, `categories` (id → Georgian name), `cta`.
 
-### Editorial pages: `pages/ka/philosophy.md` (/philosophy), `pages/ka/history.md` (/history), `pages/ka/about-story.md` (main text of /about)
-All three share the calm editorial layout (`src/components/editorial/`: EditorialHead, EditorialBody, EditorialCta; `BaseLayout calmTop`). about-story has no frontmatter fields.
-Footer extra links: `settings → footer.links` (e.g. the history page).
+### Editorial page: `pages/ka/philosophy.md` (/philosophy)
+Calm editorial layout (`src/components/editorial/`: EditorialHead, EditorialBody, EditorialCta; `BaseLayout calmTop`).
+The same design is used by /about (top + fact cards + `hero.intro`/`hero.links`) and by articles with `layout: editorial`
+(optional `eyebrow` label and own `cta`: `title`, `text`, `button`, `href`), e.g. `network-history` and `why-we-started`.
+Footer: `settings → footer` (`headline`, optional `headlineAccent`, `about` lines, `links`, e.g. the history article).
 
-#### philosophy.md / history.md
 Frontmatter: `seo`, `label`, `title`, `cta` (`title`, `text`, `button`, `href`). Body = the page text (`##` = sections); the bullet list and a `<div class="pillars">…</div>` block (blank lines inside) are shown as calm cards. The page uses `BaseLayout calmTop` (white top, no cyan band). The homepage block linking here is `home.yaml → philosophy` (`title`, `text`, `link`).
 
 ### `pages/ka/questions.yaml` — weekly-question archive page (/questions)

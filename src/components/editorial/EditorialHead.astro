@@ -1,6 +1,6 @@
 ---
 /** Calm editorial page heading (small label + navy H1 + optional lead), centred in the 720px reading column.
- *  Used by /philosophy, /history and /about (with BaseLayout `calmTop`). Extra content (e.g. fact cards) goes in the slot. */
+ *  Used by /philosophy, /about and editorial articles (with BaseLayout `calmTop`). Extra content (e.g. fact cards) goes in the slot. */
 interface Props { label?: string; title: string; lead?: string; placeholder?: boolean }
 const { label, title, lead, placeholder } = Astro.props;
 // Long titles with a colon ("X: Y") show Y as a quieter subtitle line inside the same H1, so the heading stays compact.

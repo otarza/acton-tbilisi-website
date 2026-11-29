@@ -54,8 +54,6 @@ src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every fiel
   questions/ka/NNN.md        question of the week archive; highest number = current week (archive page: /questions)
   pages/ka/questions.yaml    weekly-question archive page copy + topic names
   pages/ka/philosophy.md     educational philosophy page /philosophy (frontmatter: SEO, heading, CTA; body = text)
-  pages/ka/history.md        Acton Academy history page /history (same format)
-  pages/ka/about-story.md    main text of /about ("რატომ შევქმენით სკოლა"), body only
   studios/ka/*.md            age groups (5–7, 8–11, 12–14)
   team/ka/*.md               guides, administration and contributors (body = bio); article authors come from here
   testimonials/ka/*.md       parent quotes (body = quote)

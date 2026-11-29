@@ -42,7 +42,7 @@ const settings = defineCollection({
     nav: z.array(z.object({ label: z.string(), href: z.string() })),
     footer: z.object({
       headline: z.string(),
-      headlineAccent: z.string(),
+      headlineAccent: z.string().default(''),
       about: z.array(z.string()),
       /** Extra links in the footer's first (school) column, e.g. the history page. */
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
@@ -181,7 +181,13 @@ const aboutPage = defineCollection({
   loader: glob({ pattern: '**/about.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string(), stats: z.array(z.object({ big: z.string(), text: z.string() })), placeholder }),
+    hero: z.object({
+      label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string(),
+      stats: z.array(z.object({ big: z.string(), text: z.string() })), placeholder,
+      /** Short intro under the fact cards, and plain links (e.g. to the full articles). */
+      intro: z.string().optional(),
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    }),
     story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })) }),
     team: sectionHeading.extend({
       groups: z.object({ guide: z.object({ label: z.string(), intro: z.string() }), admin: z.object({ label: z.string(), intro: z.string() }) }),
@@ -217,10 +223,10 @@ const faqPage = defineCollection({
   }),
 });
 
-/** Calm editorial texts in pages/<lang>/: philosophy.md (/philosophy), history.md (/history), about-story.md (main text of /about).
- *  Frontmatter = page bits (all optional for about-story), body = the text. */
+/** Calm editorial page texts in pages/<lang>/: philosophy.md (/philosophy). Frontmatter = page bits, body = the text.
+ *  (Articles can use the same design with `layout: editorial`.) */
 const editorialPages = defineCollection({
-  loader: glob({ pattern: '**/{philosophy,history,about-story}.md', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/philosophy.md', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }).optional(),
     label: z.string().optional(),
@@ -484,6 +490,12 @@ const articles = defineCollection({
     /** Minutes to read. Leave empty: it is counted from the text. */
     readMinutes: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
+    /** 'editorial' = calm layout like /philosophy (white top, 720px column, list cards, navy CTA); 'classic' = default. */
+    layout: z.enum(['classic', 'editorial']).default('classic'),
+    /** Editorial layout: small label above the title (default: the first topic). */
+    eyebrow: z.string().optional(),
+    /** Editorial layout: own CTA at the end (default: the articles page CTA). */
+    cta: z.object({ title: z.string(), text: z.string().optional(), button: z.string(), href: z.string().default('/#join') }).optional(),
     placeholder,
   }),
 });

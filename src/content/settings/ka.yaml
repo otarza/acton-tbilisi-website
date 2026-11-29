@@ -44,14 +44,14 @@ nav:
     href: "/articles"
 
 footer:
-  headline: შენი თავგადასავალი
-  headlineAccent: იწყება აქ.
+  headline: "თქვენი შვილის თავგადასავალი აქ იწყება."
+  headlineAccent: ""   # optional highlighted words after the headline (none since 2026-11-29)
   about:
     - "2025 წლიდან"
-    - IALDS-ის აკრედიტებული
+    - "Acton Academy-ის საერთაშორისო ქსელის წევრი"
   links:
     - label: "ექტონის ისტორია"
-      href: "/history"
+      href: "/articles/network-history"
 
 seo:
   title: ექტონის აკადემია · საბურთალო
