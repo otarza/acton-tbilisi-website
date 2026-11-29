@@ -21,7 +21,7 @@ const { num = '08' } = Astro.props as { num?: string };
       <Button href="/articles" variant="ghost" class="la__all">{ui.allLink}</Button>
     </div>
     <div class="la" style={`--cols: ${Math.min(latest.length, 3)}`}>
-      {latest.map((c, i) => <ArticleCard a={c} variant="grid" badge={i === 0 ? `${ui.newShort} · ${c.topics[0].label}` : undefined} />)}
+      {latest.map((c, i) => <ArticleCard a={c} variant="grid" eager badge={i === 0 ? `${ui.newShort} · ${c.topics[0].label}` : undefined} />)}
     </div>
   </section>
 )}

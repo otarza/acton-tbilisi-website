@@ -59,7 +59,7 @@ export const ui = {
       source: 'წყარო:',
       handoff: 'ამ თემაზე ადამიანი უკეთ გიპასუხებთ.',
       notFound: 'ამაზე დამტკიცებული პასუხი არ მაქვს. მისწერეთ ადამიანს, ის 1 სამუშაო დღეში გიპასუხებთ.',
-      human: 'მისწერე ადამიანს',
+      human: 'მისწერეთ ადამიანს',
     },
     faq: { all: 'ყველა', topics: 'თემები', count: (n: number, c: number) => `${n} პასუხი, ${c} თემა.`, allQuestions: (n: number) => `ყველა კითხვა (${n}) →` },
     archive: { thisWeek: 'ამ კვირას', answerToo: 'უპასუხე შენც →', seeConclusion: 'ნახე დასკვნა +', conclusion: 'ბავშვების დასკვნა', week: 'კვირა' },
