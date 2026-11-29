@@ -35,9 +35,11 @@ questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId
 Homepage sections can be switched off with `hidden: true` (e.g. `progress`, `videos`, `trust`); the visible sections are numbered 01, 02, … automatically (`src/pages/index.astro`). `honest.quoteHidden: true` hides only the quote. `day.schedule[].text` is optional.
 
 ### `pages/ka/about.yaml`
-`hero` (+ `stats`), `story.items`, `team` (group names/intros: `guide`, `admin`), `founders` (heading, `intro` with {n}/{p}, `people`: `name`, `isParent`, `inMemory`, optional `photo`),
-`accreditation.cards` (`status`: confirmed | pending | info), `safety.items`, `privacy` (`details` Q&A,
-`consentDemo` switches), `cta`.
+`hero` (+ 3 `stats` cards, `intro`, `links`, optional `photo`), `story.items` (optional `photo`), `team` (group names/intros: `guide`, `admin`), `founders` (heading, `intro` with {n}/{p}, `people`: `name`, `isParent`, `inMemory`, optional `photo`), `cta`.
+Since 2026-11-29 /about is only about who we are (founders, parents, administration). Accreditation/status and safety are answered on /faq.
+
+### `pages/ka/privacy.yaml` — photo and data rules (/privacy)
+`seo`, `hero` (`label`, `title`), `intro`, `details` (Q&A), `consentDemo` (switches + texts). Calm editorial page, linked only from the footer ("ფოტოების და მონაცემების წესი"). Keep it in sync with the forms (docs/BACKEND.md).
 
 ### `pages/ka/faq.yaml`
 `seo`, `hero`, `categories` (id → Georgian name), `cta`.

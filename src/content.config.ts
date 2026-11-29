@@ -179,16 +179,19 @@ const aboutPage = defineCollection({
       memoryLabel: z.string(),
       people: z.array(z.object({ name: z.string(), isParent: z.boolean().default(false), inMemory: z.boolean().default(false), photo: photoId.optional() })),
     }),
-    accreditation: sectionHeading.extend({
-      cards: z.array(z.object({ status: z.enum(['confirmed', 'pending', 'info']), statusLabel: z.string(), title: z.string(), text: z.string(), link: z.object({ text: z.string(), href: z.string() }).optional() })),
-    }),
-    safety: sectionHeading.extend({ intro: z.string(), items: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string() })) }),
-    privacy: sectionHeading.extend({
-      intro: z.string(),
-      details: z.array(z.object({ q: z.string(), a: z.string() })),
-      consentDemo: z.object({ title: z.string(), intro: z.string(), switches: z.array(z.object({ label: z.string(), hint: z.string(), on: z.boolean() })), noneText: z.string(), someText: z.string() }),
-    }),
     cta: z.object({ title: z.string(), accent: z.string(), button: z.string() }),
+  }),
+});
+
+/** Photo and data rules page (/privacy), calm editorial layout. Footer link "ფოტოების და მონაცემების წესი". */
+const privacyPage = defineCollection({
+  loader: glob({ pattern: '**/privacy.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string() }),
+    intro: z.string(),
+    details: z.array(z.object({ q: z.string(), a: z.string() })),
+    consentDemo: z.object({ title: z.string(), intro: z.string(), switches: z.array(z.object({ label: z.string(), hint: z.string(), on: z.boolean() })), noneText: z.string(), someText: z.string() }),
   }),
 });
 
@@ -542,4 +545,4 @@ const pricePage = defineCollection({
   }),
 });
 
-export const collections = { settings, homePage, aboutPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };
+export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };

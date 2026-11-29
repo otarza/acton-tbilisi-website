@@ -1,0 +1,27 @@
+---
+/**
+ * PHOTO AND DATA RULES (/privacy). Text: src/content/pages/ka/privacy.yaml.
+ * Calm editorial layout (white top, 720px column, no CTA). Footer link: "ფოტოების და მონაცემების წესი".
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import ConsentDemo from '@/components/about/ConsentDemo.astro';
+import { getPage } from '@/lib/content';
+const p = await getPage('privacyPage');
+---
+<BaseLayout title={p.seo.title} description={p.seo.description} calmTop>
+  <article class="wrap ed">
+    <EditorialHead label={p.hero.label} title={p.hero.title} lead={p.intro} />
+    <div class="ed__col stack" style="--stack-gap: 32px">
+      <div class="acc">
+        {p.details.map((d) => <details><summary>{d.q}</summary><p>{d.a}</p></details>)}
+      </div>
+      <ConsentDemo />
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .ed { padding-top: 40px; padding-bottom: 88px; }
+  .ed__col { max-width: 720px; margin-inline: auto; }
+  @media (max-width: 860px) { .ed { padding-top: 20px; padding-bottom: 56px; } }
+</style>

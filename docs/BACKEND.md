@@ -30,7 +30,7 @@ A consent checkbox is required.
 Club sign-up (`/clubs#join`, same `/api/lead` endpoint with `type: "club"`): chosen clubs, parent name, phone,
 child's age (5–17), our school / other school. **No child name.** Consent checkbox required. Rows go to the
 "Club signups" tab (created automatically). Votes: question number + option index only, no personal data.
-The privacy text on `/about#privacy` describes this; keep it in sync if you add fields.
+The privacy text on `/privacy` describes this; keep it in sync if you add fields.
 
 ## Setup (once, ~10 minutes)
 1. In the school's Google account create a Google Sheet, e.g. **"Acton website – forms"**.

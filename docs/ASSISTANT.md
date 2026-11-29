@@ -22,4 +22,4 @@ The research report (honesty beats AI flash) sets these requirements:
 4. Keep the human link always visible.
 Implementation sketch: a new Pages Function `functions/api/ask.ts` using **Cloudflare Workers AI** (free daily
 allowance, no extra account) or an LLM API key stored as a Cloudflare secret; the component calls it and falls
-back to the current keyword matcher on error. Update `/about#privacy` text in the same PR.
+back to the current keyword matcher on error. Update `/privacy` text in the same PR.
