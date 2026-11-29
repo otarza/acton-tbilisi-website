@@ -145,17 +145,11 @@ const homePage = defineCollection({
     clubs: z.object({
       kicker: z.string(),
       title: z.string(),
-      accent: z.string(),
-      titleAfter: z.string().optional(),
-      lead: z.string(),
-      facts: z.array(z.object({ big: z.string(), text: z.string() })),
-      photos: z.array(photoId).length(3),
-      interestLabel: z.string(),
-      allLabel: z.string(),
-      ctaTitle: z.string(),
-      ctaText: z.string(),
-      ctaAll: z.string(),
-      placeholder,
+      text: z.string(),
+      link: z.string(),
+      href: z.string().default('/clubs'),
+      /** 2–3 real club photos shown next to the text. */
+      photos: z.array(photoId).min(1).max(3),
     }),
   }),
 });
@@ -250,7 +244,7 @@ const articlesPage = defineCollection({
 });
 
 /** Club interest groups. Labels: src/content/pages/ka/clubs.yaml → categories. */
-export const CLUB_CATEGORIES = ['create', 'tech', 'think', 'move'] as const;
+export const CLUB_CATEGORIES = ['create', 'tech', 'bizsport'] as const;
 const clubsPage = defineCollection({
   loader: glob({ pattern: '**/clubs.yaml', base: './src/content/pages' }),
   schema: z.object({
@@ -263,6 +257,8 @@ const clubsPage = defineCollection({
       ageMax: z.number().int(),
       frequency: z.string(),
       time: z.string(),
+      /** Short note after the time, e.g. "გაყვანა 18:00-მდე". */
+      timeNote: z.string().default(''),
       price: z.number(),
       currency: z.string(),
       perMonth: z.string(),
@@ -276,7 +272,7 @@ const clubsPage = defineCollection({
     hero: z.object({
       kicker: z.string(),
       title: z.string(),
-      accent: z.string(),
+      accent: z.string().default(''),
       lead: z.string(),
       facts: z.array(z.object({ big: z.string(), text: z.string() })),
       photos: z.array(photoId).length(3),
@@ -285,7 +281,7 @@ const clubsPage = defineCollection({
     steps: z.array(z.object({ title: z.string(), text: z.string() })),
     list: z.object({
       title: z.string(),
-      accent: z.string(),
+      accent: z.string().default(''),
       viewCards: z.string(),
       viewWeek: z.string(),
       interest: z.string(),
@@ -300,14 +296,18 @@ const clubsPage = defineCollection({
       noResultsTitle: z.string(),
       noResultsText: z.string(),
       noResultsButton: z.string(),
-      photoSoon: z.string(),
+      /** Badge + line for clubs whose group is still being formed (status: forming). */
+      forming: z.string(),
+      formingNote: z.string(),
+      /** Under the weekly schedule; {clubs} = names of the forming clubs. */
+      formingWeek: z.string(),
       add: z.string(),
       added: z.string(),
       details: z.string(),
     }),
     join: z.object({
       title: z.string(),
-      accent: z.string(),
+      accent: z.string().default(''),
       text: z.string(),
       chosen: z.string(),
       chooseHint: z.string(),
@@ -334,7 +334,6 @@ const clubsPage = defineCollection({
       switcher: z.string(),
       breadcrumb: z.string(),
       signUp: z.string(),
-      photoSoon: z.string(),
       activities: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
       timeline: z.object({ title: z.string(), accent: z.string(), placeholder, items: z.array(z.object({ time: z.string(), title: z.string(), text: z.string() })) }),
       gains: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
@@ -377,13 +376,19 @@ const clubs = defineCollection({
     icon: z.string(),
     /** Light tile background + dark icon/text colour. Pick a pair with at least 4.5:1 contrast. */
     colors: z.object({ bg: z.string().regex(/^#[0-9A-Fa-f]{6}$/), fg: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }),
-    /** Cover photo id from photos.yaml. Without one the page shows the coloured icon tile ("ფოტო მალე"). */
+    /** Cover photo id from photos.yaml. Without one the card has no picture and the club page shows the coloured icon tile. */
     photo: photoId.optional(),
-    /** Weekdays the club meets: 0 = Monday … 4 = Friday. */
-    days: z.array(z.number().int().min(0).max(4)).min(1).max(5),
+    /** Weekdays the club meets: 0 = Monday … 4 = Friday. Empty while the group is being formed. */
+    days: z.array(z.number().int().min(0).max(4)).max(5).default([]),
+    /** Ages for this club, e.g. "5–15" or "8+" (shown with "წელი"). */
+    ages: z.string(),
+    /** active = meets on fixed days; forming = group is being formed (sign-up open, days not fixed yet). */
+    status: z.enum(['active', 'forming']).default('active'),
     activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     gains: z.array(z.string()).default([]),
     guide: z.object({ name: z.string(), bio: z.string(), photo: photoId.optional() }).optional(),
+    /** true = tagline, activities and gains (club page) are drafts still to be reviewed (outlined on previews). */
+    draftDetails: z.boolean().default(false),
     placeholder,
   }),
 });

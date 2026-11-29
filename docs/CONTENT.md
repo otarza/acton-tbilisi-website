@@ -30,8 +30,7 @@ to hide), `nextExhibition` (`date`, `title` → countdowns on the homepage), `na
 `progress` (04 portfolio sample, badges), `fit` (05 "for you / not for you" + quiz with 2 audiences × 4
 questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId` to make a video play),
 `testimonials` (07 heading), `trust` (08 cards), `price` (short block: `title`, `text`, `link`, `href` → /price; keeps `id="price"`), `join` (10 steps + form text), `faqPreview`,
-`clubs` (after-school clubs section, shown right after `day`: `kicker`, `title`/`accent`/`titleAfter`, `lead`,
-`facts`, exactly 3 `photos`, interest-chip label, CTA text; the tiles themselves come from `clubs/ka/`).
+`clubs` (compact block after `day`: `kicker`, `title`, `text`, `link`, `href` → /clubs, 1–3 `photos`; the full catalogue is only on /clubs),
 
 Homepage sections can be switched off with `hidden: true` (e.g. `progress`, `videos`, `trust`); the visible sections are numbered 01, 02, … automatically (`src/pages/index.astro`). `honest.quoteHidden: true` hides only the quote. `day.schedule[].text` is optional.
 
@@ -72,16 +71,19 @@ the school has not answered yet, shown with `placeholder: true`. Confirmed club 
 ### `clubs/ka/<slug>.md` — one after-school club per file (URL `/clubs/<slug>`)
 ```yaml
 name: "რობოტიკა"
-order: 2                     # position everywhere (homepage tiles, list, switcher)
-category: tech               # create | tech | think | move (labels in pages/ka/clubs.yaml → categories)
+order: 3                     # position everywhere (list, switcher, form)
+category: tech               # create | tech | bizsport (labels in pages/ka/clubs.yaml → categories)
 tagline: "ააწყე, დააპროგრამე, აამოძრავე"
 icon: "M6 9h12v10H6z …"      # SVG path data, 24×24, stroked line icon
 colors: { bg: "#E9FDFE", fg: "#00707A" }   # light tile + dark icon/text; check-content requires 4.5:1 contrast
-photo: clubs-gamelab         # optional photo id; without it the card shows the coloured icon tile ("ფოტო მალე")
-days: [0, 2]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
-activities:                  # "რას აკეთებენ ბავშვები" cards
+photo: clubs-gamelab         # optional photo id; without it the card has no picture (club page: coloured icon tile)
+days: [1, 3]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
+ages: "7–12"                 # shown as "7–12 წელი"
+status: active               # active | forming (group being formed: no days yet, card shows "ჯგუფი იკრიბება")
+draftDetails: true           # tagline, activities and gains still drafts (outlined on previews); placeholder = the description
+activities:                  # "რას აკეთებენ მოსწავლეები" cards
   - { title: "აწყობა", text: "…" }
-gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს ბავშვი" pills
+gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills
 guide: { name: "…", bio: "…" }   # optional; without it a placeholder guide card is shown
 placeholder: true
 ```

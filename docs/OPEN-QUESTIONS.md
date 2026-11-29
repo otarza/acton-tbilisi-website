@@ -38,7 +38,7 @@ Still placeholder (`placeholder: true`, shown as ნიმუში on previews)
 - each club's guide (name + short bio)
 - group size (max children per club)
 - trial visit rule ("can my child come once first?")
-- photos for the 6 clubs without one (robotics, literature, puppet theatre, hiking, AI and coding, table tennis)
+- photos for the 4 clubs without one (robotics, puppet theatre, programming and AI, table tennis)
 - the Google Apps Script (`google/apps-script/Code.gs`) must be redeployed for club sign-ups to reach the sheet
 
 
