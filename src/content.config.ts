@@ -69,7 +69,8 @@ const homePage = defineCollection({
     hero: z.object({
       kicker: z.string(),
       title: z.string(),
-      accent: z.string(),
+      /** Optional highlighted words after the title (none since the calm hero, 2026-11-29). */
+      accent: z.string().default(''),
       lead: z.string(),
       cta: z.string(),
       secondaryCta: z.string(),
@@ -158,7 +159,7 @@ const homePage = defineCollection({
     faqPreview: z.object({ label: z.string(), allLink: z.string() }),
     /** Homepage clubs section (after "day"). Club names, taglines and icons come from the clubs collection. */
     /** Short block linking to /philosophy (between the daily schedule/clubs and the fit check). */
-    philosophy: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/philosophy') }),
+    philosophy: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/philosophy'), photos: z.array(photoId).default([]) }),
     clubs: z.object({
       kicker: z.string(),
       title: z.string(),
@@ -187,8 +188,10 @@ const aboutPage = defineCollection({
       /** Short intro under the fact cards, and plain links (e.g. to the full articles). */
       intro: z.string().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      /** Wide photo after the intro, with a short caption. */
+      photo: z.object({ id: photoId, caption: z.string().optional() }).optional(),
     }),
-    story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })) }),
+    story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })), photo: photoId.optional() }),
     team: sectionHeading.extend({
       groups: z.object({ guide: z.object({ label: z.string(), intro: z.string() }), admin: z.object({ label: z.string(), intro: z.string() }) }),
       bioNote: z.string(),

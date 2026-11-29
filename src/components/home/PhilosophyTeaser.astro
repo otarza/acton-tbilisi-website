@@ -1,5 +1,6 @@
 ---
-/** Short, calm text block linking to /philosophy. Text: pages/ka/home.yaml → philosophy. */
+/** Short, calm text block linking to /philosophy, with an optional quiet row of photos. Text: pages/ka/home.yaml → philosophy. */
+import Photo from '@/components/ui/Photo.astro';
 import { getPage } from '@/lib/content';
 const { philosophy: p } = await getPage('homePage');
 ---
@@ -9,9 +10,17 @@ const { philosophy: p } = await getPage('homePage');
     <p class="lead phil__p">{p.text}</p>
     <a class="phil__a" href={p.href}>{p.link}</a>
   </div>
+  {p.photos.length > 0 && (
+    <div class="phil__photos">
+      {p.photos.map((id) => <div class="phil__ph"><Photo id={id} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 500px" /></div>)}
+    </div>
+  )}
 </section>
 <style>
   .phil { max-width: 740px; }
+  .phil__photos { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; }
+  .phil__ph { aspect-ratio: 3 / 2; border-radius: var(--radius-card); overflow: hidden; }
+  @media (max-width: 860px) { .phil__photos { grid-template-columns: 1fr; gap: 12px; } }
   .phil__p { max-width: none; line-height: 1.7; }
   .phil__a { font-weight: 800; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
 </style>

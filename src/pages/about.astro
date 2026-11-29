@@ -7,6 +7,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import TeamExplorer from '@/components/about/TeamExplorer.astro';
 import Founders from '@/components/about/Founders.astro';
 import ConsentDemo from '@/components/about/ConsentDemo.astro';
+import Photo from '@/components/ui/Photo.astro';
 import { getPage } from '@/lib/content';
 const p = await getPage('aboutPage');
 const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).join(' ');
@@ -21,6 +22,12 @@ const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--b
       {p.hero.intro && <p class="intro">{p.hero.intro}</p>}
       {p.hero.links.length > 0 && <ul class="ilinks">{p.hero.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
     </EditorialHead>
+    {p.hero.photo && (
+      <figure class="pfig">
+        <div class="pfig__img"><Photo id={p.hero.photo.id} sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1400]} /></div>
+        {p.hero.photo.caption && <figcaption class="pfig__cap">{p.hero.photo.caption}</figcaption>}
+      </figure>
+    )}
   </article>
 
   <section class="wrap sec row" style="--row-gap: 48px">
@@ -29,6 +36,11 @@ const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--b
       {p.story.items.map((s) => <li><span class="story__dot" aria-hidden="true"></span><div class="story__body"><b class="accent">{s.when}</b><h3 class="display h3">{s.title}</h3><p>{s.text}</p></div></li>)}
     </ol>
   </section>
+  {p.story.photo && (
+    <div class="wrap">
+      <figure class="pfig"><div class="pfig__img"><Photo id={p.story.photo} sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1400]} /></div></figure>
+    </div>
+  )}
 
   <TeamExplorer />
 
@@ -75,6 +87,9 @@ const statusTag = { confirmed: 'tag--green', pending: 'tag--gold', info: 'tag--b
 </BaseLayout>
 <style>
   .ed { padding-top: 40px; padding-bottom: 24px; }
+  .pfig { max-width: 720px; margin: 8px auto 0; }
+  .pfig__img { aspect-ratio: 3 / 2; border-radius: var(--radius-card); overflow: hidden; }
+  .pfig__cap { margin-top: 10px; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.6; }
   .intro { margin: 28px 0 0; line-height: 1.8; color: var(--color-ink); }
   .ilinks { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; }
   .ilinks a { color: var(--color-navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; line-height: 1.6; }
