@@ -1,0 +1,18 @@
+---
+/** Calm editorial page heading (small label + navy H1 + optional lead), centred in the 720px reading column.
+ *  Used by /philosophy, /history and /about (with BaseLayout `calmTop`). Extra content (e.g. fact cards) goes in the slot. */
+interface Props { label?: string; title: string; lead?: string; placeholder?: boolean }
+const { label, title, lead, placeholder } = Astro.props;
+---
+<header class="edh" data-placeholder={placeholder || undefined}>
+  {label && <p class="edh__label">{label}</p>}
+  <h1 class="display edh__h">{title}</h1>
+  {lead && <p class="edh__lead">{lead}</p>}
+  <slot />
+</header>
+<style>
+  .edh { max-width: 720px; margin-inline: auto; padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--color-line); }
+  .edh__label { font-size: var(--text-sm); font-weight: 700; color: var(--color-blue); margin: 0 0 12px; }
+  .edh__h { font-size: var(--text-h1-article); line-height: 1.18; color: var(--color-navy); margin: 0; }
+  .edh__lead { margin: 18px 0 0; line-height: 1.75; color: var(--color-ink); }
+</style>

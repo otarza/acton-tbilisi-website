@@ -1,0 +1,28 @@
+---
+/**
+ * ACTON ACADEMY HISTORY (ექტონის აკადემიის ისტორია). Text: src/content/pages/ka/history.md
+ * (frontmatter = SEO, heading, CTA; body = the page text with ## sections).
+ * Calm editorial layout (components/editorial/): white page top, 720px reading column, navy CTA.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import EditorialBody from '@/components/editorial/EditorialBody.astro';
+import EditorialCta from '@/components/editorial/EditorialCta.astro';
+import { render } from 'astro:content';
+import { getEditorial } from '@/lib/content';
+
+const entry = await getEditorial('history');
+const p = entry.data;
+const { Content } = await render(entry);
+---
+<BaseLayout title={p.seo?.title} description={p.seo?.description} calmTop>
+  <article class="wrap ed">
+    <EditorialHead label={p.label} title={p.title ?? ''} />
+    <EditorialBody><Content /></EditorialBody>
+  </article>
+  {p.cta && <EditorialCta {...p.cta} />}
+</BaseLayout>
+<style>
+  .ed { padding-top: 40px; padding-bottom: 88px; }
+  @media (max-width: 860px) { .ed { padding-top: 20px; padding-bottom: 56px; } }
+</style>

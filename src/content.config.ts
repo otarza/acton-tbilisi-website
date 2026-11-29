@@ -44,6 +44,8 @@ const settings = defineCollection({
       headline: z.string(),
       headlineAccent: z.string(),
       about: z.array(z.string()),
+      /** Extra links in the footer's first (school) column, e.g. the history page. */
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     }),
     seo: z.object({ title: z.string(), description: z.string() }),
   }),
@@ -215,15 +217,15 @@ const faqPage = defineCollection({
   }),
 });
 
-/** Educational philosophy page (/philosophy): frontmatter = page bits, body = the text. */
-const philosophyPage = defineCollection({
-  loader: glob({ pattern: '**/philosophy.md', base: './src/content/pages' }),
+/** Calm editorial texts in pages/<lang>/: philosophy.md (/philosophy), history.md (/history), about-story.md (main text of /about).
+ *  Frontmatter = page bits (all optional for about-story), body = the text. */
+const editorialPages = defineCollection({
+  loader: glob({ pattern: '**/{philosophy,history,about-story}.md', base: './src/content/pages' }),
   schema: z.object({
-    seo: z.object({ title: z.string(), description: z.string() }),
-    label: z.string(),
-    title: z.string(),
-    accent: z.string().optional(),
-    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }),
+    seo: z.object({ title: z.string(), description: z.string() }).optional(),
+    label: z.string().optional(),
+    title: z.string().optional(),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }).optional(),
   }),
 });
 
@@ -500,4 +502,4 @@ const photos = defineCollection({
   }),
 });
 
-export const collections = { settings, homePage, aboutPage, faqPage, questionsPage, philosophyPage, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };
+export const collections = { settings, homePage, aboutPage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };

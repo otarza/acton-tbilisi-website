@@ -49,6 +49,9 @@ footer:
   about:
     - "2025 წლიდან"
     - IALDS-ის აკრედიტებული
+  links:
+    - label: "ექტონის ისტორია"
+      href: "/history"
 
 seo:
   title: ექტონის აკადემია · საბურთალო

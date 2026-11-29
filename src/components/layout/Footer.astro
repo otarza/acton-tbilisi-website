@@ -8,7 +8,7 @@ const ui = t();
   <div class="wrap ftr__inner">
     <p class="display ftr__headline">{s.footer.headline} <span class="hl">{s.footer.headlineAccent}</span></p>
     <div class="grid-auto ftr__cols" style="--min: 220px; --grid-gap: 24px">
-      <div><b>{s.schoolNameShort}</b>{s.footer.about.map((l) => <><br />{l}</>)}</div>
+      <div><b>{s.schoolNameShort}</b>{s.footer.about.map((l) => <><br />{l}</>)}{s.footer.links.map((l) => <><br /><a href={l.href}>{l.label}</a></>)}</div>
       <div>
         <b>{ui.contact}</b><br />
         <a href={s.phoneHref}>{s.phone}</a><br />
