@@ -196,9 +196,9 @@ const faqPage = defineCollection({
   loader: glob({ pattern: '**/faq.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
     categories: z.record(z.string(), z.string()),
-    cta: z.object({ title: z.string(), accent: z.string(), button: z.string() }),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }),
   }),
 });
 
