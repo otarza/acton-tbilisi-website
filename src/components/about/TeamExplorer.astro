@@ -30,7 +30,17 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
     {groups.map((g, gi) => (
       <div class="stack" style="--stack-gap: 20px" data-panel={g.key} hidden={gi !== 0}>
         <p class="team__intro">{g.intro}</p>
-        {g.people.length > 0 && <div class="team__grid">
+        {g.people.length === 1 && g.people.map((p) => (
+          <article class="card bio bio--single" data-placeholder={p.data.placeholder || undefined}>
+            <span class="av av--lg" aria-hidden="true">{p.data.name.charAt(0)}</span>
+            <div class="stack" style="--stack-gap: 6px">
+              <h3 class="display h3">{p.data.name} <span class="bio__role">— {p.data.isParent ? `${p.data.role} · ${ui.parent}` : p.data.role}</span></h3>
+              <div class="bio__text"><p.Content /></div>
+              {p.data.placeholder && <span class="xs muted">{team.bioNote}</span>}
+            </div>
+          </article>
+        ))}
+        {g.people.length > 1 && <div class="team__grid">
           <div class="team__people">
             {g.people.map((p, i) => (
               <button type="button" class="person" aria-pressed={i === 0 ? 'true' : 'false'} data-person={`${g.key}-${i}`}>
@@ -78,7 +88,10 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
   .person[aria-pressed="true"] { border-color: var(--color-navy); }
   .bio { display: flex; flex-direction: column; gap: 16px; border: 2px solid var(--color-navy); }
   .bio[hidden], [data-panel][hidden] { display: none; }
-  .av--lg { width: 72px; height: 72px; font-size: 26px; background: var(--color-cyan); }
+  .av--lg { width: 72px; height: 72px; font-size: 26px; background: var(--color-navy); color: var(--color-white); }
+  .bio--single { flex-direction: row; align-items: center; gap: 20px; max-width: 760px; border-width: 0 0 0 3px; border-radius: 0 var(--radius-card) var(--radius-card) 0; background: var(--color-white); }
+  .bio__role { font-weight: 600; font-size: .75em; color: var(--color-ink); white-space: normal; }
+  .bio--single .bio__text p { margin: 0; }
   .bio :global(.tag) { background: var(--color-bg-sky); color: var(--color-navy); padding: 6px 12px; }
   @media (max-width: 860px) { .team__grid { grid-template-columns: 1fr; } .team__people { grid-template-columns: repeat(2, 1fr); } }
 </style>

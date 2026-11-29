@@ -58,7 +58,7 @@ team:
       showPeople: false   # the 6 sample guides are hidden until the real list and photos arrive (Vakho, 2026-11-29)
     admin:
       label: "ადმინისტრაცია"
-      intro: "ადამიანები, ვინც სკოლის ყოველდღიურ მართვაზე ზრუნავენ."
+      intro: "სკოლის ყოველდღიური მართვა და ოჯახებთან ურთიერთობა."
 
 # FOUNDERS (owners as of 2026-11-27, confirmed by Vakho). People only, no shares. Everyone gave consent to be listed.
 # Shown in Georgian alphabetical order. Add `photo: <id from photos.yaml>` as photos arrive.
