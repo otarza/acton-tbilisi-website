@@ -5,9 +5,9 @@
  */
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/shared/PageHero.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import Assistant from '@/components/shared/Assistant.astro';
-import CtaBand from '@/components/shared/CtaBand.astro';
 import { getLocalized, getPage, slugOf } from '@/lib/content';
 import { FAQ_CATEGORIES } from '@/content.config';
 import { t } from '@/i18n/ui';
@@ -17,10 +17,11 @@ const ui = t();
 const faqEntries = (await getLocalized('faq')).sort((a, b) => FAQ_CATEGORIES.indexOf(a.data.category) - FAQ_CATEGORIES.indexOf(b.data.category) || a.data.order - b.data.order);
 const faqs = await Promise.all(faqEntries.map(async (f) => ({ ...f, slug: slugOf(f.id), Content: (await render(f)).Content })));
 const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c));
-const catTag = { status: 'tag--red', learning: 'tag--blue', progress: 'tag--gold', daily: 'tag--teal', enrollment: 'tag--green', clubs: 'tag--blue' } as const;
 ---
-<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto="exhibition-talk">
-  <PageHero slot="hero" label={p.hero.label} title={p.hero.title} accent={p.hero.accent} after={p.hero.after} lead={`${ui.faq.count(faqs.length, cats.length)} ${p.hero.lead}`} />
+<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto="exhibition-talk" calmTop>
+  <div class="wrap fhead">
+    <EditorialHead label={p.hero.label} title={p.hero.title} lead={`${ui.faq.count(faqs.length, cats.length)} ${p.hero.lead}`} />
+  </div>
 
   <section id="faq" class="wrap sec faq" data-faq>
     <aside class="faq__side stack" style="--stack-gap: 8px">
@@ -32,14 +33,14 @@ const catTag = { status: 'tag--red', learning: 'tag--blue', progress: 'tag--gold
     <div class="acc faq__list">
       {faqs.map((f) => (
         <details id={f.slug} data-category={f.data.category} data-placeholder={f.data.placeholder || undefined}>
-          <summary><span><span class={`tag ${catTag[f.data.category]}`}>{p.categories[f.data.category]}</span><br />{f.data.question}</span></summary>
+          <summary><span><span class="ftag">{p.categories[f.data.category]}</span><br />{f.data.question}</span></summary>
           <div class="faq__a"><f.Content /></div>
         </details>
       ))}
     </div>
   </section>
 
-  <CtaBand title={p.cta.title} accent={p.cta.accent} button={p.cta.button} />
+  <EditorialCta title={p.cta.title} text={p.cta.text} button={p.cta.button} href={p.cta.href} />
 </BaseLayout>
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-faq]')) {
@@ -54,6 +55,9 @@ const catTag = { status: 'tag--red', learning: 'tag--blue', progress: 'tag--gold
   }
 </script>
 <style>
+  .fhead { padding-top: 40px; }
+  .faq { padding-top: 8px; }
+  .ftag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 8px; font-size: var(--text-xs); font-weight: 800; background: var(--color-bg-sky); color: var(--color-navy); margin-bottom: 6px; }
   .faq { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
   .faq__side { flex: 0 1 340px; position: sticky; top: 16px; }
   .faq__list { flex: 1 1 560px; min-width: 0; }
@@ -62,5 +66,5 @@ const catTag = { status: 'tag--red', learning: 'tag--blue', progress: 'tag--gold
   .faq__asst { margin-top: 16px; }
   .cat { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-sm); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 16px; cursor: pointer; }
   .cat[aria-pressed="true"] { background: var(--color-navy); color: var(--color-white); }
-  @media (max-width: 860px) { .faq__side { position: static; flex-basis: 100%; } .faq__asst { display: none; } }
+  @media (max-width: 860px) { .fhead { padding-top: 20px; } .faq__side { position: static; flex-basis: 100%; } .faq__asst { display: none; } }
 </style>
