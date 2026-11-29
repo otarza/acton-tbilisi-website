@@ -5,7 +5,8 @@
  * Without JavaScript every article is still listed.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/shared/PageHero.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import ArticleCard from '@/components/articles/ArticleCard.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
 import Newsletter from '@/components/articles/Newsletter.astro';
@@ -17,7 +18,9 @@ const p = await getPage('articlesPage');
 const ui = t().articles;
 const articles = await getArticles();
 const cards = await Promise.all(articles.map((a) => cardData(a)));
-const topics = (await getTopics()).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length }));
+const topics = (await getTopics()).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
+/** Few articles → a simple, calm 2-column list; filters return automatically when there are more. */
+const browse = cards.length > p.list.filtersFrom;
 const authorSlugs = [...new Set(cards.map((c) => c.authorSlug))];
 const authors = await Promise.all(authorSlugs.map(async (slug) => {
   const a = await getAuthor(slug);
@@ -26,18 +29,26 @@ const authors = await Promise.all(authorSlugs.map(async (slug) => {
 const [newest, ...rest] = cards;
 const PAGE = 6;
 ---
-<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto={newest?.cover}>
-  <PageHero slot="hero" label={p.hero.label} title={p.hero.title} accent={p.hero.accent} after={p.hero.after} lead={p.hero.lead} />
+<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto={newest?.cover} calmTop>
+  <div class="wrap ahead">
+    <EditorialHead label={p.hero.label} title={p.hero.title} lead={p.hero.lead} />
+  </div>
 
-  {newest && (
+  {!browse && (
+    <section class="wrap alist" aria-label={p.list.title}>
+      <div class="alist__grid">{cards.map((c, i) => <ArticleCard a={c} eager={i < 2} headingLevel={2} />)}</div>
+    </section>
+  )}
+
+  {browse && newest && (
     <section class="wrap featured" data-featured>
       <ArticleCard a={newest} variant="featured" badge={ui.new} eager headingLevel={2} />
     </section>
   )}
 
-  <section id="all" class="wrap sec stack" style="--stack-gap: 28px" data-articles data-page={PAGE} data-total={cards.length}>
+  {browse && <section id="all" class="wrap sec stack" style="--stack-gap: 28px" data-articles data-page={PAGE} data-total={cards.length}>
     <div class="row" style="justify-content: space-between; align-items: flex-end; --row-gap: 20px">
-      <h2 class="display al__h">{p.list.title} <span class="hl">{p.list.accent}</span></h2>
+      <h2 class="display al__h">{p.list.title}</h2>
       <div class="search">
         <label for="article-search" class="sr-only">{ui.search}</label>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5"></circle><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg>
@@ -79,7 +90,7 @@ const PAGE = 6;
     </div>
 
     <div class="row" style="justify-content: space-between; align-items: center; --row-gap: 16px">
-      <span class="strong-navy" aria-live="polite" data-count>{ui.total(cards.length)} · {p.list.cadence}</span>
+      <span class="strong-navy" aria-live="polite" data-count>{ui.total(cards.length)}</span>
       <button type="button" class="linkbtn" data-clear hidden>{ui.clear}</button>
     </div>
 
@@ -96,9 +107,10 @@ const PAGE = 6;
     </div>
 
     <div class="more" data-more-wrap hidden><button type="button" class="btn btn--ghost" data-more></button></div>
-  </section>
+  </section>}
 
   {p.newsletter.enabled && <Newsletter title={p.newsletter.title} accent={p.newsletter.accent} text={p.newsletter.text} success={p.newsletter.success} placeholder={p.newsletter.placeholder} />}
+  <EditorialCta title={`${p.cta.title} ${p.cta.accent}`} text={p.cta.text} button={p.cta.button} />
 </BaseLayout>
 
 <script>
@@ -184,6 +196,12 @@ const PAGE = 6;
 </script>
 
 <style>
+  .ahead { padding-top: 40px; }
+  .alist { padding-bottom: 88px; }
+  .alist__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .alist__grid :global(.acard__img) { height: auto; aspect-ratio: 3 / 2; overflow: hidden; }
+  .alist__grid :global(.acard__img img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 860px) { .ahead { padding-top: 20px; } .alist { padding-bottom: 56px; } .alist__grid { grid-template-columns: 1fr; } }
   .featured { padding-top: 56px; }
   .al__h { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }
   .search { flex: 0 1 380px; position: relative; color: var(--color-navy); }

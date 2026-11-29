@@ -1,15 +1,14 @@
 ---
-/** Homepage articles section: the newest published articles (max 3, drafts never shown here) in an equal row + topic links. Copy: src/content/pages/ka/articles.yaml → home. */
+/** Homepage articles section: the newest published articles (max 3, drafts never shown here) in an equal row (no topic links while there are few articles). Copy: src/content/pages/ka/articles.yaml → home. */
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import ArticleCard from '@/components/articles/ArticleCard.astro';
 import { getPage } from '@/lib/content';
-import { getArticles, cardData, getTopics } from '@/lib/articles';
+import { getArticles, cardData } from '@/lib/articles';
 import { t } from '@/i18n/ui';
 const { home } = await getPage('articlesPage');
 const ui = t().articles;
 const latest = await Promise.all((await getArticles()).filter((a) => !a.data.draft).slice(0, 3).map((a) => cardData(a)));
-const topics = await getTopics();
 const { num = '08' } = Astro.props as { num?: string };
 ---
 {latest.length > 0 && (
@@ -23,10 +22,6 @@ const { num = '08' } = Astro.props as { num?: string };
     </div>
     <div class="la" style={`--cols: ${Math.min(latest.length, 3)}`}>
       {latest.map((c, i) => <ArticleCard a={c} variant="grid" badge={i === 0 ? `${ui.newShort} · ${c.topics[0].label}` : undefined} />)}
-    </div>
-    <div class="row" style="--row-gap: 10px; align-items: center">
-      <b class="strong-navy" style="font-size: 15px; margin-right: 4px">{ui.topics}</b>
-      {topics.map((tp) => <a href={`/articles?topic=${tp.key}`} class={`tag ${tp.tag} la__tag`}>{tp.label}</a>)}
     </div>
   </section>
 )}
