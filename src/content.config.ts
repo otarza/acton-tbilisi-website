@@ -90,6 +90,10 @@ const homePage = defineCollection({
     studios: sectionHeading,
     day: sectionHeading.extend({
       schedule: z.array(z.object({ time: z.string(), title: z.string(), text: z.string().default('') })),
+      /** Calm cards next to the schedule that explain the rhythm of the day, plus an optional link under them. */
+      rhythm: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+      rhythmLink: z.string().optional(),
+      rhythmHref: z.string().default('/philosophy'),
     }),
     progress: sectionHeading.extend({
       sample: z.object({
@@ -523,7 +527,7 @@ const pricePage = defineCollection({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
     /** Main fee card (left) + calculator (right). */
-    fee: z.object({ amount: z.string(), period: z.string(), year: z.string(), day: z.string(), includes: z.array(z.string()) }),
+    fee: z.object({ amount: z.string(), period: z.string(), year: z.string(), day: z.string(), includes: z.array(z.string()), link: z.object({ label: z.string(), href: z.string() }).optional() }),
     calc: priceCalc,
     extras: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
     terms: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
