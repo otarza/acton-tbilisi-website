@@ -14,7 +14,8 @@ activities:
   - { title: "AI ჭკვიანურად", text: "როდის ეხმარება AI და როდის ცდება." }
 gains: ["ალგორითმული ფიქრი", "ციფრული უსაფრთხოება", "პროექტის დასრულება", "კრიტიკული შეფასება"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
-placeholder: true  # name, ages, days and status are confirmed; tagline, description, activities and gains were drafted for the design
+placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
+draftDetails: true  # tagline, activities and gains on the club page were drafted for the design: still to be reviewed
 ---
 
 პირველი პროგრამებიდან პატარა თამაშებამდე. და როგორ გამოვიყენოთ AI ჭკვიანურად, კრიტიკულად და უსაფრთხოდ.

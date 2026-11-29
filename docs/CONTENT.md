@@ -80,6 +80,7 @@ photo: clubs-gamelab         # optional photo id; without it the card has no pic
 days: [1, 3]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
 ages: "7–12"                 # shown as "7–12 წელი"
 status: active               # active | forming (group being formed: no days yet, card shows "ჯგუფი იკრიბება")
+draftDetails: true           # tagline, activities and gains still drafts (outlined on previews); placeholder = the description
 activities:                  # "რას აკეთებენ მოსწავლეები" cards
   - { title: "აწყობა", text: "…" }
 gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills

@@ -387,6 +387,8 @@ const clubs = defineCollection({
     activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     gains: z.array(z.string()).default([]),
     guide: z.object({ name: z.string(), bio: z.string(), photo: photoId.optional() }).optional(),
+    /** true = tagline, activities and gains (club page) are drafts still to be reviewed (outlined on previews). */
+    draftDetails: z.boolean().default(false),
     placeholder,
   }),
 });

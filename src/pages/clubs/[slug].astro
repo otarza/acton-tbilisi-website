@@ -47,9 +47,9 @@ const related = relatedClubs(club, all);
         <nav aria-label={ui.breadcrumb} class="crumb"><a href="/clubs">{k.breadcrumb}</a> <span aria-hidden="true">›</span> <span aria-current="page">{c.name}</span></nav>
         <span class="chero__ico"><ClubIcon d={c.icon} size={42} /></span>
         <h1 class="display chero__h1">{c.name}</h1>
-        <div class="stack" style="--stack-gap: 18px" data-placeholder={c.placeholder || undefined}>
-          <p class="chero__tag"><span>{c.tagline}</span></p>
-          <div class="lead chero__desc"><Content /></div>
+        <div class="stack" style="--stack-gap: 18px">
+          <p class="chero__tag" data-placeholder={c.draftDetails || c.placeholder || undefined}><span>{c.tagline}</span></p>
+          <div class="lead chero__desc" data-placeholder={c.placeholder || undefined}><Content /></div>
         </div>
         <div class="row" style="--row-gap: 12px; padding-top: 6px"><Button href={signUp}>{k.signUp}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
       </div>
@@ -62,7 +62,7 @@ const related = relatedClubs(club, all);
   <div class="wrap row cbody" style="--row-gap: 48px; align-items: flex-start">
     <div class="stack cmain" style="--stack-gap: 64px">
       {c.activities.length > 0 && (
-        <section class="stack" style="--stack-gap: 20px" data-placeholder={c.placeholder || undefined}>
+        <section class="stack" style="--stack-gap: 20px" data-placeholder={c.draftDetails || c.placeholder || undefined}>
           <SectionHeading title={k.activities.title} accent={k.activities.accent} after={k.activities.after} />
           <ol class="cacts" role="list">
             {c.activities.map((a, i) => <li style={clubVars(club)}><span class="display cacts__n">{pad(i + 1)}</span><b>{a.title}</b><span>{a.text}</span></li>)}
@@ -78,7 +78,7 @@ const related = relatedClubs(club, all);
       </section>
 
       {c.gains.length > 0 && (
-        <section class="stack" style="--stack-gap: 18px" data-placeholder={c.placeholder || undefined}>
+        <section class="stack" style="--stack-gap: 18px" data-placeholder={c.draftDetails || c.placeholder || undefined}>
           <SectionHeading title={k.gains.title} accent={k.gains.accent} after={k.gains.after} />
           <ul class="cgains" role="list">
             {c.gains.map((g) => <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>{g}</li>)}

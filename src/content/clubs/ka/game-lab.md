@@ -15,7 +15,8 @@ activities:
   - { title: "საკუთარი თამაში", text: "იგონებენ, ამზადებენ და ცდიან მეგობრებთან." }
 gains: ["სტრატეგია", "წაგების ატანა", "წესების შექმნა", "კრეატიულობა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
-placeholder: true  # name, ages, days and status are confirmed; tagline, description, activities and gains were drafted for the design
+placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
+draftDetails: true  # tagline, activities and gains on the club page were drafted for the design: still to be reviewed
 ---
 
 თამაშობენ სამაგიდო თამაშებს, არჩევენ, რატომ არის ერთი უფრო საინტერესო, ვიდრე მეორე, და საკუთარ თამაშს იგონებენ.
