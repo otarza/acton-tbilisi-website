@@ -35,7 +35,7 @@ const numbered = ['honest', 'studios', 'day', 'progress', 'fit', 'videos', 'test
 const visible = numbered.filter((k) => show[k] ?? true);
 const num = (k: string) => String(visible.indexOf(k) + 1).padStart(2, '0');
 ---
-<BaseLayout title={seo.title} description={seo.description} bigQmark>
+<BaseLayout title={seo.title} description={seo.description} ogPhoto="fair-focus" calmTop>
   <HomeHero slot="hero" />
   <Marquee />
   <Honest num={num('honest')} />

@@ -26,11 +26,15 @@ hero:
       href: "/articles/why-we-started"
     - label: "ექტონის აკადემიის ისტორია: 2009 წლიდან დღემდე →"
       href: "/articles/network-history"
+  photo:
+    id: fair-yard
+    caption: "ბავშვების ბაზრობა სკოლის ეზოში — მოსწავლეები თავად გეგმავენ, ამზადებენ და ყიდიან საკუთარ პროდუქტს."
 
 story:
   label: ჩვენი ისტორია
   title: "როგორ დაიწყო"
   accent: ""   # no highlight (2026-11-29)
+  photo: fair-community   # shown under the timeline
   # Real timeline from Vakho (2026-11-29).
   items:
     - when: "2012"

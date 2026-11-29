@@ -80,3 +80,33 @@
   consent: none-needed
   source: "actonacademy.org/actons-story/ (Acton Academy), provided by Vakho 2026-11-24"
   note: "published by Acton Academy on its own story page; persons shown are the founders and their now-adult children; photo credit given in the article caption"
+- id: fair-focus
+  file: fair-focus.webp
+  alt: "მოსწავლე ბავშვების ბაზრობისთვის შეკვეთას ამზადებს და პროდუქტს ქაღალდის პაკეტებში ალაგებს"
+  consent: signed
+  source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
+  note: covered by the enrolment contract photo clause; no names in file names or alt text
+- id: fair-yard
+  file: fair-yard.webp
+  alt: "ბავშვების ბაზრობა სკოლის ეზოში: მოსწავლეები დახლებთან ყიდიან, მშობლები და სტუმრები ყიდულობენ"
+  consent: signed
+  source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
+  note: covered by the enrolment contract photo clause; no names in file names or alt text
+- id: fair-community
+  file: fair-community.webp
+  alt: "მოსწავლეები ბავშვების ბაზრობაზე თავიანთ დახლთან მშობლებს ემსახურებიან"
+  consent: signed
+  source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
+  note: covered by the enrolment contract photo clause; no names in file names or alt text
+- id: fair-presentation
+  file: fair-presentation.webp
+  alt: "მოსწავლე ბავშვების ბაზრობაზე თავის ნამუშევრებს წარადგენს"
+  consent: signed
+  source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
+  note: covered by the enrolment contract photo clause; no names in file names or alt text
+- id: fair-menu
+  file: fair-menu.webp
+  alt: "მოსწავლის მიერ შექმნილი ჰოთ-დოგების მენიუ ფასებით ბავშვების ბაზრობაზე"
+  consent: signed
+  source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
+  note: covered by the enrolment contract photo clause; no names in file names or alt text

@@ -30,7 +30,7 @@ const { num = '02' } = Astro.props as { num?: string };
           <div class="studio__body stack" style="--stack-gap: 12px">
             <span class={`tag tag--${s.data.color}`}>{s.data.openEnded ? `${s.data.ageMin}+` : `${s.data.ageMin}–${s.data.ageMax}`} წელი</span>
             <h3 class="display studio__name">{s.data.name}</h3>
-            <div><s.Content /></div>
+            {s.body?.trim() && <div><s.Content /></div>}
             <ul class="grid-auto studio__points" style="--min: 160px; --grid-gap: 10px">
               {s.data.points.map((p) => <li>{p}</li>)}
             </ul>
