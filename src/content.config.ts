@@ -233,10 +233,11 @@ const articlesPage = defineCollection({
   loader: glob({ pattern: '**/articles.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
     /** Label + tag colour for every topic in ARTICLE_TOPICS. */
     topics: z.record(z.enum(ARTICLE_TOPICS), z.object({ label: z.string(), color: z.enum(['blue', 'teal', 'gold', 'red', 'green', 'navy']) })),
-    list: z.object({ title: z.string(), accent: z.string(), cadence: z.string() }),
+    /** Filters, search and sorting appear only once there are more than `filtersFrom` articles. */
+    list: z.object({ title: z.string(), filtersFrom: z.number().int().default(6) }),
     newsletter: z.object({ enabled: z.boolean(), title: z.string(), accent: z.string(), text: z.string(), success: z.string(), placeholder }),
     cta: z.object({ title: z.string(), accent: z.string(), text: z.string(), button: z.string(), secondary: z.string() }),
     home: sectionHeading.extend({ intro: z.string() }),

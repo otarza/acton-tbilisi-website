@@ -32,7 +32,7 @@ export async function getPage<C extends PageKey>(collection: C, lang: Lang = def
   return entry.data;
 }
 
-/** The slug part of an entry id: "ka/saturday-market" → "saturday-market". */
+/** The slug part of an entry id: "ka/network-history" → "network-history". */
 export const slugOf = (id: string) => id.split('/').slice(1).join('/');
 
 /* ---------- Photos ---------- */
