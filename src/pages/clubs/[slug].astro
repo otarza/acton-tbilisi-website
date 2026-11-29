@@ -26,11 +26,12 @@ const k = p.club;
 const ui = t().clubs;
 const { Content } = await render(club);
 const signUp = `/clubs?club=${clubSlug(club)}#join`;
-const dayLine = c.days.map((i) => p.days[i].full).join(', ');
+const dayLine = c.status === 'forming' ? `${p.list.forming} · ${p.list.formingNote}` : c.days.map((i) => p.days[i].full).join(', ');
+const timeLine = p.facts.timeNote ? `${p.facts.time} (${p.facts.timeNote})` : p.facts.time;
 const pad = (n: number) => String(n).padStart(2, '0');
 const related = relatedClubs(club, all);
 ---
-<BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.tagline}. ${p.facts.agesText}, ${p.facts.frequency}, ${p.facts.time}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
+<BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.ages} წელი, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
   <Fragment slot="hero">
     <div class="wrap">
       <nav class="csw" aria-label={k.switcher}>
@@ -53,7 +54,7 @@ const related = relatedClubs(club, all);
         <div class="row" style="--row-gap: 12px; padding-top: 6px"><Button href={signUp}>{k.signUp}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
       </div>
       <div class:list={['chero__cover', { 'chero__cover--icon': !c.photo }]}>
-        {c.photo ? <Photo id={c.photo} loading="eager" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" /> : <div class="chero__soon"><ClubIcon d={c.icon} size={140} stroke={1.4} /><span>{k.photoSoon}</span></div>}
+        {c.photo ? <Photo id={c.photo} loading="eager" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" /> : <div class="chero__soon"><ClubIcon d={c.icon} size={140} stroke={1.4} /></div>}
       </div>
     </section>
   </Fragment>
@@ -99,10 +100,10 @@ const related = relatedClubs(club, all);
       <div class="cfacts">
         <b class="display h3 cfacts__title">{k.factsTitle}</b>
         <dl>
-          <div><dt>{k.factLabels.ages}</dt><dd>{p.facts.agesText}</dd></div>
+          <div><dt>{k.factLabels.ages}</dt><dd>{c.ages} წელი</dd></div>
           <div><dt>{k.factLabels.frequency}</dt><dd>{p.facts.frequency}</dd></div>
-          <div><dt>{k.factLabels.time}</dt><dd>{p.facts.time}</dd></div>
-          <div data-placeholder={c.placeholder || undefined}><dt>{k.factLabels.days}</dt><dd>{dayLine}</dd></div>
+          <div><dt>{k.factLabels.time}</dt><dd>{timeLine}</dd></div>
+          <div><dt>{k.factLabels.days}</dt><dd>{dayLine}</dd></div>
           <div data-placeholder={k.groupSize.placeholder || undefined}><dt>{k.factLabels.group}</dt><dd>{k.groupSize.value}</dd></div>
           <div><dt>{k.factLabels.audience}</dt><dd>{p.facts.audience}</dd></div>
         </dl>

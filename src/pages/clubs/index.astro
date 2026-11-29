@@ -11,7 +11,6 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Photo from '@/components/ui/Photo.astro';
 import Button from '@/components/ui/Button.astro';
 import ClubIcon from '@/components/clubs/ClubIcon.astro';
-import Fact from '@/components/clubs/Fact.astro';
 import ClubSignup from '@/components/clubs/ClubSignup.astro';
 import { getLocalized, getPage, slugOf } from '@/lib/content';
 import { getClubs, clubUrl, clubSlug, clubVars, fill } from '@/lib/clubs';
@@ -28,19 +27,22 @@ const faqs = await Promise.all(
     .map(async (f) => ({ ...f, slug: slugOf(f.id), Content: (await render(f)).Content })),
 );
 const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
+const active = clubs.filter((c) => c.data.status === 'active');
+const forming = clubs.filter((c) => c.data.status === 'forming');
 ---
-<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto={p.hero.photos[0]}>
-  <section slot="hero" class="wrap row chero" style="--row-gap: 48px">
-    <div class="stack chero__text" style="--stack-gap: 18px">
-      <SectionHeading level={1} num={p.facts.time.split('–')[0]} label={p.hero.kicker} title={p.hero.title} accent={p.hero.accent} />
-      <p class="lead">{p.hero.lead}</p>
-      <div class="grid-auto" style="--min: 140px; --grid-gap: 12px">
-        {p.hero.facts.map((f) => <Fact big={f.big} text={f.text} />)}
+<BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto={p.hero.photos[0]} calmTop>
+  <section class="wrap chero">
+    <div class="chero__text">
+      <p class="chero__kicker">{p.hero.kicker}</p>
+      <h1 class="display chero__h1">{p.hero.title}{p.hero.accent && <> <span class="hl">{p.hero.accent}</span></>}</h1>
+      <p class="chero__lead">{p.hero.lead}</p>
+      <div class="chero__facts">
+        {p.hero.facts.map((f) => <div class="cfact"><b class="cfact__big">{f.big}</b><span class="cfact__t">{f.text}</span></div>)}
       </div>
-      <div class="row" style="--row-gap: 12px"><Button href="#join">{p.hero.cta}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
+      <div class="chero__actions"><Button href="#join" size="lg">{p.hero.cta}</Button><a class="chero__phone" href={p.facts.phoneHref}>{p.facts.phone}</a></div>
     </div>
     <div class="chero__photos">
-      {p.hero.photos.map((id, i) => <div class:list={['cphoto', { 'cphoto--wide': i === 0 }]}><Photo id={id} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 480px" loading={i === 0 ? 'eager' : 'lazy'} /></div>)}
+      {p.hero.photos.map((id, i) => <div class:list={['cphoto', { 'cphoto--wide': i === 0 }]}><Photo id={id} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" loading={i === 0 ? 'eager' : 'lazy'} /></div>)}
     </div>
   </section>
 
@@ -65,7 +67,7 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
         <button type="button" class="fchip" aria-pressed="true" data-filter-cat="">{p.list.all} <small>{clubs.length}</small></button>
         {cats.map((k) => <button type="button" class="fchip" aria-pressed="false" data-filter-cat={k}>{p.categories[k]} <small>{clubs.filter((c) => c.data.category === k).length}</small></button>)}
       </div>
-      <div class="row" style="--row-gap: 10px; align-items: center" data-placeholder={clubs.some((c) => c.data.placeholder) || undefined}>
+      <div class="row" style="--row-gap: 10px; align-items: center">
         <b class="cfilters__label">{p.list.day}</b>
         <button type="button" class="fchip" aria-pressed="true" data-filter-day="">{p.list.anyDay}</button>
         {p.days.map((d, i) => <button type="button" class="fchip" aria-pressed="false" data-filter-day={i} aria-label={d.full}>{d.short}</button>)}
@@ -83,18 +85,24 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
         const slug = clubSlug(club);
         return (
           <li class="ccard" style={clubVars(club)} data-club={slug} data-cat={c.category} data-days={c.days.join(',')}>
-            <div class:list={['ccard__cover', { 'ccard__cover--icon': !c.photo }]}>
-              {c.photo ? <Photo id={c.photo} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 380px" /> : <div class="ccard__soon"><ClubIcon d={c.icon} size={72} stroke={1.6} /><span>{p.list.photoSoon}</span></div>}
-              <span class="tag ccard__cat">{p.categories[c.category]}</span>
-            </div>
+            {c.photo && (
+              <div class="ccard__cover">
+                <Photo id={c.photo} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 380px" />
+              </div>
+            )}
             <div class="ccard__body stack" style="--stack-gap: 12px">
+              <span class="ccard__cat">{p.categories[c.category]}</span>
               <div class="ccard__head"><span class="cico"><ClubIcon d={c.icon} size={26} /></span><h3 class="display h3 ccard__name"><a href={clubUrl(club)}>{c.name}</a></h3></div>
               <p class="ccard__desc" data-placeholder={c.placeholder || undefined}>{firstParagraph(club.body)}</p>
-              <div class="ccard__days">
-                {p.days.map((d, i) => <span class:list={['cday', { 'is-on': c.days.includes(i) }]} title={d.full}>{d.short}</span>)}
-                <span class="meta">{p.facts.time}</span>
-              </div>
-              <div class="meta">{p.facts.agesText} · <b>{price}</b></div>
+              {c.status === 'forming' ? (
+                <div class="ccard__forming"><span class="cform">{p.list.forming}</span><span class="meta">{p.list.formingNote}</span></div>
+              ) : (
+                <div class="ccard__days">
+                  {p.days.map((d, i) => <span class:list={['cday', { 'is-on': c.days.includes(i) }]} title={d.full}>{d.short}</span>)}
+                  <span class="meta">{p.facts.time}</span>
+                </div>
+              )}
+              <div class="meta">{c.ages} წელი · {p.facts.time} ({p.facts.timeNote}) · <b>{price}</b></div>
               <div class="ccard__actions">
                 <button type="button" class="cpick" aria-pressed="false" data-pick={slug} data-add={p.list.add} data-added={p.list.added} data-js-only hidden>{p.list.add}</button>
                 <a class="ccard__more" href={clubUrl(club)}>{p.list.details}</a>
@@ -105,14 +113,14 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
       })}
     </ul>
 
-    <div class="cweek pop" data-view-panel="week" hidden data-placeholder={clubs.some((c) => c.data.placeholder) || undefined}>
+    <div class="cweek pop" data-view-panel="week" hidden>
       <div class="cweek__scroll">
         <div class="cweek__grid">
           {p.days.map((d, i) => (
             <div class="cweek__day" data-day={i}>
               <div class="cweek__head"><b>{d.full}</b><span>{p.facts.time}</span></div>
               <div class="cweek__list">
-                {clubs.filter((club) => club.data.days.includes(i)).map((club) => (
+                {active.filter((club) => club.data.days.includes(i)).map((club) => (
                   <button type="button" class="cweek__club" style={clubVars(club)} aria-pressed="false" data-pick={clubSlug(club)} data-cat={club.data.category}>
                     <ClubIcon d={club.data.icon} size={20} stroke={2.2} />{club.data.name}
                   </button>
@@ -122,7 +130,7 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
           ))}
         </div>
       </div>
-      <p class="cweek__note">{p.list.weekNote}</p>
+      <p class="cweek__note">{p.list.weekNote}{forming.length > 0 && <><br />{fill(p.list.formingWeek, { clubs: forming.map((c) => c.data.name).join(', ') })}</>}</p>
     </div>
 
     <div class="cempty pop" data-empty hidden>
@@ -187,11 +195,19 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
 </script>
 
 <style>
-  .chero { padding-top: 40px; padding-bottom: 80px; align-items: center; }
-  .chero__text { flex: 1 1 520px; container-type: inline-size; }
-  .chero__text :global(.h1) { font-size: min(var(--text-h1-home), 10cqi); line-height: var(--leading-tight); }
-  .chero__photos { flex: 1 1 400px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 190px 190px; gap: 14px; }
-  .cphoto { border-radius: 22px; overflow: hidden; border: 4px solid var(--color-white); box-shadow: 0 14px 34px rgba(11, 31, 74, .18); }
+  .chero { padding-top: 48px; padding-bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .chero__text { min-width: 0; }
+  .chero__kicker { font-size: var(--text-sm); font-weight: 700; color: var(--color-blue); margin: 0 0 14px; }
+  .chero__h1 { font-size: var(--text-h1-article); line-height: 1.18; color: var(--color-navy); margin: 0; }
+  .chero__lead { margin: 18px 0 0; line-height: 1.75; color: var(--color-ink); }
+  .chero__facts { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cfact { background: var(--color-bg-sky); border-left: 3px solid var(--color-navy); border-radius: 0 var(--radius-card) var(--radius-card) 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .cfact__big { font-size: var(--text-lg); color: var(--color-navy); line-height: 1.2; }
+  .cfact__t { font-size: var(--text-sm); color: var(--color-navy); line-height: 1.45; }
+  .chero__actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .chero__phone { font-weight: 800; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+  .chero__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 170px; gap: 14px; }
+  .cphoto { border-radius: var(--radius-card); overflow: hidden; }
   .cphoto--wide { grid-column: span 2; }
   .cphoto--wide :global(img) { object-position: center 30%; }
 
@@ -212,9 +228,9 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
   .ccard.is-chosen { border: 3px solid var(--color-navy); }
   .ccard__cover { height: 200px; position: relative; }
   .ccard__cover :global(img) { object-position: center 30%; }
-  .ccard__cover--icon { background: var(--club-bg); color: var(--club-fg); }
-  .ccard__soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: var(--text-xs); font-weight: 800; }
-  .ccard__cat { position: absolute; left: 14px; top: 14px; background: var(--color-white); color: var(--color-navy); }
+  .ccard__cat { font-size: var(--text-xs); font-weight: 800; color: var(--color-blue); }
+  .ccard__forming { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .cform { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 10px; font-size: var(--text-xs); font-weight: 800; background: var(--color-bg-sky); color: var(--color-navy); border: 1px solid var(--color-line-strong); }
   .ccard__body { padding: 24px; flex: 1; }
   .ccard__head { display: flex; align-items: center; gap: 12px; }
   .cico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--club-bg); color: var(--club-fg); }
@@ -255,8 +271,8 @@ const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
   .cfaq :global(.h2) { font-size: clamp(28px, 3vw, 40px); }
 
   @media (max-width: 860px) {
-    .chero { padding-top: 12px; padding-bottom: 40px; gap: 24px; }
-    .chero__photos { grid-template-rows: 170px 130px; gap: 10px; }
+    .chero { grid-template-columns: 1fr; padding-top: 20px; gap: 28px; }
+    .chero__photos { grid-template-rows: 190px 130px; gap: 10px; }
     .csteps { padding-top: 40px; }
     .cfilters { padding: 18px; }
     .cfilters__label { min-width: 100%; }

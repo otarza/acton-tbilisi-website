@@ -20,7 +20,7 @@ export const ui = {
     nextExhibition: 'შემდეგი გამოფენა',
     inDays: (n: number) => `${n} დღეში`,
     days: (n: number) => `${n} დღე`,
-    childAge: 'ბავშვის ასაკი',
+    childAge: 'მოსწავლის ასაკი',
     yourAnswer: 'თქვენი პასუხი',
     yourAnswerSuffix: ' (თქვენი პასუხი)',
     kidsConcluded: 'რა დაასკვნეს ბავშვებმა',
@@ -40,7 +40,7 @@ export const ui = {
     form: {
       parentName: 'მშობლის სახელი',
       phone: 'ტელეფონი',
-      childAge: 'ბავშვის ასაკი',
+      childAge: 'მოსწავლის ასაკი',
       preferredTime: 'როდის გირჩევნიათ ზარი? (არასავალდებულო)',
       submit: 'გაგზავნა',
       sending: 'იგზავნება…',

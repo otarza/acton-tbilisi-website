@@ -1,19 +1,21 @@
 ---
-name: "ხელოვნება"  # confirmed
-order: 3
+name: "ხელოვნება და კრეატიულობა"  # confirmed (Vakho, 2026-11-29)
+order: 1
 category: create
 tagline: "ფერი, ფორმა და საკუთარი სტილი"
 icon: "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z M7.5 11h.01 M10 7h.01 M15 7h.01"
 colors: { bg: "#FFF4D1", fg: "#7A5600" }
 photo: clubs-art-group
-days: [1, 3]  # which weekdays: 0 = Monday … 4 = Friday (not confirmed yet)
+days: [0, 2]  # confirmed weekdays: 0 = Monday … 4 = Friday
+ages: "5–15"  # confirmed
+status: active  # active = meets on fixed days; forming = group is being formed, days not fixed yet
 activities:
   - { title: "მასალა", text: "საღებავი, თიხა, ქაღალდი და ის, რაც ხელთ გვაქვს." }
   - { title: "დიდი ნამუშევარი", text: "ერთად ვხატავთ კედლის ნახატს, როგორიც ცისარტყელაა." }
   - { title: "გამოფენა", text: "ნამუშევრებს მშობლებს ვაჩვენებთ და ვყვებით მათზე." }
 gains: ["თავისუფალი გამოხატვა", "დაკვირვება", "ნამუშევრის წარდგენა", "ხელის მოტორიკა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
-placeholder: true  # name is confirmed; tagline, description, days, activities and gains were drafted for the design
+placeholder: true  # name, ages, days and status are confirmed; tagline, description, activities and gains were drafted for the design
 ---
 
-ხატვა, ძერწვა და კოლაჟი. ბავშვი სხვადასხვა მასალას სცდის, მეგობრების ნამუშევრებს უყურებს და თანდათან საკუთარ სტილს პოულობს.
+ხატვა, ძერწვა და კოლაჟი. მოსწავლე სხვადასხვა მასალას სცდის, მეგობრების ნამუშევრებს უყურებს და თანდათან საკუთარ სტილს პოულობს.
