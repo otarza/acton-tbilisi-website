@@ -27,7 +27,8 @@
 | --- | --- |
 | ტელეფონი, ელფოსტა, მისამართი, ზედა ზოლის განცხადება, გამოფენის თარიღი | `src/content/settings/ka.yaml` |
 | მთავარი გვერდის ნებისმიერი ტექსტი, ფასი, განრიგი | `src/content/pages/ka/home.yaml` |
-| „ჩვენ შესახებ“ გვერდი, ინვესტორები, უსაფრთხოება | `src/content/pages/ka/about.yaml` |
+| „ჩვენ შესახებ“ გვერდი (დამფუძნებლები, გუნდი, ისტორია) | `src/content/pages/ka/about.yaml` |
+| ფოტოების და მონაცემების წესი (/privacy) | `src/content/pages/ka/privacy.yaml` |
 | ხშირი კითხვები | `src/content/faq/ka/` (ერთი ფაილი = ერთი კითხვა) |
 | კვირის კითხვა | `src/content/questions/ka/` (ყველაზე დიდი ნომერი = ამ კვირის) |
 | გუნდი | `src/content/team/ka/` |

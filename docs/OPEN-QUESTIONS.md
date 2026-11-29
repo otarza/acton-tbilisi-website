@@ -5,21 +5,21 @@ unconfirmed. `npm run placeholders` shows the files; this list explains what to 
 
 | # | Question | Where it is used |
 | --- | --- | --- |
-| 1 | ~~**State authorisation (NCEQE)**~~ Answered 2026-11-25 by Vakho: the school is authorised (FAQ + about card) | `faq/ka/state-authorisation.md`, `about.yaml` accreditation card, assistant |
+| 1 | ~~**State authorisation (NCEQE)**~~ Answered 2026-11-25 by Vakho: the school is authorised (FAQ + about card) | `faq/ka/state-authorisation.md`, assistant (the /about accreditation card was removed 2026-11-29) |
 | 2 | ~~**Naming**~~ Decided 2026-11-27 by Vakho: "ექტონის აკადემია - საბურთალო" everywhere on the site. Still open: email/booking addresses on americanschool.ge, Facebook page. | `settings/ka.yaml` (logoSubtitle, email, social links), footer, testimonial #1 |
 | 3 | Prices: 1000 ₾/month confirmed? Registration fee (300 ₾?), sibling discount (10%?), annual payment discount, what's included | `home.yaml` price, `faq/ka/price*.md`, `extra-costs.md`, `payment.md` |
 | 4 | Price comparison numbers (other schools) — keep, source, or remove? | `home.yaml` price.comparison |
 | 5 | Daily schedule (hours confirmed 2026-11-25: 09:00–15:30, FAQ) | `home.yaml` day, `faq/ka/hours.md` |
-| 6 | Studio group sizes, ratios and descriptions (names and ages confirmed 2026-11-25: Spark 5–7, Elementary 8–11, Middle 12–14, LaunchPad 15+ in special cases) | `studios/ka/*.md`, `about.yaml` stats/safety |
+| 6 | Studio group sizes, ratios and descriptions (names and ages confirmed 2026-11-25: Spark 5–7, Elementary 8–11, Middle 12–14, LaunchPad 15+ in special cases) | `studios/ka/*.md`, `about.yaml` stats |
 | 7 | Address (street number) | `settings/ka.yaml` |
 | 8 | Open-day and next exhibition dates | `settings/ka.yaml` announcement, nextExhibition |
 | 9 | Team: names, roles, bios approved by each person; founders/investors list public? | `team/ka/*.md`, `about.yaml` investors |
 | 10 | Parent quotes: real wording + each parent's approval | `testimonials/ka/*.md` (`approved: true`) |
 | 11 | ~~Photo consent for the 6 current photos~~ Answered 2026-11-21: the enrolment contract covers public photo use | `photos.yaml` |
 | 12 | Story timeline dates | `about.yaml` story |
-| 13 | Safety claims (card entry, first aid, background checks…) | `about.yaml` safety |
-| 14 | Data retention + privacy text, contact email for data requests | `about.yaml` privacy |
-| 15 | IALDS certificate PDF to link | `public/docs/`, `about.yaml` accreditation link |
+| 13 | Safety claims (card entry, first aid, background checks…) | hidden homepage `trust` block (the /about safety section was removed 2026-11-29) |
+| 14 | Data retention + privacy text, contact email for data requests | `privacy.yaml` (/privacy) |
+| 15 | IALDS certificate PDF to link | `public/docs/` (the /about accreditation card with the link was removed 2026-11-29) |
 | 16 | Videos: real clips + YouTube ids | `home.yaml` videos |
 | 17 | Weekly question archive: real questions/conclusions, or start fresh from №1 | `questions/ka/` |
 | 18 | Real logo file (SVG) | `src/components/ui/Logo.astro`, `public/favicon.svg` |

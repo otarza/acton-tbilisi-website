@@ -48,7 +48,8 @@ Before finishing any task: `npm run check && npm run build`.
 src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every field)
   settings/ka.yaml           phone, email, address, nav, announcement bar, next exhibition date
   pages/ka/home.yaml         every homepage section's text, in page order
-  pages/ka/about.yaml        about page text, founders list (people only), safety, privacy
+  pages/ka/about.yaml        about page text (who we are), founders list (people only)
+  pages/ka/privacy.yaml      photo and data rules page /privacy (footer link)
   pages/ka/faq.yaml          FAQ page text + category names
   faq/ka/*.md                one file per FAQ question (body = answer)
   questions/ka/NNN.md        question of the week archive; highest number = current week (archive page: /questions)
@@ -65,7 +66,7 @@ src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every fiel
   photos.yaml                photo register: id, file, alt, consent
 src/assets/photos/           photo files (referenced by id, never by path)
 src/content.config.ts        the content schema (field names + types). Change docs/CONTENT.md with it.
-src/pages/                   routes: index, about, price, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
+src/pages/                   routes: index, about, privacy, price, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
 src/components/              home/, about/, articles/, clubs/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
 src/lib/articles.ts          article helpers: reading time, author lookup, related articles
 src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs
