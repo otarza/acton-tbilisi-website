@@ -19,10 +19,10 @@ export async function getSettings(lang: Lang = defaultLang) {
 
 type PageKey = 'homePage' | 'aboutPage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
 
-/** The philosophy page entry (frontmatter + markdown body), for render(). */
-export async function getPhilosophy(lang: Lang = defaultLang) {
-  const entry = await getEntry('philosophyPage', `${lang}/philosophy`);
-  if (!entry) throw new Error(`Missing src/content/pages/${lang}/philosophy.md`);
+/** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
+export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
+  const entry = await getEntry('editorialPages', `${lang}/${name}`);
+  if (!entry) throw new Error(`Missing src/content/pages/${lang}/${name}.md`);
   return entry;
 }
 export async function getPage<C extends PageKey>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>['data']> {

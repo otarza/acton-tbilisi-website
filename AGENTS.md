@@ -64,7 +64,7 @@ src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every fiel
   photos.yaml                photo register: id, file, alt, consent
 src/assets/photos/           photo files (referenced by id, never by path)
 src/content.config.ts        the content schema (field names + types). Change docs/CONTENT.md with it.
-src/pages/                   routes: index, about, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
+src/pages/                   routes: index, about, faq, questions, philosophy, history, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
 src/components/              home/, about/, articles/, clubs/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
 src/lib/articles.ts          article helpers: reading time, author lookup, related articles
 src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs

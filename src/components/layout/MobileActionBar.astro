@@ -36,7 +36,7 @@ const ui = t();
   @media (max-width: 860px) {
     .mab { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 8px; align-items: center; background: var(--color-white); border-top: 1px solid var(--color-line); box-shadow: 0 -8px 24px rgba(11,31,74,.12); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
   }
-  .mab__book { flex: 1; }
+  .mab__book { flex: 1; white-space: nowrap; padding-inline: 12px; }
   .mab__icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
   .mab__icon--blue { background: var(--color-blue); }
   .mab__icon--green { background: var(--color-green); }
