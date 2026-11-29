@@ -43,6 +43,8 @@ Homepage sections can be switched off with `hidden: true` (e.g. `progress`, `vid
 ### `pages/ka/faq.yaml`
 `seo`, `hero`, `categories` (id → Georgian name), `cta`.
 
+Articles: optional `coverPosition` (CSS object-position, e.g. "50% 18%") keeps a face in view when the cover is cropped on cards. Settings `nav[].header: false` = footer page list only.
+
 ### `pages/ka/price.yaml` — admissions & fees page (/price)
 `seo`, `hero` (`label`, `title`, `lead`), `fee` (main card: `amount`, `period`, `year`, `day`, `includes`), `calc` (per-school-day calculator: `ourYear`/`ourDays`, other school's fee/days, add-ons added to OUR yearly cost; per-day numbers are computed), `extras` / `terms` (`title` + cards with `title`, `text`), `steps` (`title`, `intro`, 4 items), `cta`. Calm editorial layout; calculator component: `src/components/price/PriceCalc.astro`.
 

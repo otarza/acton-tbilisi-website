@@ -39,7 +39,8 @@ const settings = defineCollection({
       .object({ enabled: z.boolean(), text: z.string(), linkText: z.string(), href: z.string(), placeholder })
       .optional(),
     nextExhibition: z.object({ date: z.coerce.date(), title: z.string(), placeholder }),
-    nav: z.array(z.object({ label: z.string(), href: z.string() })),
+    /** `header: false` = only in the footer page list, not in the top menu. */
+    nav: z.array(z.object({ label: z.string(), href: z.string(), header: z.boolean().default(true) })),
     footer: z.object({
       headline: z.string(),
       headlineAccent: z.string().default(''),
@@ -465,6 +466,8 @@ const articles = defineCollection({
     topics: z.array(z.enum(ARTICLE_TOPICS)).min(1).max(3),
     cover: photoId,
     coverCaption: z.string().optional(),
+    /** Optional crop focus for the cover on cards (CSS object-position), e.g. "50% 18%" to keep a face in view. */
+    coverPosition: z.string().optional(),
     /** "Short version, if you have 30 seconds": 1–4 bullet points shown above the text. */
     summary: z.array(z.string()).max(4).default([]),
     /** Minutes to read. Leave empty: it is counted from the text. */

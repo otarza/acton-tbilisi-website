@@ -5,6 +5,7 @@ date: 2026-11-24
 author: vakho-megrelishvili   # file name in src/content/team/ka/
 topics: [acton, parents]
 cover: studio-girl
+coverPosition: "50% 18%"   # keep the face in view on cards
 draft: false
 # Final text by Vakho (2026-11-29), word for word. Calm editorial layout (like /philosophy).
 layout: editorial
