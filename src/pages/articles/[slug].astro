@@ -209,8 +209,8 @@ const slug = slugOf(article.id);
   .ed__meta { margin: 16px 0 0; font-size: var(--text-sm); color: var(--color-muted); }
   .ed__meta a { color: var(--color-navy); font-weight: 700; }
   .ed__fig { max-width: 720px; margin: 0 auto 36px; }
-  .ed__img { border-radius: var(--radius-card); overflow: hidden; }
-  .ed__img :global(img) { display: block; width: 100%; height: auto; }
+  .ed__img { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 3 / 2; }
+  .ed__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
   .ed__cap { margin-top: 10px; font-size: var(--text-sm); color: var(--color-muted); }
   @media (max-width: 860px) { .ed { padding-top: 20px; padding-bottom: 56px; } }
   .ah { padding-top: 24px; padding-bottom: 150px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; container-type: inline-size; }
