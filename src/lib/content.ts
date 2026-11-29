@@ -17,7 +17,7 @@ export async function getSettings(lang: Lang = defaultLang) {
   return entry.data;
 }
 
-type PageKey = 'homePage' | 'aboutPage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
+type PageKey = 'homePage' | 'aboutPage' | 'pricePage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
 
 /** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
 export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
@@ -26,7 +26,7 @@ export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang)
   return entry;
 }
 export async function getPage<C extends PageKey>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>['data']> {
-  const name = { homePage: 'home', aboutPage: 'about', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' }[collection];
+  const name = { homePage: 'home', aboutPage: 'about', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' }[collection];
   const entry = (await getEntry(collection as PageKey, `${lang}/${name}`)) as CollectionEntry<C> | undefined;
   if (!entry) throw new Error(`Missing src/content/pages/${lang}/${name}.yaml`);
   return entry.data;

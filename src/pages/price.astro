@@ -1,0 +1,85 @@
+---
+/** ADMISSIONS & FEES PAGE (/price), calm editorial style. Copy and numbers: src/content/pages/ka/price.yaml.
+ *  Calculator: components/price/PriceCalc.astro. The homepage only has a short price block linking here. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EditorialHead from '@/components/editorial/EditorialHead.astro';
+import EditorialCta from '@/components/editorial/EditorialCta.astro';
+import PriceCalc from '@/components/price/PriceCalc.astro';
+import { getPage } from '@/lib/content';
+const p = await getPage('pricePage');
+---
+<BaseLayout title={p.seo.title} description={p.seo.description} calmTop>
+  <article class="wrap ed">
+    <EditorialHead label={p.hero.label} title={p.hero.title} lead={p.hero.lead} />
+  </article>
+
+  <section class="wrap pp" aria-label={p.hero.label}>
+    <div class="pp__fee">
+      <div class="fee">
+        <p class="fee__amount"><span class="display fee__big">{p.fee.amount}</span> <span class="fee__per">{p.fee.period}</span></p>
+        <p class="fee__line">{p.fee.year}</p>
+        <p class="fee__line fee__day">{p.fee.day}</p>
+        <ul class="fee__inc">{p.fee.includes.map((x) => <li><span aria-hidden="true">✓</span> {x}</li>)}</ul>
+      </div>
+      <PriceCalc />
+    </div>
+  </section>
+
+  <section class="wrap pp">
+    <h2 class="display pp__h">{p.extras.title}</h2>
+    <div class="pp__grid pp__grid--2">
+      {p.extras.items.map((x) => <div class="pcard"><h3 class="pcard__t">{x.title}</h3><p class="pcard__p">{x.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap pp">
+    <h2 class="display pp__h">{p.terms.title}</h2>
+    <div class="pp__grid pp__grid--3">
+      {p.terms.items.map((x) => <div class="pcard"><h3 class="pcard__t">{x.title}</h3><p class="pcard__p">{x.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap pp pp--last">
+    <h2 class="display pp__h">{p.steps.title}</h2>
+    <p class="pp__intro">{p.steps.intro}</p>
+    <ol class="steps">
+      {p.steps.items.map((x, i) => <li class="pcard steps__i"><span class="steps__n" aria-hidden="true">{i + 1}</span><div><h3 class="pcard__t">{x.title}</h3><p class="pcard__p">{x.text}</p></div></li>)}
+    </ol>
+  </section>
+
+  <EditorialCta title={p.cta.title} text={p.cta.text} button={p.cta.button} href={p.cta.href} />
+</BaseLayout>
+<style>
+  .ed { padding-top: 40px; padding-bottom: 8px; }
+  .pp { max-width: 1008px; padding-bottom: 56px; }
+  .pp--last { padding-bottom: 88px; }
+  .pp__h { font-size: var(--text-h3); line-height: 1.35; color: var(--color-navy); margin: 0 0 20px; }
+  .pp__intro { margin: -8px 0 16px; color: var(--color-ink); }
+  .pp__fee { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .pp__grid { display: grid; gap: 16px; }
+  .pp__grid--2 { grid-template-columns: 1fr 1fr; }
+  .pp__grid--3 { grid-template-columns: repeat(3, 1fr); }
+  /* Calm cards: soft background + thin navy line on the left (like /about and the article cards). */
+  .fee, .pcard { background: var(--color-bg-sky); border-left: 3px solid var(--color-navy); border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+  .fee { padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .fee__amount { margin: 0; color: var(--color-navy); }
+  .fee__big { font-size: var(--text-h1-article); line-height: 1.1; }
+  .fee__per { font-weight: 700; }
+  .fee__line { margin: 0; color: var(--color-navy); line-height: 1.6; }
+  .fee__day { font-weight: 700; }
+  .fee__inc { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); color: var(--color-navy); line-height: 1.55; }
+  .pcard { padding: 18px 20px; }
+  .pcard__t { font-size: var(--text-base); font-weight: 800; color: var(--color-navy); margin: 0 0 6px; line-height: 1.4; }
+  .pcard__p { margin: 0; font-size: var(--text-sm); line-height: 1.65; color: var(--color-ink); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .steps__i { display: flex; gap: 14px; align-items: flex-start; }
+  .steps__n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--color-navy); color: var(--color-white); font-weight: 800; display: grid; place-items: center; font-size: var(--text-sm); }
+  .pp__fee :global(.calc) { border-radius: var(--radius-card); }
+  @media (max-width: 860px) {
+    .ed { padding-top: 20px; }
+    .pp { padding-bottom: 40px; }
+    .pp--last { padding-bottom: 56px; }
+    .pp__fee, .pp__grid--2, .pp__grid--3, .steps { grid-template-columns: 1fr; }
+    .fee { padding: 22px; }
+  }
+</style>

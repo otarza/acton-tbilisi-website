@@ -74,6 +74,7 @@ const homePage = defineCollection({
       lead: z.string(),
       cta: z.string(),
       secondaryCta: z.string(),
+      secondaryHref: z.string().default('/price'),
       photo: photoId,
       placeholder,
     }),
@@ -125,32 +126,8 @@ const homePage = defineCollection({
     trust: sectionHeading.extend({
       cards: z.array(z.object({ kind: z.enum(['accreditation', 'team', 'safety']), title: z.string(), big: z.string().optional(), text: z.string(), href: z.string() })),
     }),
-    /** Price section. Per-day numbers are computed from `calc` (yearly fee ÷ school days), not typed in. */
-    price: sectionHeading.extend({
-      amount: z.string(),
-      period: z.string(),
-      includes: z.array(z.string()),
-      calc: z.object({
-        title: z.string(),
-        intro: z.string(),
-        ourYear: z.number(),          // our yearly tuition, GEL
-        ourDays: z.number(),          // our school days per year
-        perDayLabel: z.string(),      // "{n}" = our price per school day
-        otherFee: z.string(),         // input label: other school's yearly fee
-        otherDays: z.string(),        // input label: other school's school days
-        otherDaysDefault: z.number(),
-        otherDaysHint: z.string(),
-        addonsTitle: z.string(),
-        addons: z.array(z.object({ label: z.string(), yearly: z.number() })),  // added to OUR yearly cost when ticked
-        resultOther: z.string(),
-        resultOurs: z.string(),
-        moreDays: z.string(),         // "{n}" = how many more school days we have
-        empty: z.string(),
-        note: z.string(),
-      }),
-      honest: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
-      extras: z.array(z.object({ label: z.string(), value: z.string() })),
-    }),
+    /** Short price block (full page: /price, pages/<lang>/price.yaml). Keeps id="price" so old /#price links still land here. */
+    price: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/price') }),
     join: sectionHeading.extend({
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
       formTitle: z.string(),
@@ -517,4 +494,39 @@ const photos = defineCollection({
   }),
 });
 
-export const collections = { settings, homePage, aboutPage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };
+/* ---------- Admissions & fees page (/price): pages/<lang>/price.yaml ---------- */
+/** Per-day calculator. Per-day numbers are computed (yearly fee ÷ school days), not typed in. */
+const priceCalc = z.object({
+  title: z.string(),
+  intro: z.string(),
+  ourYear: z.number(),          // our yearly tuition, GEL
+  ourDays: z.number(),          // our school days per year
+  otherFee: z.string(),         // input label: other school's yearly fee
+  otherDays: z.string(),        // input label: other school's school days
+  otherDaysDefault: z.number(),
+  otherDaysHint: z.string(),
+  addonsTitle: z.string(),
+  addons: z.array(z.object({ label: z.string(), yearly: z.number() })),  // added to OUR yearly cost when ticked
+  resultOther: z.string(),
+  resultOurs: z.string(),
+  moreDays: z.string(),         // "{n}" = how many more school days we have
+  empty: z.string(),
+  note: z.string(),
+});
+
+const pricePage = defineCollection({
+  loader: glob({ pattern: '**/price.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
+    /** Main fee card (left) + calculator (right). */
+    fee: z.object({ amount: z.string(), period: z.string(), year: z.string(), day: z.string(), includes: z.array(z.string()) }),
+    calc: priceCalc,
+    extras: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    terms: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    steps: z.object({ title: z.string(), intro: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }),
+  }),
+});
+
+export const collections = { settings, homePage, aboutPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };

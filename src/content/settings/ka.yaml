@@ -37,7 +37,7 @@ nav:
   - label: "ერთი დღე"
     href: "/#day"
   - label: "ფასი"
-    href: "/#price"
+    href: "/price"
   - label: "კითხვები"
     href: "/faq"
   - label: "სტატიები"
