@@ -29,8 +29,8 @@ hero:
 
 story:
   label: ჩვენი ისტორია
-  title: როგორ
-  accent: დაიწყო
+  title: "როგორ დაიწყო"
+  accent: ""   # no highlight (2026-11-29)
   # Real timeline from Vakho (2026-11-29).
   items:
     - when: "2012"
