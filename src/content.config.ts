@@ -29,7 +29,6 @@ const settings = defineCollection({
     email: z.string(),
     address: z.string(),
     addressPlaceholder: placeholder,
-    responseTime: z.string(),
     bookingUrl: z.string(),
     messengerUrl: z.string(),
     whatsappUrl: z.string(),
@@ -136,7 +135,6 @@ const homePage = defineCollection({
     join: sectionHeading.extend({
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
       formTitle: z.string(),
-      formNote: z.string(),
     }),
     faqPreview: z.object({ label: z.string(), allLink: z.string() }),
     /** Homepage clubs section (after "day"). Club names, taglines and icons come from the clubs collection. */

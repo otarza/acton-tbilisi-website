@@ -21,7 +21,7 @@ otherwise break YAML (`title: "ფასი: 1000 ₾"`).
 ## Collections
 
 ### `settings/ka.yaml` — site-wide
-School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, `responseTime`, links (`bookingUrl` =
+School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, links (`bookingUrl` =
 Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`), `announcement` (top bar; `enabled`
 to hide), `nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
 
