@@ -30,11 +30,11 @@ const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c
       {cats.map((c) => <button type="button" class="cat" aria-pressed="false" data-cat={c}><span>{p.categories[c] ?? c}</span><span>{faqs.filter((f) => f.data.category === c).length}</span></button>)}
       <div class="faq__asst"><Assistant /></div>
     </aside>
-    <div class="acc faq__list">
+    <div class="acc acc--smooth faq__list">
       {faqs.map((f) => (
         <details name="faq" id={f.slug} data-category={f.data.category} data-placeholder={f.data.placeholder || undefined}>
           <summary><span><span class="ftag">{p.categories[f.data.category]}</span><br />{f.data.question}</span></summary>
-          <div class="faq__body"><div class="faq__a"><f.Content /></div></div>
+          <div class="acc__body"><div class="faq__a"><f.Content /></div></div>
         </details>
       ))}
     </div>
@@ -43,87 +43,16 @@ const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c
   <EditorialCta title={p.cta.title} text={p.cta.text} button={p.cta.button} href={p.cta.href} />
 </BaseLayout>
 <script>
+  import { smoothAccordion } from '@/lib/accordion';
   for (const root of document.querySelectorAll<HTMLElement>('[data-faq]')) {
     const btns = root.querySelectorAll<HTMLElement>('[data-cat]');
     btns.forEach((b) => b.addEventListener('click', () => {
       btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       root.querySelectorAll<HTMLElement>('[data-category]').forEach((d) => (d.hidden = b.dataset.cat !== 'all' && d.dataset.category !== b.dataset.cat));
     }));
-    // One question open at a time. Without JS, name="faq" does this natively; here we drop the name, because
-    // the browser would close the other question instantly and there would be nothing left to animate.
-    const items = [...root.querySelectorAll<HTMLDetailsElement>('.faq__list > details')];
-    items.forEach((d) => d.removeAttribute('name'));
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const running = new Map<HTMLDetailsElement, Animation>();
-    const EDGE = 12; // same gap as scroll-margin-top in global.css
-    let current: HTMLDetailsElement | null = null;
-    let pin: { el: HTMLDetailsElement; min: number } | null = null;
-
-    // The page never scrolls on its own, with one exception: when a long answer above closes, the clicked
-    // question stops at the top edge of the screen instead of sliding out of view.
-    const holdPin = () => {
-      if (!pin) return;
-      const gap = pin.el.getBoundingClientRect().top - pin.min;
-      if (gap < -0.5) window.scrollBy({ top: gap, behavior: 'instant' });
-    };
-    const tick = () => { holdPin(); if (running.size) requestAnimationFrame(tick); };
-    // If the visitor scrolls during the animation, don't fight them.
-    for (const type of ['wheel', 'touchmove']) window.addEventListener(type, () => { pin = null; }, { passive: true });
-
-    const settle = (d: HTMLDetailsElement, isOpen: boolean) => {
-      d.open = isOpen;
-      delete d.dataset.closing;
-      delete d.dataset.moving;
-      running.get(d)?.cancel();
-      running.delete(d);
-      if (!running.size) { holdPin(); pin = null; document.documentElement.style.overflowAnchor = ''; }
-    };
-    const slide = (d: HTMLDetailsElement, toOpen: boolean) => {
-      const body = d.querySelector<HTMLElement>('.faq__body');
-      if (!body || calm.matches) { settle(d, toOpen); return; }
-      const from = d.open ? body.getBoundingClientRect().height : 0; // mid-animation height if clicked again
-      const fromOpacity = d.open ? getComputedStyle(body).opacity : '0';
-      running.get(d)?.cancel();
-      d.open = true;
-      d.dataset.moving = '';
-      if (toOpen) delete d.dataset.closing; else d.dataset.closing = '';
-      const to = toOpen ? body.getBoundingClientRect().height : 0;
-      // The browser's own scroll anchoring would also move the page.
-      document.documentElement.style.overflowAnchor = 'none';
-      const anim = body.animate(
-        [{ height: `${from}px`, opacity: fromOpacity }, { height: `${to}px`, opacity: toOpen ? 1 : 0 }],
-        { duration: 340, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' },
-      );
-      anim.onfinish = () => settle(d, toOpen);
-      if (!running.size) requestAnimationFrame(tick);
-      running.set(d, anim);
-    };
-
-    items.forEach((d) => {
-      d.querySelector('summary')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        const toOpen = !d.open || 'closing' in d.dataset;
-        pin = toOpen ? { el: d, min: Math.min(EDGE, d.getBoundingClientRect().top) } : null;
-        current = toOpen ? d : null;
-        if (toOpen) items.forEach((x) => { if (x !== d && x.open && !('closing' in x.dataset)) slide(x, false); });
-        slide(d, toOpen);
-      });
-      // Opened by the browser itself (e.g. find in page): close the others.
-      d.addEventListener('toggle', () => {
-        if (!d.open || d === current || running.has(d)) return;
-        current = d;
-        items.forEach((x) => { if (x !== d && x.open) settle(x, false); });
-      });
-    });
+    const accordion = smoothAccordion(root.querySelector<HTMLElement>('.faq__list')!);
     // Open the question linked from the assistant (/faq#slug)
-    const open = () => {
-      const el = location.hash && items.find((d) => d.id === location.hash.slice(1));
-      if (!el || (el.open && !('closing' in el.dataset))) return;
-      pin = null;
-      current = el;
-      items.forEach((x) => { if (x.open || x === el) settle(x, x === el); });
-      el.scrollIntoView({ behavior: 'instant' });
-    };
+    const open = () => accordion.show(location.hash.slice(1));
     open(); window.addEventListener('hashchange', open);
   }
 </script>
@@ -135,17 +64,7 @@ const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c
   .faq__side { flex: 0 1 340px; position: sticky; top: 16px; }
   .faq__list { flex: 1 1 560px; min-width: 0; }
   .faq__list details[hidden] { display: none; }
-  /* Spacing sits inside the animated box, so nothing snaps when the animation starts or ends. */
-  .faq__list .faq__body { display: flow-root; margin-top: 0; }
-  .faq__list [data-moving] .faq__body { overflow: hidden; }
   .faq__a { padding-top: 14px; max-width: 720px; }
-  /* Plus sign whose vertical line shrinks into a minus. */
-  .faq__list summary::after {
-    content: ""; flex: none; width: 14px; height: 14px; margin-top: 4px;
-    background: linear-gradient(var(--color-blue), var(--color-blue)) center / 14px 3px no-repeat, linear-gradient(var(--color-blue), var(--color-blue)) center / 3px 14px no-repeat;
-    transition: background-size .34s cubic-bezier(.4, 0, .2, 1);
-  }
-  .faq__list details[open]:not([data-closing]) summary::after { content: ""; background-size: 14px 3px, 3px 0; }
   .faq__asst { margin-top: 16px; }
   .cat { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-sm); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 16px; cursor: pointer; }
   .cat[aria-pressed="true"] { background: var(--color-navy); color: var(--color-white); }

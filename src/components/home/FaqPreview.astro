@@ -14,14 +14,19 @@ const ui = t();
 <section class="wrap faqp">
   <div style="flex: 1 1 520px">
     <SectionLabel num="?" text={faqPreview.label} />
-    <div class="acc" style="margin-top: 16px">
-      {shown.map((f) => <details data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div><f.Content /></div></details>)}
+    <div class="acc acc--smooth" style="margin-top: 16px" data-home-faq>
+      {shown.map((f) => <details name="home-faq" data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div class="acc__body"><div class="faqp__a"><f.Content /></div></div></details>)}
     </div>
     <Button href="/faq" variant="soft" class="faqp__all">{ui.faq.allQuestions(all.length)}</Button>
   </div>
   <div style="flex: 1 1 400px; min-width: 0"><Assistant /></div>
 </section>
+<script>
+  import { smoothAccordion } from '@/lib/accordion';
+  document.querySelectorAll<HTMLElement>('[data-home-faq]').forEach((list) => smoothAccordion(list));
+</script>
 <style>
   .faqp { padding-bottom: var(--section-y); display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .faqp__a { padding-top: 10px; }
   .faqp :global(.faqp__all) { margin-top: 20px; }
 </style>
