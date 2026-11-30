@@ -9,9 +9,9 @@ days: [2, 4]  # confirmed weekdays: 0 = Monday … 4 = Friday
 ages: "8+"  # confirmed
 status: active  # active = meets on fixed days; forming = group is being formed, days not fixed yet
 activities:
-  - { title: "ტექნიკა", text: "დარტყმა, მიწოდება, ფეხების მუშაობა." }
-  - { title: "წყვილები", text: "ვთამაშობთ სხვადასხვა პარტნიორთან." }
-  - { title: "ტურნირი", text: "თვის ბოლოს მეგობრული შეჯიბრი." }
+  - { title: "ტექნიკა", text: "დარტყმა, მიწოდება, ფეხების მუშაობა" }
+  - { title: "წყვილები", text: "ვთამაშობთ სხვადასხვა პარტნიორთან" }
+  - { title: "ტურნირი", text: "თვის ბოლოს მეგობრული შეჯიბრი" }
 gains: ["რეაქცია", "ფოკუსი", "პატიოსანი თამაში", "ფიზიკური აქტივობა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29

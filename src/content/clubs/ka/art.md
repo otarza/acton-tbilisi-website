@@ -10,9 +10,9 @@ days: [0, 2]  # confirmed weekdays: 0 = Monday … 4 = Friday
 ages: "5–15"  # confirmed
 status: active  # active = meets on fixed days; forming = group is being formed, days not fixed yet
 activities:
-  - { title: "მასალა", text: "საღებავი, თიხა, ქაღალდი და ის, რაც ხელთ გვაქვს." }
-  - { title: "დიდი ნამუშევარი", text: "ერთად ვხატავთ კედლის ნახატს, როგორიც ცისარტყელაა." }
-  - { title: "გამოფენა", text: "ნამუშევრებს მშობლებს ვაჩვენებთ და ვყვებით მათზე." }
+  - { title: "მასალა", text: "საღებავი, თიხა, ქაღალდი და ის, რაც ხელთ გვაქვს" }
+  - { title: "დიდი ნამუშევარი", text: "ერთად ვხატავთ კედლის ნახატს, როგორიც ცისარტყელაა" }
+  - { title: "გამოფენა", text: "ნამუშევრებს მშობლებს ვაჩვენებთ და ვყვებით მათზე" }
 gains: ["თავისუფალი გამოხატვა", "დაკვირვება", "ნამუშევრის წარდგენა", "ხელის მოტორიკა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29

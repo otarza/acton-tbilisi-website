@@ -9,9 +9,9 @@ days: []  # not fixed yet: set the weekdays once the group is formed
 ages: "13–17"  # confirmed
 status: forming  # active = meets on fixed days; forming = group is being formed, days not fixed yet
 activities:
-  - { title: "პირველი კოდი", text: "ტექსტური კოდი, ნაბიჯ-ნაბიჯ." }
-  - { title: "პროექტი", text: "თამაში, ანიმაცია ან პატარა აპლიკაცია." }
-  - { title: "AI ჭკვიანურად", text: "როდის ეხმარება AI და როდის ცდება." }
+  - { title: "პირველი კოდი", text: "ტექსტური კოდი, ნაბიჯ-ნაბიჯ" }
+  - { title: "პროექტი", text: "თამაში, ანიმაცია ან პატარა აპლიკაცია" }
+  - { title: "AI ჭკვიანურად", text: "როდის ეხმარება AI და როდის ცდება" }
 gains: ["ალგორითმული ფიქრი", "ციფრული უსაფრთხოება", "პროექტის დასრულება", "კრიტიკული შეფასება"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
