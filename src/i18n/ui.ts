@@ -41,6 +41,8 @@ export const ui = {
       parentName: 'მშობლის სახელი',
       phone: 'ტელეფონი',
       childAge: 'მოსწავლის ასაკი',
+      agePlaceholder: 'აირჩიეთ ასაკი',
+      ageSuffix: 'წლის',
       preferredTime: 'როდის გირჩევნიათ ზარი? (არასავალდებულო)',
       submit: 'გაგზავნა',
       sending: 'იგზავნება…',
