@@ -56,5 +56,10 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 Interactive components use a small inline `<script>`; each finds its root by a `data-*` attribute.
 
 ## Replacing the logo
-Put the real logo SVG in `src/assets/` and swap the inline SVG in `src/components/ui/Logo.astro` and
-`public/favicon.svg`. Keep the shield white on cyan and navy text.
+Put the real logo SVG in `src/assets/` and swap the inline SVG in `src/components/ui/Logo.astro`.
+Keep the shield white on cyan and navy text.
+
+## Replacing the favicon
+Replace these files in `public/` (same names, e.g. from favicon.io): `favicon.ico`, `favicon-16x16.png`,
+`favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`.
+Keep the school name in `public/site.webmanifest`. The links are in `src/layouts/BaseLayout.astro`.
