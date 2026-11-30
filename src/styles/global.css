@@ -145,6 +145,18 @@ a.tag:hover { text-decoration: underline; }
 .acc summary::after { content: "+"; color: var(--color-blue); font-size: 22px; line-height: 1; }
 .acc details[open] summary::after { content: "−"; }
 .acc details > :not(summary) { margin-top: 10px; }
+/* Smooth version, one question open at a time (src/lib/accordion.ts). Put the space above the answer on an element
+   inside .acc__body, so nothing snaps when the animation starts or ends. */
+.acc--smooth details > .acc__body { display: flow-root; margin-top: 0; }
+.acc--smooth [data-moving] > .acc__body { overflow: hidden; }
+/* Plus sign whose vertical line shrinks into a minus. */
+.acc--smooth summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; margin-top: 4px;
+  background: linear-gradient(var(--color-blue), var(--color-blue)) center / 14px 3px no-repeat, linear-gradient(var(--color-blue), var(--color-blue)) center / 3px 14px no-repeat;
+  transition: background-size .34s cubic-bezier(.4, 0, .2, 1);
+}
+.acc--smooth details[open] summary::after { content: ""; }
+.acc--smooth details[open]:not([data-closing]) summary::after { background-size: 14px 3px, 3px 0; }
 
 /* Animation helper */
 .pop { animation: pop .35s ease-out; }

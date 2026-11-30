@@ -41,7 +41,7 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 `.card` + `--sky --outline --float --dashed --glass` (glass = on navy); `.bar` progress; `.av` avatar; `.tag` + colour; `.badge` dashed circle;
 `.choice` (pill toggle using `aria-pressed`/`aria-selected`), `.chip` (big answer pill), `.opt` (quiz answer),
 `.fchip` (filter chip with a count), `.seg` (segmented sort control), `.meta` (small grey date/author line);
-`.acc` accordion around `<details>`; `.prose` for Markdown.
+`.acc` accordion around `<details>` (`.acc--smooth` + `src/lib/accordion.ts` = animated, one question open at a time); `.prose` for Markdown.
 
 ## Components
 | Folder | Components |

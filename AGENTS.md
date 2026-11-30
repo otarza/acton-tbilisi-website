@@ -69,6 +69,7 @@ src/content.config.ts        the content schema (field names + types). Change do
 src/pages/                   routes: index, about, privacy, price, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
 src/components/              home/, about/, articles/, clubs/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
 src/lib/articles.ts          article helpers: reading time, author lookup, related articles
+src/lib/accordion.ts         animated FAQ accordion, one question open at a time (/faq and the homepage)
 src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs
 src/styles/tokens.css        design tokens (colours, type, spacing)
 src/i18n/ui.ts               interface strings
