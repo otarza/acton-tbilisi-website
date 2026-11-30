@@ -101,7 +101,7 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
                   {p.days.map((d, i) => <span class:list={['cday', { 'is-on': c.days.includes(i) }]} title={d.full}>{d.short}</span>)}
                 </div>
               )}
-              <div class="meta">{c.ages} წელი · {p.facts.time} ({p.facts.timeNote}) · <b>{price}</b></div>
+              <div class="meta">{c.ages} წელი · {p.facts.time}{p.facts.timeNote && ` (${p.facts.timeNote})`} · <b>{price}</b></div>
               <div class="ccard__actions">
                 <button type="button" class="cpick" aria-pressed="false" data-pick={slug} data-add={p.list.add} data-added={p.list.added} data-js-only hidden>{p.list.add}</button>
                 <a class="ccard__more" href={clubUrl(club)}>{p.list.details}</a>
