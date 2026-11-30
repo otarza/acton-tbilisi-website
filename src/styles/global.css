@@ -55,6 +55,14 @@ a.tag:hover { text-decoration: underline; }
 .qmark-band { position: relative; overflow: hidden; }
 /* Calm page top (no cyan band, no big "?"), for editorial pages like /philosophy. */
 .top--calm { background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+/* Homepage on desktop (same breakpoint as the desktop menu): top bar + header + hero fill one screen.
+   The hero takes whatever height is left; on short screens it grows so nothing is cut off. */
+@media (min-width: 961px) {
+  .first-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  .first-screen > .top { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .first-screen > .top > .wrap { width: 100%; }
+  .first-screen > .top > .hero { flex: 1 0 auto; padding-top: 32px; padding-bottom: 32px; }
+}
 .qmark { position: absolute; font-weight: var(--weight-display); color: var(--color-qmark); line-height: 1; pointer-events: none; user-select: none; font-size: clamp(340px, 46vw, 560px); right: -20px; top: clamp(-140px, -9vw, -40px); }
 .qmark--big { font-size: clamp(340px, 52vw, 720px); right: -40px; top: clamp(-160px, -10vw, -40px); }
 .qmark-band > :not(.qmark) { position: relative; }
