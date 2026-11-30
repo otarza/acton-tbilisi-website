@@ -86,6 +86,7 @@ founders:
     - name: "დავით ცერცვაძე"
     - name: "ნიკა ციცქიშვილი"
     - name: "ალექსანდრე ქსოვრელი"
+      photo: "founder-aleksandre-ksovreli"
     - name: "ირაკლი ჭრელაშვილი"
       photo: "founder-irakli-chrelashvili"
     - name: "ზურაბ ბუხნიკაშვილი"
@@ -95,6 +96,7 @@ founders:
       photo: "founder-nugzar-ksovreli"
       isParent: true
     - name: "ლაშა ადიკაშვილი"
+      photo: "founder-lasha-adikashvili"
       isParent: true
     - name: "ნოდარ ჩინჩალაძე"
       photo: "founder-nodar-chinchaladze"
@@ -109,6 +111,7 @@ founders:
     - name: "გიორგი გვენეტაძე"
       photo: "founder-giorgi-gvenetadze"
     - name: "მალხაზ ჭანია"
+      photo: "founder-malkhaz-chania"
     - name: "მარი ფურცხვანიძე"
       photo: "founder-mari-purtskhvanidze"
     - name: "თამარ შავიშვილი"

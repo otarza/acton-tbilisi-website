@@ -154,9 +154,9 @@
   consent: none-needed
   source: "Sent by Vakho, 2026-11-30"
   note: adult founder, own photo supplied for the founders block
-- id: founder-levan-khimshiashvili
-  file: levan-khimshiashvili.webp
-  alt: "პორტრეტი: ლევან ხიმშიაშვილი"
+- id: founder-lasha-adikashvili
+  file: lasha-adikashvili.webp
+  alt: "პორტრეტი: ლაშა ადიკაშვილი"
   consent: none-needed
   source: "Sent by Vakho, 2026-11-30"
   note: adult founder, own photo supplied for the founders block
@@ -181,6 +181,24 @@
 - id: founder-otar-zakalashvili
   file: otar-zakalashvili.webp
   alt: "პორტრეტი: ოთარ ზაკალაშვილი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-11-30"
+  note: adult founder, own photo supplied for the founders block
+- id: founder-aleksandre-ksovreli
+  file: aleksandre-ksovreli.webp
+  alt: "პორტრეტი: ალექსანდრე ქსოვრელი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-11-30"
+  note: adult founder, own photo supplied for the founders block
+- id: founder-levan-khimshiashvili
+  file: levan-khimshiashvili.webp
+  alt: "პორტრეტი: ლევან ხიმშიაშვილი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-11-30"
+  note: adult founder, own photo supplied for the founders block
+- id: founder-malkhaz-chania
+  file: malkhaz-chania.webp
+  alt: "პორტრეტი: მალხაზ ჭანია"
   consent: none-needed
   source: "Sent by Vakho, 2026-11-30"
   note: adult founder, own photo supplied for the founders block
