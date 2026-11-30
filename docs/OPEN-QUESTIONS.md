@@ -22,7 +22,7 @@ unconfirmed. `npm run placeholders` shows the files; this list explains what to 
 | 15 | IALDS certificate PDF to link | `public/docs/` (the /about accreditation card with the link was removed 2026-11-29) |
 | 16 | Videos: real clips + YouTube ids | `home.yaml` videos |
 | 17 | Weekly question archive: real questions/conclusions, or start fresh from №1 | `questions/ka/` |
-| 18 | Real logo file (SVG) | `src/components/ui/Logo.astro`, `public/favicon.svg` |
+| 18 | Real logo file (SVG) | `src/components/ui/Logo.astro` |
 | 19 | Production domain | `astro.config.mjs`, `public/robots.txt` |
 | 20 | Articles: all 8 sample articles (titles, texts, dates) are from the design. Replace with real ones or delete | `articles/ka/` |
 | 21 | Which team members write articles, and their author bios (currently `placeholder: true`) | `team/ka/` |
