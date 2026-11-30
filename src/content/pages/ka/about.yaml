@@ -61,7 +61,7 @@ team:
       intro: "სკოლის ყოველდღიური მართვა და ოჯახებთან ურთიერთობა."
 
 # FOUNDERS (owners as of 2026-11-27, confirmed by Vakho). People only, no shares. Everyone gave consent to be listed.
-# Shown in Georgian alphabetical order. Add `photo: <id from photos.yaml>` as photos arrive.
+# Shown in Georgian alphabetical order. `photo: <id from photos.yaml>` where a photo exists (founder-<name> ids); others show the initial.
 founders:
   label: "დამფუძნებლები"
   title: "სკოლის დამფუძნებლები"
@@ -74,9 +74,12 @@ founders:
       inMemory: true
     - name: "ავთანდილ შავიშვილი"
     - name: "დავით ფანჯაკიძე"
+      photo: "founder-davit-panjakidze"
     - name: "თამთა ნარტყოშვილი"
+      photo: "founder-tamta-nartyoshvili"
       isParent: true
     - name: "ოთარ ზაკალაშვილი"
+      photo: "founder-otar-zakalashvili"
       isParent: true
     - name: "თამარ თვალიაშვილი"
       isParent: true
@@ -84,22 +87,30 @@ founders:
     - name: "ნიკა ციცქიშვილი"
     - name: "ალექსანდრე ქსოვრელი"
     - name: "ირაკლი ჭრელაშვილი"
+      photo: "founder-irakli-chrelashvili"
     - name: "ზურაბ ბუხნიკაშვილი"
+      photo: "founder-zurab-bukhnikashvili"
     - name: "ლევან აგლაძე"
     - name: "ნუგზარ ქსოვრელი"
+      photo: "founder-nugzar-ksovreli"
       isParent: true
     - name: "ლაშა ადიკაშვილი"
       isParent: true
     - name: "ნოდარ ჩინჩალაძე"
+      photo: "founder-nodar-chinchaladze"
     - name: "რევაზ ზაკალაშვილი"
     - name: "თამარ მინდაძე"
     - name: "ლევან ხიმშიაშვილი"
+      photo: "founder-levan-khimshiashvili"
     - name: "გიორგი ახობაძე"
+      photo: "founder-giorgi-akhobadze"
     - name: "იოსებ ქურდაძე"
       isParent: true
     - name: "გიორგი გვენეტაძე"
+      photo: "founder-giorgi-gvenetadze"
     - name: "მალხაზ ჭანია"
     - name: "მარი ფურცხვანიძე"
+      photo: "founder-mari-purtskhvanidze"
     - name: "თამარ შავიშვილი"
       isParent: true
     - name: "თამარ ნუცუბიძე"
@@ -113,6 +124,7 @@ founders:
     - name: "ნანა ქალდანი"
       isParent: true
     - name: "ვახტანგ მეგრელიშვილი"
+      photo: "founder-vakhtang-megrelishvili"
       isParent: true
 
 cta:
