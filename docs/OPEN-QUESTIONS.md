@@ -45,5 +45,5 @@ Still placeholder (`placeholder: true`, shown as ნიმუში on previews)
 ## Confirmed by Vakho (2026-11-25)
 - The FAQ (`src/content/faq/ka/`, 20 answers) is the school's own text.
 - Trial period: up to two weeks, free if the child does not stay (replaces "free trial week").
-- Response time: within 1 working day (replaces "within 1 hour").
+- Response time: no promise on the site (the "within 1 working day" text was removed 2026-11-30).
 - State authorisation: the school is authorised.

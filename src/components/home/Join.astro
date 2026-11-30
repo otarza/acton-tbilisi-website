@@ -14,16 +14,16 @@ const { num = '11' } = Astro.props as { num?: string };
         {join.steps.map((s, i) => <li><b>{String(i + 1).padStart(2, '0')} · {s.title}</b> {s.text}</li>)}
       </ol>
     </div>
-    <div style="flex: 1 1 360px; min-width: 0"><LeadForm title={join.formTitle} note={join.formNote} source="home-join" /></div>
+    <div style="flex: 1 1 360px; min-width: 0"><LeadForm title={join.formTitle} source="home-join" /></div>
   </div>
 </section>
 <style>
   .join-wrap { padding: 0 var(--gutter) var(--section-y); }
   .join { max-width: var(--wrap); margin: 0 auto; background: var(--color-navy); border-radius: var(--radius-box); padding: 64px 48px; display: flex; flex-wrap: wrap; gap: 40px; }
-  .join__h { margin: 0; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.08; color: var(--color-white); }
+  .join__h { margin: 0; font-size: var(--text-h2); line-height: 1.12; color: var(--color-white); }
   .join__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--color-white); }
   .join__steps b { color: var(--color-white); }
-  @media (max-width: 860px) { .join { padding: 32px 20px; } .join__h { font-size: 36px; } }
+  @media (max-width: 860px) { .join { padding: 32px 20px; } }
 </style>
 <style>
   /* Navy box like the closing CTA blocks of /philosophy, /price, /faq, /clubs; the form card stays white. */
