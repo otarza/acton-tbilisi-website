@@ -1,5 +1,5 @@
 ---
-/** Homepage hero, calm editorial style (2026-11-29): small label, navy H1, lead, two actions; one clean photo.
+/** Homepage hero, calm editorial style (2026-11-29): navy H1, lead, two actions; one clean photo.
  *  Text: pages/ka/home.yaml → hero. Desktop: two columns 50/50; mobile: text first, photo below. */
 import { getPage } from '@/lib/content';
 import Button from '@/components/ui/Button.astro';
@@ -8,7 +8,6 @@ const { hero } = await getPage('homePage');
 ---
 <section class="wrap hero" data-placeholder={hero.placeholder || undefined}>
   <div class="hero__text">
-    <p class="hero__kicker">{hero.kicker}</p>
     <h1 class="display hero__h">{hero.title}{hero.accent && <> <span class="hl">{hero.accent}</span></>}</h1>
     <p class="hero__lead">{hero.lead}</p>
     <div class="hero__actions">
@@ -21,7 +20,6 @@ const { hero } = await getPage('homePage');
 <style>
   .hero { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .hero__text { min-width: 0; }
-  .hero__kicker { font-size: var(--text-sm); font-weight: 700; color: var(--color-blue); margin: 0 0 16px; }
   .hero__h { font-size: var(--text-h1-article); line-height: 1.18; color: var(--color-navy); margin: 0; }
   .hero__lead { margin: 20px 0 0; line-height: 1.75; color: var(--color-ink); max-width: 560px; }
   .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }

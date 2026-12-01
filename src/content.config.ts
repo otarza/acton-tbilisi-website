@@ -67,7 +67,6 @@ const homePage = defineCollection({
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({
-      kicker: z.string(),
       title: z.string(),
       /** Optional highlighted words after the title (none since the calm hero, 2026-11-29). */
       accent: z.string().default(''),
