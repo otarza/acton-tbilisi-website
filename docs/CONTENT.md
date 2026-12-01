@@ -26,7 +26,7 @@ Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`),
 `nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
 
 ### `pages/ka/home.yaml` — homepage, in page order
-`seo`, `hero`, `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
+`seo`, `hero` (`lead` = list of paragraphs), `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
 `progress` (04 portfolio sample, badges), `fit` (05 "for you / not for you" + quiz with 2 audiences × 4
 questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId` to make a video play),
 `testimonials` (07 heading), `trust` (08 cards), `price` (short block: `title`, `text`, `link`, `href` → /price; keeps `id="price"`), `join` (10 steps + form text), `faqPreview`,
