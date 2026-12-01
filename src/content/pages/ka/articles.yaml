@@ -29,7 +29,7 @@ list:
 newsletter:
   enabled: false   # hidden until the school confirms it will really send a weekly email (2026-11-29)
   title: "კვირაში ერთი წერილი:"
-  accent: "რა გააკეთეს ბავშვებმა."
+  accent: "რა გააკეთეს ბავშვებმა"
   text: "ახალი სტატია, კვირის კითხვა და ერთი ფოტო სტუდიიდან. სპამის გარეშე, გაუქმება ერთი დაჭერით."
   success: "✓ გმადლობთ! პირველ წერილს პარასკევს მიიღებთ."
   placeholder: true  # the school must confirm it will really send a weekly email
