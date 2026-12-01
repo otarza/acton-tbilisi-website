@@ -74,7 +74,8 @@ const homePage = defineCollection({
       photo: photoId,
       placeholder,
     }),
-    marquee: z.array(z.string()),
+    /** Moving banner under the hero. */
+    marquee: z.object({ hidden: z.boolean().default(false), items: z.array(z.string()) }),
     honest: sectionHeading.extend({
       quote: z.string(),
       quoteAuthor: z.string(),

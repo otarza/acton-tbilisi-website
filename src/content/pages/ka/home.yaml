@@ -18,13 +18,16 @@ hero:
   secondaryHref: "/price"
   photo: fair-focus
 
+# Moving banner under the hero. To show it again, set `hidden: false`.
 marquee:
-  - ისწავლო სწავლა
-  - ისწავლო კეთება
-  - ისწავლო ადამიანობა
-  - რობოტიკა
-  - ბავშვების ბაზრობა
-  - ბიზნესის კლუბი
+  hidden: true        # hidden 2026-12-01, may come back later
+  items:
+    - "ისწავლო სწავლა"
+    - "ისწავლო კეთება"
+    - "ისწავლო ადამიანობა"
+    - "რობოტიკა"
+    - "ბავშვების ბაზრობა"
+    - "ბიზნესის კლუბი"
 
 honest:
   label: სანამ რამეს წაიკითხავთ
