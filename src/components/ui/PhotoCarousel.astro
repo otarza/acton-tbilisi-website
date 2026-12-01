@@ -1,0 +1,85 @@
+---
+/**
+ * Square photo carousel (photo ids from photos.yaml). Swipe or scroll works without JS; with JS, see-through arrow buttons
+ * sit on the photo and wrap around at the ends. A single photo is shown without buttons.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import { t } from '@/i18n/ui';
+interface Props { photos: string[]; label: string; sizes?: string; widths?: number[] }
+const { photos, label, sizes = '(max-width: 860px) 100vw, 420px', widths = [400, 800, 1200] } = Astro.props;
+const ui = t();
+const many = photos.length > 1;
+---
+<div class="pcar" role={many ? 'group' : undefined} aria-label={many ? ui.photosOf(label) : undefined} data-photo-carousel>
+  <div class="pcar__track" data-track>
+    {photos.map((id) => <div class="pcar__slide"><Photo id={id} sizes={sizes} widths={widths} /></div>)}
+  </div>
+  {many && (
+    <>
+      <button type="button" class="pcar__btn pcar__btn--prev" aria-label={ui.prevPhoto} data-prev hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="pcar__btn pcar__btn--next" aria-label={ui.nextPhoto} data-next hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <span class="sr-only" aria-live="polite" data-status></span>
+    </>
+  )}
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-photo-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    if (!prev || !next || !status) continue;
+    const count = track.children.length;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let settle = 0;
+    const show = (index: number) => {
+      if (index === current) return;
+      current = index;
+      status.textContent = `${current + 1} / ${count}`;
+    };
+    const go = (step: number) => {
+      show((current + step + count) % count);
+      track.scrollTo({ left: current * track.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
+    };
+    prev.hidden = next.hidden = false;
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    // The buttons cover part of the photo: a swipe that starts on one changes the photo too (and is not a tap).
+    for (const btn of [prev, next]) {
+      let startX = 0;
+      btn.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      btn.addEventListener('touchend', (e) => {
+        const moved = e.changedTouches[0].clientX - startX;
+        if (Math.abs(moved) < 30) return;
+        e.preventDefault();
+        go(moved < 0 ? 1 : -1);
+      });
+    }
+    // After a swipe, continue from the photo that is now in view.
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => { if (track.clientWidth) show(Math.round(track.scrollLeft / track.clientWidth)); }, 150);
+    }, { passive: true });
+    // Hiding the studio card resets the scroll, and resizing shifts it: go back to the current photo.
+    new ResizeObserver(() => {
+      clearTimeout(settle);
+      if (track.clientWidth) track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' });
+    }).observe(track);
+  }
+</script>
+<style>
+  .pcar { position: relative; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; }
+  .pcar__track { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .pcar__track::-webkit-scrollbar { display: none; }
+  .pcar__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .pcar__btn { position: absolute; top: 50%; transform: translateY(-50%); width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-white) 60%, transparent); color: var(--color-navy); cursor: pointer; touch-action: pan-y; }
+  .pcar__btn[hidden] { display: none; }
+  .pcar__btn:hover, .pcar__btn:focus-visible { background: color-mix(in srgb, var(--color-white) 85%, transparent); }
+  .pcar__btn--prev { left: 12px; }
+  .pcar__btn--next { right: 12px; }
+</style>

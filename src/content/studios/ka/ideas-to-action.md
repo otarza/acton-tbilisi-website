@@ -2,7 +2,7 @@
 name: "საშუალოების სტუდია"
 ageMin: 12
 ageMax: 14
-photo: teen-seller
+photos: [teen-seller]
 color: red
 order: 3
 points:   # confirmed by Vakho 2026-11-29

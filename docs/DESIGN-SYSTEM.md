@@ -46,7 +46,7 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 ## Components
 | Folder | Components |
 | --- | --- |
-| `ui/` | `Button` (variant primary/light/ghost/soft/hl, size sm/md/lg), `SectionHeading` (label + h1/h2 + highlighted accent), `SectionLabel` (navy number circle), `Caps`, `Photo` (by register id, responsive), `Logo` (placeholder shield, white on cyan; swap SVG for real logo) |
+| `ui/` | `Button` (variant primary/light/ghost/soft/hl, size sm/md/lg), `SectionHeading` (label + h1/h2 + highlighted accent), `SectionLabel` (navy number circle), `Caps`, `Photo` (by register id, responsive), `PhotoCarousel` (square; swipe + see-through arrows), `Logo` (placeholder shield, white on cyan; swap SVG for real logo) |
 | `layout/` | `Header` (desktop nav + mobile menu), `Footer`, `MobileActionBar` (book / Messenger / call + bottom-sheet form) |
 | `shared/` | `LeadForm`, `WeeklyQuestion` (voting), `Assistant`, `Countdown`, `PageHero` (cyan band hero), `CtaBand` (cyan band), `PostCard` |
 | `home/` | One component per homepage section, numbered 01–11 (08 = `LatestArticles`) |

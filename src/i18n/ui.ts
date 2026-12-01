@@ -37,6 +37,9 @@ export const ui = {
     videoSoon: 'ვიდეო მალე დაემატება',
     prev: 'წინა',
     next: 'შემდეგი',
+    prevPhoto: 'წინა ფოტო',
+    nextPhoto: 'შემდეგი ფოტო',
+    photosOf: (name: string) => `${name}: ფოტოები`,
     form: {
       parentName: 'მშობლის სახელი',
       phone: 'ტელეფონი',

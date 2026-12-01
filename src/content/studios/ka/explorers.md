@@ -2,7 +2,7 @@
 name: "პატარების სტუდია"
 ageMin: 8
 ageMax: 11
-photo: ant-quest
+photos: [ant-quest]
 color: blue
 order: 2
 points:   # confirmed by Vakho 2026-11-29
