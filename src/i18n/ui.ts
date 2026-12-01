@@ -8,7 +8,7 @@ export const ui = {
     skipToContent: 'მთავარ შინაარსზე გადასვლა',
     menu: 'მენიუ',
     closeMenu: 'მენიუს დახურვა',
-    bookMeeting: 'მოითხოვეთ შეხვედრა',
+    bookMeeting: 'დაგვიკავშირდი',
     sheetTitle: 'როდის გესაუბროთ?',
     sheetNote: 'დაახლოებით 1 საათი, ვიდეოზარი ან სკოლაში. უფასოა.',
     close: 'დახურვა',
