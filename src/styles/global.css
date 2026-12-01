@@ -54,8 +54,8 @@ a.tag:hover { text-decoration: underline; }
 /* Giant decorative "?" on cyan bands (aria-hidden) */
 .qmark-band { position: relative; overflow: hidden; }
 /* Calm page top (no cyan band, no big "?"), for editorial pages like /philosophy. */
-.top--calm { background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
-/* Homepage on desktop (same breakpoint as the desktop menu): top bar + header + hero fill one screen.
+.top--calm { background: var(--color-bg); }
+/* Homepage on desktop (same breakpoint as the desktop menu): header + hero fill one screen.
    The hero takes whatever height is left; on short screens it grows so nothing is cut off. */
 @media (min-width: 961px) {
   .first-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
