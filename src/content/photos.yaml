@@ -111,6 +111,32 @@
   source: "School photos, children's fair in the school yard (Vakho, 2026-11-29)"
   note: covered by the enrolment contract photo clause; no names in file names or alt text
 
+# Spark studio carousel (homepage), square crops. Consent for every child shown confirmed by the school on 2026-12-01.
+- id: spark-garden
+  file: spark-garden.webp
+  alt: "ბავშვები და უფროსები სკოლის ეზოში ბაღში მცენარეებს რგავენ"
+  consent: signed
+  source: "Sent for the Spark studio carousel, 2026-12-01"
+  note: consent for all children shown confirmed 2026-12-01; no names in file names or alt text
+- id: spark-medals
+  file: spark-medals.webp
+  alt: "ექვსი ბავშვი ცისარტყელას ნახატთან ტანსაცმელზე მიმაგრებულ მედლებს აჩვენებს"
+  consent: signed
+  source: "Sent for the Spark studio carousel, 2026-12-01"
+  note: consent for all children shown confirmed 2026-12-01; no names in file names or alt text
+- id: spark-insects
+  file: spark-insects.webp
+  alt: "უფროსი ბავშვებს ჭიამაიას სურათს აჩვენებს, კედელზე მწერების სურათებია"
+  consent: signed
+  source: "Sent for the Spark studio carousel, 2026-12-01"
+  note: consent for all children shown confirmed 2026-12-01; no names in file names or alt text
+- id: spark-memory-game
+  file: spark-memory-game.webp
+  alt: "ბავშვები მაგიდებთან მეხსიერების თამაშს თამაშობენ და ხატავენ"
+  consent: signed
+  source: "Sent for the Spark studio carousel, 2026-12-01"
+  note: consent for all children shown confirmed 2026-12-01; no names in file names or alt text
+
 # Founders: adults, photos sent by Vakho (2026-11-30); each founder agreed to be listed on the site. Cropped square around the face.
 - id: founder-giorgi-akhobadze
   file: giorgi-akhobadze.webp

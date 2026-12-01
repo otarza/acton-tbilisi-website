@@ -3,7 +3,7 @@
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import Photo from '@/components/ui/Photo.astro';
+import PhotoCarousel from '@/components/ui/PhotoCarousel.astro';
 import { t } from '@/i18n/ui';
 const { studios: h } = await getPage('homePage');
 const studios = (await getLocalized('studios')).sort((a, b) => a.data.order - b.data.order);
@@ -26,14 +26,14 @@ const { num = '02' } = Astro.props as { num?: string };
       const on = DEFAULT >= s.data.ageMin && DEFAULT <= s.data.ageMax;
       return (
         <article class="card studio pop" data-min={s.data.ageMin} data-max={s.data.ageMax} hidden={!on} data-placeholder={s.data.placeholder || undefined}>
-          <div class="studio__img"><Photo id={s.data.photo} sizes="(max-width: 860px) 100vw, 360px" /></div>
+          <div class="studio__img"><PhotoCarousel photos={s.data.photos} label={s.data.name} /></div>
           <div class="studio__body stack" style="--stack-gap: 12px">
             <span class={`tag tag--${s.data.color}`}>{s.data.openEnded ? `${s.data.ageMin}+` : `${s.data.ageMin}–${s.data.ageMax}`} წელი</span>
             <h3 class="display studio__name">{s.data.name}</h3>
-            {s.body?.trim() && <div><s.Content /></div>}
             <ul class="grid-auto studio__points" style="--min: 160px; --grid-gap: 10px">
               {s.data.points.map((p) => <li>{p}</li>)}
             </ul>
+            {s.body?.trim() && <div class="studio__text"><s.Content /></div>}
           </div>
         </article>
       );
@@ -54,16 +54,18 @@ const { num = '02' } = Astro.props as { num?: string };
 <style>
   .age { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 19px; cursor: pointer; }
   .age[aria-pressed="true"] { background: var(--color-navy); color: var(--color-white); }
-  .studio { display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
+  .studio { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px; align-items: start; }
   .studio[hidden] { display: none; }
-  .studio__img { flex: 1 1 260px; border-radius: var(--radius-card); overflow: hidden; min-height: 240px; }
-  .studio__body { flex: 2 1 400px; }
+  .studio__img, .studio__body { min-width: 0; }
+  .studio__text { margin-top: 4px; }
   .studio__name { font-size: 34px; }
   .studio__points { list-style: none; margin: 0; padding: 0; }
   .studio__points li { background: var(--color-bg-ice); border-radius: 14px; padding: 12px 14px; font-size: var(--text-sm); font-weight: 700; color: var(--color-navy); }
   @media (max-width: 860px) {
+    .studio { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; }
     .ages { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
     .age { width: 48px; height: 48px; flex: none; font-size: 17px; }
     .studio__name { font-size: 26px; }
   }
+  @media (max-width: 680px) { .studio { grid-template-columns: minmax(0, 1fr); } }
 </style>

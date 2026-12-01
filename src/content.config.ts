@@ -354,7 +354,8 @@ const studios = defineCollection({
     ageMax: z.number().int(),
     /** true = no upper age limit: shown as "15+" (ageMax is then the last age button). */
     openEnded: z.boolean().default(false),
-    photo: photoId,
+    /** Square photos, in order. With more than one, the card shows a carousel. */
+    photos: z.array(photoId).min(1),
     color: z.enum(['teal', 'blue', 'red', 'gold']),
     points: z.array(z.string()),
     order: z.number().default(0),
