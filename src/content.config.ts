@@ -67,10 +67,9 @@ const homePage = defineCollection({
       title: z.string(),
       /** Optional highlighted words after the title (none since the calm hero, 2026-11-29). */
       accent: z.string().default(''),
-      lead: z.string(),
+      /** One item = one paragraph. */
+      lead: z.array(z.string()),
       cta: z.string(),
-      secondaryCta: z.string(),
-      secondaryHref: z.string().default('/price'),
       photo: photoId,
       placeholder,
     }),

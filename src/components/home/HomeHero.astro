@@ -1,5 +1,5 @@
 ---
-/** Homepage hero, calm editorial style (2026-11-29): navy H1, lead, two actions; one clean photo.
+/** Homepage hero, calm editorial style (2026-11-29): navy H1, lead, one button; one clean photo.
  *  Text: pages/ka/home.yaml → hero. Desktop: two columns 50/50; mobile: text first, photo below. */
 import { getPage } from '@/lib/content';
 import Button from '@/components/ui/Button.astro';
@@ -9,10 +9,9 @@ const { hero } = await getPage('homePage');
 <section class="wrap hero" data-placeholder={hero.placeholder || undefined}>
   <div class="hero__text">
     <h1 class="display hero__h">{hero.title}{hero.accent && <> <span class="hl">{hero.accent}</span></>}</h1>
-    <p class="hero__lead">{hero.lead}</p>
+    {hero.lead.map((text) => <p class="hero__lead">{text}</p>)}
     <div class="hero__actions">
       <Button href="#join" size="lg">{hero.cta}</Button>
-      <a href={hero.secondaryHref} class="hero__link">{hero.secondaryCta}</a>
     </div>
   </div>
   <div class="hero__img"><Photo id={hero.photo} loading="eager" sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1400]} /></div>
@@ -22,8 +21,8 @@ const { hero } = await getPage('homePage');
   .hero__text { min-width: 0; }
   .hero__h { font-size: var(--text-h1-article); line-height: 1.18; color: var(--color-navy); margin: 0; }
   .hero__lead { margin: 20px 0 0; line-height: 1.75; color: var(--color-ink); max-width: 560px; }
-  .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-  .hero__link { font-weight: 700; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+  .hero__lead + .hero__lead { margin-top: 14px; }
+  .hero__actions { margin-top: 28px; }
   .hero__img { aspect-ratio: 3 / 2; border-radius: var(--radius-big); overflow: hidden; }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; padding-bottom: 40px; }
