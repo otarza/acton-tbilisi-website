@@ -40,11 +40,11 @@ const num = (k: string) => String(visible.indexOf(k) + 1).padStart(2, '0');
   <HomeHero slot="hero" />
   {show.marquee && <Marquee />}
   <Honest num={num('honest')} />
+  <PhilosophyTeaser />
   <StudioFinder num={num('studios')} />
   <DaySection num={num('day')} />
   <Clubs />
   {show.progress && <ProgressSection num={num('progress')} />}
-  <PhilosophyTeaser />
   <FitCheck num={num('fit')} />
   {show.videos && <Videos num={num('videos')} />}
   {show.testimonials && <Testimonials num={num('testimonials')} />}
