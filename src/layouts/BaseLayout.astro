@@ -7,7 +7,6 @@
  *   </BaseLayout>
  */
 import '@/styles/global.css';
-import AnnouncementBar from '@/components/layout/AnnouncementBar.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import MobileActionBar from '@/components/layout/MobileActionBar.astro';
@@ -15,7 +14,7 @@ import { getSettings, getPhoto } from '@/lib/content';
 import { getImage } from 'astro:assets';
 import { t } from '@/i18n/ui';
 
-interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: top bar + header + hero together fill the screen (homepage) */ fullTop?: boolean }
+interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: header + hero together fill the screen (homepage) */ fullTop?: boolean }
 const s = await getSettings();
 const { title = s.seo.title, description = s.seo.description, ogPhoto = 'studio-girl', noindex = false, type = 'website', bigQmark = false, calmTop = false, fullTop = false } = Astro.props;
 const ui = t();
@@ -68,7 +67,6 @@ const jsonLd = {
   <body class:list={{ 'show-placeholders': showPlaceholders }}>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <div class:list={{ 'first-screen': fullTop }}>
-      <AnnouncementBar />
       <div class:list={['top', calmTop ? 'top--calm' : 'bg-cyan qmark-band']}>
         {!calmTop && <span class:list={['qmark', { 'qmark--big': bigQmark }]} aria-hidden="true">?</span>}
         <Header />

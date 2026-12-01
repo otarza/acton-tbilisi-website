@@ -46,7 +46,7 @@ Before finishing any task: `npm run check && npm run build`.
 
 ```
 src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every field)
-  settings/ka.yaml           phone, email, address, nav, announcement bar, next exhibition date
+  settings/ka.yaml           phone, email, address, nav, next exhibition date
   pages/ka/home.yaml         every homepage section's text, in page order
   pages/ka/about.yaml        about page text (who we are), founders list (people only)
   pages/ka/privacy.yaml      photo and data rules page /privacy (footer link)

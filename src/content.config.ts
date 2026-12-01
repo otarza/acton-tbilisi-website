@@ -17,7 +17,7 @@ import { z } from 'astro/zod';
 const placeholder = z.boolean().default(false);
 const photoId = z.string();
 
-/* ---------- Site-wide settings (contacts, nav, announcement bar, dates) ---------- */
+/* ---------- Site-wide settings (contacts, nav, dates) ---------- */
 const settings = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/settings' }),
   schema: z.object({
@@ -34,9 +34,6 @@ const settings = defineCollection({
     whatsappUrl: z.string(),
     facebookUrl: z.string(),
     instagramUrl: z.string(),
-    announcement: z
-      .object({ enabled: z.boolean(), text: z.string(), linkText: z.string(), href: z.string(), placeholder })
-      .optional(),
     nextExhibition: z.object({ date: z.coerce.date(), title: z.string(), placeholder }),
     /** `header: false` = only in the footer page list, not in the top menu. */
     nav: z.array(z.object({ label: z.string(), href: z.string(), header: z.boolean().default(true) })),

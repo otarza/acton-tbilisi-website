@@ -12,7 +12,7 @@ unconfirmed. `npm run placeholders` shows the files; this list explains what to 
 | 5 | Daily schedule (hours confirmed 2026-11-25: 09:00–15:30, FAQ) | `home.yaml` day, `faq/ka/hours.md` |
 | 6 | Studio group sizes, ratios and descriptions (names and ages confirmed 2026-11-25: Spark 5–7, Elementary 8–11, Middle 12–14, LaunchPad 15+ in special cases) | `studios/ka/*.md`, `about.yaml` stats |
 | 7 | Address (street number) | `settings/ka.yaml` |
-| 8 | Open-day and next exhibition dates | `settings/ka.yaml` announcement, nextExhibition |
+| 8 | Next exhibition date | `settings/ka.yaml` nextExhibition |
 | 9 | Team: names, roles, bios approved by each person; founders/investors list public? | `team/ka/*.md`, `about.yaml` investors |
 | 10 | Parent quotes: real wording + each parent's approval | `testimonials/ka/*.md` (`approved: true`) |
 | 11 | ~~Photo consent for the 6 current photos~~ Answered 2026-11-21: the enrolment contract covers public photo use | `photos.yaml` |
