@@ -26,6 +26,7 @@ const home = await getPage('homePage');
 const { seo } = home;
 const hasQuotes = (await getLocalized('testimonials')).some((x) => x.data.approved);
 const show = {
+  marquee: !home.marquee.hidden,
   progress: !home.progress.hidden,
   videos: !home.videos.hidden,
   testimonials: hasQuotes && !home.testimonials.hidden,
@@ -37,7 +38,7 @@ const num = (k: string) => String(visible.indexOf(k) + 1).padStart(2, '0');
 ---
 <BaseLayout title={seo.title} description={seo.description} ogPhoto="fair-focus" calmTop fullTop>
   <HomeHero slot="hero" />
-  <Marquee />
+  {show.marquee && <Marquee />}
   <Honest num={num('honest')} />
   <StudioFinder num={num('studios')} />
   <DaySection num={num('day')} />
