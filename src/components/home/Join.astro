@@ -21,8 +21,11 @@ const { num = '11' } = Astro.props as { num?: string };
   .join-wrap { padding: 0 var(--gutter) var(--section-y); }
   .join { max-width: var(--wrap); margin: 0 auto; background: var(--color-navy); border-radius: var(--radius-box); padding: 64px 48px; display: flex; flex-wrap: wrap; gap: 40px; }
   .join__h { margin: 0; font-size: var(--text-h2); line-height: 1.12; color: var(--color-white); }
-  .join__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--color-white); }
-  .join__steps b { color: var(--color-white); }
+  /* Beside the form, `auto` drops the steps to the form card's bottom edge; when the form wraps below, it adds nothing. */
+  .join__steps { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; color: var(--color-white); }
+  .join__steps b { display: block; color: var(--color-white); }
+  /* Two columns: cancel the empty space under the last line, so its letters (not the line box) meet the card's edge. */
+  @media (min-width: 1020px) { .join__steps { margin-bottom: -0.18em; } }
   @media (max-width: 860px) { .join { padding: 32px 20px; } }
 </style>
 <style>
