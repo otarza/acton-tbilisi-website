@@ -47,7 +47,8 @@ p { margin: 0; }
 .bg-sky { background: var(--color-bg-sky); }
 .bg-cyan { background: var(--color-cyan); color: var(--color-navy); }
 .bg-navy { background: var(--color-navy); color: var(--color-on-dark); }
-.bg-cyan a:not(.btn):not(.tag), .bg-cyan .muted, .bg-cyan .lead { color: var(--color-navy); }
+/* The navy header sits inside cyan page tops: its links keep their own light colours. */
+.bg-cyan a:not(.btn):not(.tag):not(.hdr-bar a), .bg-cyan .muted, .bg-cyan .lead { color: var(--color-navy); }
 a.tag { text-decoration: none; }
 a.tag:hover { text-decoration: underline; }
 
@@ -81,7 +82,7 @@ a.tag:hover { text-decoration: underline; }
 .bg-cyan .hl { background: linear-gradient(var(--color-white), var(--color-white)) 0 70% / 100% 74% no-repeat; }
 /* Small coloured words (dates, little labels) */
 .accent { color: var(--color-blue); }
-.bg-navy .accent { color: var(--color-hl); }
+.bg-navy .accent { color: var(--color-white); }
 .lead { font-size: 19px; color: var(--color-navy); max-width: 600px; }
 .muted { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
@@ -109,7 +110,7 @@ a.tag:hover { text-decoration: underline; }
 .tag--red { background: var(--tag-red-bg); color: var(--tag-red-fg); }
 .tag--gold { background: var(--tag-gold-bg); color: var(--tag-gold-fg); }
 .tag--green { background: var(--tag-green-bg); color: var(--tag-green-fg); }
-.tag--navy { background: var(--color-navy); color: var(--color-hl); }
+.tag--navy { background: var(--color-navy); color: var(--color-white); }
 
 /* Toggle chips / tabs used by interactive widgets */
 .choice { min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-pill); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 16px; cursor: pointer; transition: transform .15s; }
@@ -180,7 +181,7 @@ a.tag:hover { text-decoration: underline; }
 .bg-navy .card { color: var(--color-ink); }
 .bg-navy .card .display { color: var(--color-navy); }
 .bg-navy .card .accent { color: var(--color-blue); }
-.bg-navy .card--glass { background: rgba(255, 255, 255, .06); border: 1px solid rgba(122, 253, 255, .25); color: var(--color-on-dark); }
+.bg-navy .card--glass { background: rgba(255, 255, 255, .06); border: 1px solid color-mix(in srgb, var(--color-hl) 45%, transparent); color: var(--color-on-dark); }
 .bg-navy .card--glass .display { color: var(--color-white); }
 .bar-row > :last-child { white-space: nowrap; }
 .row > * { min-width: 0; }
