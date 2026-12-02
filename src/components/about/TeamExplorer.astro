@@ -41,7 +41,8 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
             </div>
           </article>
         ))}
-        {g.people.length > 1 && <div class="team__grid">
+        {g.people.length > 1 && <div class:list={['team__grid', { 'team__grid--flat': !g.people.some((p) => p.body?.trim() || p.data.facts.length > 0) }]}>
+          {g.people.some((p) => p.body?.trim() || p.data.facts.length > 0) ? (
           <div class="team__people">
             {g.people.map((p, i) => (
               <button type="button" class="person" aria-pressed={i === 0 ? 'true' : 'false'} data-person={`${g.key}-${i}`}>
@@ -51,7 +52,18 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
               </button>
             ))}
           </div>
-          <div>
+          ) : (
+          <div class="team__people">
+            {g.people.map((p, i) => (
+              <div class="person">
+                <AuthorAvatar name={p.data.name} color={colors[i % colors.length]} photo={p.data.photo} size={64} />
+                <b>{p.data.name}</b>
+                <span class="xs">{p.data.isParent ? `${p.data.role} · ${ui.parent}` : p.data.role}</span>
+              </div>
+            ))}
+          </div>
+          )}
+          {g.people.some((p) => p.body?.trim() || p.data.facts.length > 0) && <div>
             {g.people.map((p, i) => (
               <article class="card bio pop" data-bio={`${g.key}-${i}`} hidden={i !== 0} data-placeholder={p.data.placeholder || undefined}>
                 <div class="row" style="--row-gap: 14px; align-items: center"><AuthorAvatar name={p.data.name} color={colors[0]} photo={p.data.photo} size={72} /><div><h3 class="display h3">{p.data.name}</h3><span class="small muted">{p.data.role}</span></div></div>
@@ -60,7 +72,7 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
                 {p.data.placeholder && <span class="xs muted">{team.bioNote}</span>}
               </article>
             ))}
-          </div>
+          </div>}
         </div>}
       </div>
     ))}
@@ -84,6 +96,8 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
 <style>
   .team__intro { max-width: 760px; }
   .team__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .team__grid--flat { grid-template-columns: 1fr; }
+  .team__grid--flat .team__people { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
   .team__people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .person { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 10px; border-radius: var(--radius-card); cursor: pointer; color: var(--color-navy); background: var(--color-white); border: 2px solid transparent; }
   .person[aria-pressed="true"] { border-color: var(--color-navy); }
@@ -93,5 +107,5 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
   .bio__role { font-weight: 600; font-size: .75em; color: var(--color-ink); white-space: normal; }
   .bio--single .bio__text p { margin: 0; }
   .bio :global(.tag) { background: var(--color-bg-sky); color: var(--color-navy); padding: 6px 12px; }
-  @media (max-width: 860px) { .team__grid { grid-template-columns: 1fr; } .team__people { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .team__grid { grid-template-columns: 1fr; } .team__people, .team__grid--flat .team__people { grid-template-columns: repeat(2, 1fr); } }
 </style>

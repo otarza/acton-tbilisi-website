@@ -3,6 +3,7 @@ name: "ჰერმან საბო"
 group: admin
 role: "დირექტორი"
 isParent: true
+photo: "guide-herman-sabo"
 order: 1
 ---
 
