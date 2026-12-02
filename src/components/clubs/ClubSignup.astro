@@ -150,7 +150,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
 
 <style>
   .csign :global(.h2) { font-size: clamp(32px, 3.6vw, 50px); margin-top: 0; }
-  .csign__q { color: rgba(122, 253, 255, .08); }
+  .csign__q { color: color-mix(in srgb, var(--color-hl) 12%, transparent); }
   .csign__total { background: rgba(255, 255, 255, .08); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); }
   .csign__total b { color: var(--color-hl); font-size: 40px; line-height: 1.1; font-weight: var(--weight-display); }
   .csign__note { font-size: 14px; }
@@ -163,7 +163,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
   .cbox { position: relative; display: inline-flex; }
   .cbox input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .cbox span { min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--radius-pill); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 14px; }
-  .cbox input:checked + span { background: var(--color-hl); }
+  .cbox input:checked + span { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
   .cbox input:checked + span::before { content: "✓"; margin-right: 6px; }
   .cbox input:focus-visible + span { outline: 3px solid var(--color-navy); outline-offset: 2px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
@@ -178,7 +178,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
   .csign__done[hidden] { display: none; }
   .csign__done:focus { outline: none; }
   .csign__done p { margin: 0; }
-  .csign__tick { width: 64px; height: 64px; border-radius: 50%; background: var(--color-hl); color: var(--color-navy); display: flex; align-items: center; justify-content: center; }
+  .csign__tick { width: 64px; height: 64px; border-radius: 50%; background: var(--color-hl); color: var(--color-white); display: flex; align-items: center; justify-content: center; }
   .csign__again { background: none; border: 0; font: inherit; font-weight: 800; color: var(--color-blue-dark); cursor: pointer; min-height: var(--tap); text-decoration: underline; padding: 0; }
   @media (max-width: 860px) { .csign__card { padding: 22px; } .csign__total b { font-size: 32px; } }
 </style>

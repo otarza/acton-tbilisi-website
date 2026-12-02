@@ -1,6 +1,6 @@
 ---
 /**
- * variant: primary (navy) | light (white on navy sections) | ghost (outlined) | soft (sky blue) | hl (cyan highlight, for navy sections)
+ * variant: primary (navy) | light (white on navy sections) | ghost (outlined) | soft (sky blue) | hl (brand blue, for navy sections)
  * size: md | lg | sm
  */
 interface Props { href?: string; variant?: 'primary' | 'light' | 'ghost' | 'soft' | 'hl'; size?: 'sm' | 'md' | 'lg'; type?: 'button' | 'submit'; class?: string; [key: string]: unknown }
@@ -19,7 +19,11 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, cls];
   .btn--light { background: var(--color-white); color: var(--color-navy); }
   .btn--ghost { background: var(--color-white); color: var(--color-navy); border: 2px solid var(--color-line-strong); }
   .btn--soft { background: var(--color-bg-sky); color: var(--color-navy); }
-  .btn--hl { background: var(--color-hl); color: var(--color-navy); }
+  /* Brand blue with white text (4.1:1): 19px+ bold counts as large text, which needs 3:1. */
+  .btn--hl { background: var(--color-hl); color: var(--color-white); font-size: max(19px, 1em); }
   .btn--hl:hover { background: var(--color-white); color: var(--color-navy); }
   .btn[disabled] { opacity: .6; cursor: progress; }
+  /* Georgian letters sit a little below the line box's centre, so the text looked 1-2px low. A small extra space
+     at the bottom lifts it to the optical centre (min-height keeps the button the same size). After the size rules on purpose. */
+  .btn { padding-bottom: .16em; }
 </style>

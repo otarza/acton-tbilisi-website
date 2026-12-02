@@ -44,13 +44,13 @@ const ui = t().articles;
 <style>
   .nl-wrap { padding-bottom: var(--section-y); }
   .nl { border-radius: var(--radius-big); padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
-  .nl__mark { font-size: 320px; right: 30px; top: -90px; color: rgba(122, 253, 255, .10); }
+  .nl__mark { font-size: 320px; right: 30px; top: -90px; color: color-mix(in srgb, var(--color-hl) 14%, transparent); }
   .nl__text { flex: 1 1 420px; }
   .nl__h { font-size: clamp(28px, 3vw, 40px); line-height: 1.12; }
   .nl__form { flex: 1 1 380px; }
   .nl__lbl { color: var(--color-white); font-weight: 800; font-size: 15px; }
   .nl input[type="email"] { flex: 1 1 220px; min-height: 52px; border-radius: var(--radius-pill); border: 0; padding: 0 20px; font: inherit; font-size: 16px; }
-  .nl__status { color: var(--color-hl); font-size: 15px; min-height: 1em; }
+  .nl__status { color: var(--color-white); font-size: 15px; min-height: 1em; }
   .nl :global(.nl__ok) { background: var(--color-white); color: var(--color-navy); border-radius: 20px; padding: 20px; font-weight: 800; }
   @media (max-width: 860px) { .nl { padding: 28px 20px; } }
 </style>
