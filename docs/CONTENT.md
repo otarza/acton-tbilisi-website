@@ -35,7 +35,7 @@ questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId
 Homepage sections can be switched off with `hidden: true` (`marquee`, `progress`, `videos`, `testimonials`, `trust`); the visible sections are numbered 01, 02, … automatically (`src/pages/index.astro`). `marquee.items` = texts of the moving banner under the hero. `honest.quoteHidden: true` hides only the quote. `day.schedule[].text` is optional.
 
 ### `pages/ka/about.yaml`
-`hero` (+ 3 `stats` cards, `intro`, `links`, optional `photo`), `story.items` (optional `photo`), `team` (group names/intros: `guide`, `admin`), `founders` (heading, `intro` with {n}/{p}, `people`: `name`, `isParent`, `inMemory`, optional `photo`), `cta`.
+`hero` (+ 3 `stats` cards, `intro`, `links`, optional `photo`), `story.items` (optional `photo`), `team` (group names/intros: `guide`, `admin`), `founders` (heading, `intro` with {n}/{p}, `people`: `name`, `isParent`, `inMemory`, optional `photo`, optional `role` = profession or activity, one short line), `cta`.
 Since 2026-11-29 /about is only about who we are (founders, parents, administration). Accreditation/status and safety are answered on /faq.
 
 ### `pages/ka/privacy.yaml` — photo and data rules (/privacy)
