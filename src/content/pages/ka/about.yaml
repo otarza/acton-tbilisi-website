@@ -84,7 +84,9 @@ founders:
     - name: "თამარ თვალიაშვილი"
       isParent: true
     - name: "დავით ცერცვაძე"
+      photo: "founder-davit-tsertsvadze"
     - name: "ნიკა ციცქიშვილი"
+      photo: "founder-nika-tsitskishvili"
     - name: "ალექსანდრე ქსოვრელი"
       photo: "founder-aleksandre-ksovreli"
     - name: "ირაკლი ჭრელაშვილი"
@@ -102,11 +104,13 @@ founders:
       photo: "founder-nodar-chinchaladze"
     - name: "რევაზ ზაკალაშვილი"
     - name: "თამარ მინდაძე"
+      photo: "founder-tamar-mindadze"
     - name: "ლევან ხიმშიაშვილი"
       photo: "founder-levan-khimshiashvili"
     - name: "გიორგი ახობაძე"
       photo: "founder-giorgi-akhobadze"
     - name: "იოსებ ქურდაძე"
+      photo: "founder-ioseb-kurdadze"
       isParent: true
     - name: "გიორგი გვენეტაძე"
       photo: "founder-giorgi-gvenetadze"
@@ -117,14 +121,17 @@ founders:
     - name: "თამარ შავიშვილი"
       isParent: true
     - name: "თამარ ნუცუბიძე"
+      photo: "founder-tamar-nutsubidze"
       isParent: true
     - name: "ნიკოლოზ ნადირაძე"
       isParent: true
     - name: "ავთანდილ თათარაძე"
+      photo: "founder-avtandil-tataradze"
       isParent: true
     - name: "თემურ მაისურაძე"
       isParent: true
     - name: "ნანა ქალდანი"
+      photo: "founder-nana-kaldani"
       isParent: true
     - name: "ვახტანგ მეგრელიშვილი"
       photo: "founder-vakhtang-megrelishvili"
