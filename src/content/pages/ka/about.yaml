@@ -26,6 +26,9 @@ hero:
       href: "/articles/network-history"
     - label: "ერთი დღე სკოლაში (08:45–15:30) →"
       href: "/#day"
+  photo:
+    id: "school-building"
+    caption: "ჩვენი სკოლის შენობა საბურთალოზე."
 
 story:
   label: ჩვენი ისტორია
