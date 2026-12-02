@@ -1,7 +1,7 @@
 ---
 name: "ლაშა მგელაძე"
 group: guide
-role: "პატარების სტუდიის მეგზური"
+role: "მეგზური"
+photo: "guide-lasha-mgeladze"
 order: 4
-placeholder: true  # bio and facts must be confirmed by the person
 ---

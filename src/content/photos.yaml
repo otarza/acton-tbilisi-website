@@ -300,3 +300,45 @@
   consent: none-needed
   source: "Sent by Vakho, 2026-12-02"
   note: adult founder, own photo supplied for the founders block
+- id: guide-gabe-megrelishvili
+  file: gabe-megrelishvili.webp
+  alt: "პორტრეტი: გაბე მეგრელიშვილი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-giorgi-metreveli
+  file: giorgi-metreveli.webp
+  alt: "პორტრეტი: გიორგი მეტრეველი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-lasha-mgeladze
+  file: lasha-mgeladze.webp
+  alt: "პორტრეტი: ლაშა მგელაძე"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-luka-makashvili
+  file: luka-makashvili.webp
+  alt: "პორტრეტი: ლუკა მაყაშვილი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-marika-verulidze
+  file: marika-verulidze.webp
+  alt: "პორტრეტი: მარიკა ვერულიძე"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-salome-davituliani
+  file: salome-davituliani.webp
+  alt: "პორტრეტი: სალომე დავითულიანი"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult guide (staff), own photo supplied for the team block
+- id: guide-herman-sabo
+  file: herman-sabo.webp
+  alt: "პორტრეტი: ჰერმან საბო"
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-02"
+  note: adult administrator, own photo supplied for the team block

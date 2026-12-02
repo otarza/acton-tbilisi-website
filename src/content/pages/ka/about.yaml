@@ -54,11 +54,10 @@ team:
   groups:
     guide:
       label: "მეგზურები"
-      intro: "მეგზური არ ასწავლის ლექციით. ის სვამს კითხვებს, იცავს წესებს და ეხმარება მოსწავლეს, თავად იპოვოს პასუხი. მეგზურები მუდმივად გადიან გადამზადებას როგორც სკოლაში, ისე Acton-ის საერთაშორისო ქსელში, და ყოველ 3–4 სესიაში სტუდიებს შორის ადგილებს ცვლიან."
-      showPeople: false   # the 6 sample guides are hidden until the real list and photos arrive (Vakho, 2026-11-29)
+      intro: "ჩვენს სკოლაში მასწავლებლების ნაცვლად მეგზურები არიან. მეგზურის ამოცანაა სწავლა თამაშს დაამსგავსოს, სოკრატული კითხვებით მოსწავლეს თავად აპოვნინოს პასუხი და თანდათან საკუთარი მოვალეობებიც მოსწავლეებს გადასცეს."
+      showPeople: true
     admin:
       label: "ადმინისტრაცია"
-      intro: "სკოლის ყოველდღიური მართვა და ოჯახებთან ურთიერთობა."
 
 # FOUNDERS (owners as of 2026-11-27, confirmed by Vakho). People only, no shares. Everyone gave consent to be listed.
 # Shown in Georgian alphabetical order. `photo: <id from photos.yaml>` where a photo exists (founder-<name> ids); others show the initial.
