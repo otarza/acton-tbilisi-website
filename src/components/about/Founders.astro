@@ -23,6 +23,7 @@ const colors = ['var(--tag-blue-bg)', 'var(--tag-teal-bg)', 'var(--tag-gold-bg)'
         <AuthorAvatar name={p.name} color={colors[i % colors.length]} photo={p.photo} size={64} />
         <span class="founder__text">
           <b>{p.name}</b>
+          {p.role && <span class="xs muted">{p.role}</span>}
           {p.inMemory && <span class="xs muted">{f.memoryLabel}</span>}
           {p.isParent && <span class="tag tag--green">{f.parentLabel}</span>}
         </span>

@@ -118,8 +118,8 @@ founders:
       photo: "founder-malkhaz-chania"
     - name: "მარი ფურცხვანიძე"
       photo: "founder-mari-purtskhvanidze"
-    - name: "თამარ შავიშვილი"
-      isParent: true
+    - name: "დიმიტრი შავიშვილი"
+      photo: "founder-dimitri-shavishvili"
     - name: "თამარ ნუცუბიძე"
       photo: "founder-tamar-nutsubidze"
       isParent: true
