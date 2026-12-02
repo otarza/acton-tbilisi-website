@@ -2,7 +2,7 @@
 # The weekly-question archive has its own page: pages/ka/questions.yaml (/questions).
 seo:
   title: "ხშირად დასმული კითხვები · ექტონის აკადემია საბურთალო"
-  description: "ხშირად დასმული კითხვები: სტატუსი და ატესტატი, სწავლება, შეფასება, დღის რეჟიმი, მიღება და საფასური."
+  description: "ხშირად დასმული კითხვები: სტატუსი და ატესტატი, სწავლება, აღზრდა, შეფასება, დღის რეჟიმი, მიღება და საფასური."
 
 # Calm editorial top (Vakho, 2026-11-29). The lead is shown after the automatic count ("24 პასუხი, 6 თემა.").
 hero:
@@ -14,7 +14,7 @@ hero:
 categories:
   status: "სტატუსი და ატესტატი"
   learning: "როგორ ვსწავლობთ"
-  progress: "შეფასება, წინსვლა და უსაფრთხოება"
+  progress: "აღზრდა, შეფასება და უსაფრთხოება"
   daily: "დღის რეჟიმი და ყოველდღიურობა"
   enrollment: "მიღება და საფასური"
   clubs: "კლუბები"
