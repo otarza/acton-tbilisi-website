@@ -163,7 +163,7 @@ const aboutPage = defineCollection({
     }),
     story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })), photo: photoId.optional() }),
     team: sectionHeading.extend({
-      groups: z.object({ guide: z.object({ label: z.string(), intro: z.string(), showPeople: z.boolean().default(true) }), admin: z.object({ label: z.string(), intro: z.string(), showPeople: z.boolean().default(true) }) }),
+      groups: z.object({ guide: z.object({ label: z.string(), intro: z.string(), showPeople: z.boolean().default(true) }), admin: z.object({ label: z.string(), intro: z.string().optional(), showPeople: z.boolean().default(true) }) }),
       bioNote: z.string(),
     }),
     /** Founders (owners) block. People only, no shares. `intro` may use {n} (all founders) and {p} (parents). */
