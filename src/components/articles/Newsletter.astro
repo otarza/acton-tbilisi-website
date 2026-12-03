@@ -47,6 +47,7 @@ const ui = t(lang).articles;
         const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ ...data, 'cf-turnstile-response': token, email, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }) });
         if (!res.ok) throw new Error();
+        (window as any).actonTrack?.('sign_up', { method: 'newsletter' });
         form.innerHTML = `<p class="nl__ok"></p>`; form.querySelector('.nl__ok')!.textContent = form.dataset.success!;
       } catch {
         status.textContent = form.dataset.error!; btn.disabled = false;

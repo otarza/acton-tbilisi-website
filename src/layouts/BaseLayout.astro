@@ -10,6 +10,7 @@ import '@/styles/global.css';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import MobileActionBar from '@/components/layout/MobileActionBar.astro';
+import Analytics from '@/components/layout/Analytics.astro';
 import { getSettings, getPhoto, isPageUntranslated } from '@/lib/content';
 import { getImage } from 'astro:assets';
 import { t, languages, defaultLang } from '@/i18n/ui';
@@ -77,6 +78,7 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
   </head>
   <body class:list={{ 'show-placeholders': showPlaceholders }}>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>

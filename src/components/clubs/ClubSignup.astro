@@ -139,6 +139,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
           body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs: staffClubs, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }),
         });
         if (!res.ok) throw new Error(String(res.status));
+        (window as any).actonTrack?.('generate_lead', { lead_type: 'club' });
         const line = done.querySelector<HTMLElement>('[data-done-line]')!;
         line.textContent = clubs.length ? line.dataset.tpl!.replace('{clubs}', clubs.join(', ')) : line.dataset.none!;
         form.hidden = true; done.hidden = false; done.focus();

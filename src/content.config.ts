@@ -37,6 +37,8 @@ const settings = defineCollection({
     instagramUrl: z.string(),
     /** Cloudflare Turnstile site key (public) for the spam check on forms. Empty = no check. See docs/BACKEND.md. */
     turnstileSiteKey: z.string().default(''),
+    /** Google Analytics 4 measurement ID (G-…, public). Loaded only on the live domain. Empty = off. See docs/ANALYTICS.md. */
+    gaMeasurementId: z.string().default(''),
     nextExhibition: z.object({ date: z.coerce.date(), title: z.string(), placeholder }),
     /** `header: false` = only in the footer page list, not in the top menu. */
     nav: z.array(z.object({ label: z.string(), href: z.string(), header: z.boolean().default(true) })),
