@@ -10,6 +10,7 @@ import { getCollection, getEntry, type CollectionKey, type CollectionEntry } fro
 import type { ImageMetadata } from 'astro';
 import { collections } from '@/content.config';
 import { defaultLang, type Lang } from '@/i18n/ui';
+import { transliterate } from '@/i18n/transliterate';
 
 type Translatable = Exclude<CollectionKey, 'photos' | 'translations'>;
 
@@ -125,12 +126,20 @@ export const slugOf = (id: string) => id.split('/').slice(1).join('/');
 /* ---------- Photos ---------- */
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 
-/** A photo by id. `alt` is in `lang` (`alt_en` in photos.yaml for English; the Georgian `alt` if it is missing). */
+/** A photo by id, with its alt text in `lang`. */
 export async function getPhoto(id: string, lang: Lang = defaultLang) {
   const entry = await getEntry('photos', id);
   if (!entry) throw new Error(`Photo "${id}" is not listed in src/content/photos.yaml`);
   const mod = files[`/src/assets/photos/${entry.data.file}`];
   if (!mod) throw new Error(`Photo file src/assets/photos/${entry.data.file} not found (photo id "${id}")`);
-  const alt = (lang === 'en' && entry.data.alt_en) || entry.data.alt;
-  return { src: mod.default, alt, consent: entry.data.consent };
+  return { src: mod.default, alt: await photoAlt(id, entry.data.alt, lang), consent: entry.data.consent };
+}
+
+/** Alt text in `lang`: src/content/photos/<lang>.yaml (id → text); portraits ("პორტრეტი: <name>") are translated here. */
+async function photoAlt(id: string, alt: string, lang: Lang): Promise<string> {
+  if (lang === defaultLang) return alt;
+  const map = ((await translationsById()).get(`photos/${lang}`)?.data ?? {}) as Record<string, unknown>;
+  if (typeof map[id] === 'string') return map[id] as string;
+  const portrait = alt.match(/^პორტრეტი:\s*(.+)$/);
+  return portrait ? `Portrait: ${transliterate(portrait[1])}` : alt;
 }

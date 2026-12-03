@@ -503,8 +503,6 @@ const photos = defineCollection({
     id: z.string(),
     file: z.string(),
     alt: z.string(),
-    /** English alt text (English pages). Without it the Georgian `alt` is used. */
-    alt_en: z.string().optional(),
     /** signed = written parental consent on file; pending = not yet; none-needed = no identifiable children. */
     consent: z.enum(['signed', 'pending', 'none-needed']),
     source: z.string().optional(),
@@ -549,11 +547,11 @@ const pricePage = defineCollection({
 
 /* ---------- Translations (English) ----------
  * Same file name in an en/ folder next to the Georgian one (settings: settings/en.yaml). A translation holds only
- * the texts: every field it leaves out (numbers, dates, photos, links, order…) is taken from the Georgian file, so
+ * the texts (photos: photos/en.yaml, id → alt text): every field it leaves out (numbers, dates, photos, links, order…) is taken from the Georgian file, so
  * prices or photos changed in Georgian never go stale in English. src/lib/content.ts merges the two and checks the
  * result against the collection's schema above. See docs/I18N.md. */
 const translations = defineCollection({
-  loader: glob({ pattern: ['*/en/**/*.{md,yaml}', 'settings/en.yaml'], base: './src/content' }),
+  loader: glob({ pattern: ['*/en/**/*.{md,yaml}', 'settings/en.yaml', 'photos/en.yaml'], base: './src/content' }),
   schema: z.record(z.string(), z.unknown()),
 });
 
