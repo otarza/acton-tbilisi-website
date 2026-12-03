@@ -1,0 +1,31 @@
+# English texts for the site-wide settings (settings/ka.yaml is the source).
+# Only texts go here: phone, email, links, dates and the spam-check key are always taken from ka.yaml.
+# Lists (nav, footer links) are matched to the Georgian ones item by item, in the same order. See docs/I18N.md.
+schoolName: "Acton Academy"
+schoolNameShort: "Acton Academy · Saburtalo"
+logoSubtitle: "Saburtalo"
+address: "10 Givi Kartozia St, Saburtalo"
+
+nextExhibition:
+  title: "The City We Built"
+
+nav:
+  - label: "About us"
+  - label: "Philosophy"
+  - label: "Clubs"
+  - label: "A day at school"
+  - label: "Fees"
+  - label: "Questions"
+  - label: "Articles"
+
+footer:
+  headline: "Your child's adventure starts here"
+  about:
+    - "Since 2025"
+    - "Member of the international Acton Academy network"
+  links:
+    - label: "The Acton story"
+
+seo:
+  title: "Acton Academy · Saburtalo"
+  description: "A learner-driven school for children aged 5–14 in Tbilisi. Georgian and English, IALDS accredited."

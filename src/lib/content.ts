@@ -1,74 +1,121 @@
 /**
- * Small helpers so pages never deal with locale folders or photo files directly.
+ * Small helpers so pages never deal with locale folders, translations or photo files directly.
+ *
+ * Languages: Georgian (src/content/<collection>/ka/) is the source and decides WHICH entries exist. For English, each
+ * entry is merged with its translation (same file name in <collection>/en/, in the `translations` collection) when one
+ * exists: the translation's fields win, anything it leaves out comes from Georgian, and the Markdown body is the
+ * translation's. Without a translation the Georgian entry is shown and `isUntranslated(entry, lang)` is true.
  */
 import { getCollection, getEntry, type CollectionKey, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { collections } from '@/content.config';
 import { defaultLang, type Lang } from '@/i18n/ui';
 
+type Translatable = Exclude<CollectionKey, 'photos' | 'translations'>;
+
+/** Folder of each collection under src/content/ (page copy shares pages/). */
+const FOLDER: Record<Translatable, string> = {
+  settings: 'settings', homePage: 'pages', aboutPage: 'pages', privacyPage: 'pages', pricePage: 'pages', faqPage: 'pages',
+  questionsPage: 'pages', editorialPages: 'pages', clubsPage: 'pages', articlesPage: 'pages',
+  clubs: 'clubs', studios: 'studios', faq: 'faq', questions: 'questions', team: 'team', testimonials: 'testimonials', articles: 'articles',
+};
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && !(v instanceof Date);
+
 /**
- * Entries of a collection for one language (files in src/content/<collection>/<lang>/).
- * Georgian is the source: the list is always the Georgian files. For another language each file is swapped for its
- * translation (same file name in the <lang>/ folder) when one exists; otherwise the Georgian entry is kept, and
- * `isUntranslated(entry, lang)` is true so the page can say so.
+ * Translation over source. Objects: field by field. Lists of objects (schedule, steps…): item by item, as many items
+ * as Georgian has (a new Georgian item shows in Georgian until it is translated). Lists of plain values (keywords,
+ * gains): the translation's list as written.
  */
-export async function getLocalized<C extends CollectionKey>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>[]> {
-  const all = (await getCollection(collection)) as CollectionEntry<C>[];
-  const source = all.filter((e) => e.id.startsWith(`${defaultLang}/`));
-  if (lang === defaultLang) return source;
-  const translated = new Map(all.filter((e) => e.id.startsWith(`${lang}/`)).map((e) => [slugOf(e.id), e]));
-  return source.map((e) => translated.get(slugOf(e.id)) ?? e);
+export function mergeTranslation(source: unknown, tr: unknown): unknown {
+  if (tr === undefined || tr === null) return source;
+  if (isPlainObject(source) && isPlainObject(tr)) {
+    const out: Record<string, unknown> = { ...source };
+    for (const [k, v] of Object.entries(tr)) out[k] = mergeTranslation(source[k], v);
+    return out;
+  }
+  if (Array.isArray(source) && Array.isArray(tr) && source.some(isPlainObject)) {
+    return source.map((item, i) => (i < tr.length ? mergeTranslation(item, tr[i]) : item));
+  }
+  return tr;
 }
 
-/** An entry by id, or undefined. (getEntry would print a warning for every missing translation.) */
-async function findEntry<C extends CollectionKey>(collection: C, id: string): Promise<CollectionEntry<C> | undefined> {
-  return ((await getCollection(collection)) as CollectionEntry<C>[]).find((e) => e.id === id);
+/** Translation entries by id ("clubs/en/art", "pages/en/home", "settings/en"). */
+async function translationsById() {
+  return new Map((await getCollection('translations')).map((e) => [e.id, e]));
 }
 
-/** One entry by file name, in `lang` if translated, else the Georgian one (or undefined if neither exists). */
-export async function getLocalizedEntry<C extends CollectionKey>(collection: C, slug: string, lang: Lang = defaultLang): Promise<CollectionEntry<C> | undefined> {
-  return ((lang !== defaultLang && (await findEntry(collection as any, `${lang}/${slug}`))) || (await getEntry(collection as any, `${defaultLang}/${slug}`))) as CollectionEntry<C> | undefined;
+function translationId(collection: Translatable, sourceId: string, lang: Lang) {
+  return collection === 'settings' ? `settings/${lang}` : `${FOLDER[collection]}/${lang}/${slugOf(sourceId)}`;
 }
 
-/** True when an English (or other) page shows a Georgian entry because its translation is missing. */
-export const isUntranslated = (entry: { id: string }, lang: Lang) => lang !== defaultLang && !entry.id.startsWith(`${lang}/`);
+/** The entry in `lang`: the Georgian entry merged with its translation, or the Georgian entry itself if there is none. */
+async function localize<C extends Translatable>(collection: C, entry: CollectionEntry<C>, lang: Lang): Promise<CollectionEntry<C>> {
+  if (lang === defaultLang) return entry;
+  const tr = (await translationsById()).get(translationId(collection, entry.id, lang));
+  if (!tr) return entry;
+  const merged = mergeTranslation(entry.data, tr.data);
+  const parsed = (collections[collection] as { schema: { safeParse: (v: unknown) => { success: boolean; data?: unknown; error?: { message: string } } } }).schema.safeParse(merged);
+  if (!parsed.success) throw new Error(`Translation ${tr.filePath} does not fit the ${collection} fields: ${parsed.error?.message}`);
+  const body = (tr as { body?: string }).body;
+  const isMarkdown = typeof tr.filePath === 'string' && tr.filePath.endsWith('.md');
+  return {
+    ...entry,
+    id: collection === 'settings' ? lang : `${lang}/${slugOf(entry.id)}`,
+    data: parsed.data,
+    ...(isMarkdown ? { body, rendered: (tr as { rendered?: unknown }).rendered, filePath: tr.filePath } : {}),
+  } as CollectionEntry<C>;
+}
+
+/** Entries of a collection in one language. The list is always the Georgian files; see the note at the top. */
+export async function getLocalized<C extends Translatable>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>[]> {
+  const source = (await getCollection(collection)) as CollectionEntry<C>[];
+  return Promise.all(source.map((e) => localize(collection, e, lang)));
+}
+
+/** One entry by file name (without .md) in `lang`, or undefined if there is no Georgian file of that name. */
+export async function getLocalizedEntry<C extends Translatable>(collection: C, slug: string, lang: Lang = defaultLang): Promise<CollectionEntry<C> | undefined> {
+  const entry = (await getCollection(collection)).find((e) => slugOf(e.id) === slug) as CollectionEntry<C> | undefined;
+  return entry && localize(collection, entry, lang);
+}
+
+/** True when a page in another language shows a Georgian entry because its translation file does not exist yet. */
+export const isUntranslated = (entry: { id: string }, lang: Lang) => lang !== defaultLang && !entry.id.startsWith(`${lang}/`) && entry.id !== lang;
 
 export async function getSettings(lang: Lang = defaultLang) {
-  const entry = (lang !== defaultLang && (await findEntry('settings', lang))) || (await getEntry('settings', defaultLang));
+  const entry = await getEntry('settings', defaultLang);
   if (!entry) throw new Error(`Missing src/content/settings/${defaultLang}.yaml`);
-  return entry.data;
+  return (await localize('settings', entry, lang)).data;
 }
 
 type PageKey = 'homePage' | 'aboutPage' | 'privacyPage' | 'pricePage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
+const PAGE_FILES: Record<PageKey, string> = { homePage: 'home', aboutPage: 'about', privacyPage: 'privacy', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' };
 
 /** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
 export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
-  const entry = (lang !== defaultLang && (await findEntry('editorialPages', `${lang}/${name}`))) || (await getEntry('editorialPages', `${defaultLang}/${name}`));
+  const entry = await getLocalizedEntry('editorialPages', name, lang);
   if (!entry) throw new Error(`Missing src/content/pages/${defaultLang}/${name}.md`);
   return entry;
 }
+
 export async function getPage<C extends PageKey>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>['data']> {
   const name = PAGE_FILES[collection];
-  const entry = ((lang !== defaultLang && (await findEntry(collection as PageKey, `${lang}/${name}`))) ||
-    (await getEntry(collection as PageKey, `${defaultLang}/${name}`))) as CollectionEntry<C> | undefined;
+  const entry = await getLocalizedEntry(collection, name, lang);
   if (!entry) throw new Error(`Missing src/content/pages/${defaultLang}/${name}.yaml`);
-  return entry.data;
+  return entry.data as CollectionEntry<C>['data'];
 }
 
-const PAGE_FILES: Record<PageKey, string> = { homePage: 'home', aboutPage: 'about', privacyPage: 'privacy', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' };
-
-/** Which page-copy file each page uses (path without language prefix → collection). Used for the "not translated" note. */
-const ROUTE_FILES: Record<string, PageKey | 'philosophy'> = {
-  '/': 'homePage', '/about': 'aboutPage', '/privacy': 'privacyPage', '/price': 'pricePage', '/faq': 'faqPage',
-  '/questions': 'questionsPage', '/articles': 'articlesPage', '/clubs': 'clubsPage', '/philosophy': 'philosophy',
+/** Which page-copy file each page uses (path without language prefix). Used for the "page not translated" note. */
+const ROUTE_FILES: Record<string, string> = {
+  '/': 'home', '/about': 'about', '/privacy': 'privacy', '/price': 'price', '/faq': 'faq',
+  '/questions': 'questions', '/articles': 'articles', '/clubs': 'clubs', '/philosophy': 'philosophy',
 };
 
 /** True when the page at `path` (no language prefix) has no translation of its page-copy file in `lang`. */
 export async function isPageUntranslated(path: string, lang: Lang): Promise<boolean> {
   if (lang === defaultLang) return false;
-  const key = ROUTE_FILES[path.replace(/\/$/, '') || '/'];
-  if (!key) return false;
-  if (key === 'philosophy') return !(await findEntry('editorialPages', `${lang}/philosophy`));
-  return !(await findEntry(key, `${lang}/${PAGE_FILES[key]}`));
+  const name = ROUTE_FILES[path.replace(/\/$/, '') || '/'];
+  return Boolean(name) && !(await translationsById()).has(`pages/${lang}/${name}`);
 }
 
 /** The slug part of an entry id: "ka/network-history" → "network-history". */

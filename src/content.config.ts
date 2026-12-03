@@ -20,7 +20,7 @@ const photoId = z.string();
 
 /* ---------- Site-wide settings (contacts, nav, dates) ---------- */
 const settings = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/settings' }),
+  loader: glob({ pattern: 'ka.yaml', base: './src/content/settings' }),
   schema: z.object({
     schoolName: z.string(),
     schoolNameShort: z.string(),
@@ -63,7 +63,7 @@ const sectionHeading = z.object({
 });
 
 const homePage = defineCollection({
-  loader: glob({ pattern: '**/home.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/home.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({
@@ -152,7 +152,7 @@ const homePage = defineCollection({
 });
 
 const aboutPage = defineCollection({
-  loader: glob({ pattern: '**/about.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/about.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({
@@ -182,7 +182,7 @@ const aboutPage = defineCollection({
 
 /** Photo and data rules page (/privacy), calm editorial layout. Footer link "ფოტოების და მონაცემების წესი". */
 const privacyPage = defineCollection({
-  loader: glob({ pattern: '**/privacy.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/privacy.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string() }),
@@ -193,7 +193,7 @@ const privacyPage = defineCollection({
 });
 
 const faqPage = defineCollection({
-  loader: glob({ pattern: '**/faq.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/faq.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
@@ -205,7 +205,7 @@ const faqPage = defineCollection({
 /** Calm editorial page texts in pages/<lang>/: philosophy.md (/philosophy). Frontmatter = page bits, body = the text.
  *  (Articles can use the same design with `layout: editorial`.) */
 const editorialPages = defineCollection({
-  loader: glob({ pattern: '**/philosophy.md', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/philosophy.md', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }).optional(),
     label: z.string().optional(),
@@ -216,7 +216,7 @@ const editorialPages = defineCollection({
 
 /** Weekly-question archive page (/questions). The questions themselves: src/content/questions/<lang>/. */
 const questionsPage = defineCollection({
-  loader: glob({ pattern: '**/questions.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/questions.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), lead: z.string() }),
@@ -230,7 +230,7 @@ const questionsPage = defineCollection({
 /** The fixed article topic list. Labels and colours: src/content/pages/ka/articles.yaml → topics. Add a topic in both places. */
 export const ARTICLE_TOPICS = ['method', 'life', 'quests', 'clubs', 'parents', 'acton'] as const;
 const articlesPage = defineCollection({
-  loader: glob({ pattern: '**/articles.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/articles.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
@@ -247,7 +247,7 @@ const articlesPage = defineCollection({
 /** Club interest groups. Labels: src/content/pages/ka/clubs.yaml → categories. */
 export const CLUB_CATEGORIES = ['create', 'tech', 'bizsport'] as const;
 const clubsPage = defineCollection({
-  loader: glob({ pattern: '**/clubs.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/clubs.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     /** Facts shared by every club. `price` is a number (GEL per club per month), used for the live total. */
@@ -350,7 +350,7 @@ const clubsPage = defineCollection({
 
 /* ---------- Repeating content (one Markdown file per item) ---------- */
 const studios = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/studios' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/studios' }),
   schema: z.object({
     name: z.string(),
     ageMin: z.number().int(),
@@ -368,7 +368,7 @@ const studios = defineCollection({
 
 /* ---------- After-school clubs (კლუბები): one file per club, body = description ---------- */
 const clubs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/clubs' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/clubs' }),
   schema: z.object({
     name: z.string(),
     order: z.number().default(100),
@@ -397,7 +397,7 @@ const clubs = defineCollection({
 
 export const FAQ_CATEGORIES = ['status', 'learning', 'progress', 'daily', 'enrollment', 'clubs'] as const;
 const faq = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/faq' }),
   schema: z.object({
     question: z.string(),
     category: z.enum(FAQ_CATEGORIES),
@@ -417,7 +417,7 @@ const faq = defineCollection({
 
 export const QUESTION_TOPICS = ['fairness', 'science', 'money', 'people'] as const;
 const questions = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/questions' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/questions' }),
   schema: z.object({
     number: z.number().int().positive(),
     week: z.coerce.date(),
@@ -434,7 +434,7 @@ const questions = defineCollection({
 });
 
 const team = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/team' }),
   schema: z.object({
     name: z.string(),
     /** guide / admin = shown on the About page team block. contributor = only an article author (a founder, a parent…).
@@ -452,7 +452,7 @@ const team = defineCollection({
 });
 
 const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -465,7 +465,7 @@ const testimonials = defineCollection({
 
 /* ---------- Articles (სტატიები) ---------- */
 const articles = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  loader: glob({ pattern: 'ka/**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
     /** Optional: the words of the title to show on the highlight bar (must appear in `title`). */
@@ -531,7 +531,7 @@ const priceCalc = z.object({
 });
 
 const pricePage = defineCollection({
-  loader: glob({ pattern: '**/price.yaml', base: './src/content/pages' }),
+  loader: glob({ pattern: 'ka/price.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
@@ -545,4 +545,14 @@ const pricePage = defineCollection({
   }),
 });
 
-export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };
+/* ---------- Translations (English) ----------
+ * Same file name in an en/ folder next to the Georgian one (settings: settings/en.yaml). A translation holds only
+ * the texts: every field it leaves out (numbers, dates, photos, links, order…) is taken from the Georgian file, so
+ * prices or photos changed in Georgian never go stale in English. src/lib/content.ts merges the two and checks the
+ * result against the collection's schema above. See docs/I18N.md. */
+const translations = defineCollection({
+  loader: glob({ pattern: ['*/en/**/*.{md,yaml}', 'settings/en.yaml'], base: './src/content' }),
+  schema: z.record(z.string(), z.unknown()),
+});
+
+export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos, translations };

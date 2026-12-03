@@ -13,7 +13,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/design-system'),
       // Each URL lists its other-language twin (hreflang), like the <link rel="alternate"> tags in BaseLayout.
-      i18n: { defaultLocale: 'ka', locales: { ka: 'ka-GE', en: 'en' } },
+      i18n: { defaultLocale: 'ka', locales: { ka: 'ka', en: 'en' } },
     }),
   ],
   i18n: {
