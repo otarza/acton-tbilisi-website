@@ -43,7 +43,8 @@ const settings = defineCollection({
     footer: z.object({
       headline: z.string(),
       headlineAccent: z.string().default(''),
-      about: z.array(z.string()),
+      /** Lines under the school name. A line can be plain text, or { link, href, after } for a linked part followed by text. */
+      about: z.array(z.union([z.string(), z.object({ link: z.string(), href: z.string(), after: z.string().default('') })])),
       /** Extra links in the footer's first (school) column, e.g. the history page. */
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     }),
