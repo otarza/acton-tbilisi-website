@@ -6,7 +6,7 @@
  *
  * Accessibility rules baked in:
  *  - Never put white text on --color-cyan (#00C0FF): contrast is only 2.1:1. On cyan, text is always navy.
- *  - Highlight bars (--color-hl) carry navy text and are only used on large headings.
+ *  - Highlight bars (--color-hl) carry white text and are only used on large headings.
  *  - --color-hl is the logo's eagle blue. Small text on it, or drawn in it on navy, is white (contrast).
  *  - Never use CSS text-transform: uppercase on Georgian. Use the <Caps> component / toMtavruli() instead.
  */

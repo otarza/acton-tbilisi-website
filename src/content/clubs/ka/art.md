@@ -2,10 +2,10 @@
 name: "ხელოვნება და კრეატიულობა"  # confirmed (Vakho, 2026-11-29)
 order: 1
 category: create
-tagline: "ფერი, ფორმა და საკუთარი სტილი"
+summary: "მეგზურ თეა გელაშვილთან ერთად მოსწავლეები ხელოვნების მიმართულებებს აღმოაჩენენ და საკუთარ ხედვას გამოხატავენ."  # card text on /clubs: short, from the full text below
 icon: "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z M7.5 11h.01 M10 7h.01 M15 7h.01"
 colors: { bg: "#FFF4D1", fg: "#7A5600" }
-photo: clubs-art-group
+photo: club-poster-art
 days: [0, 2]  # confirmed weekdays: 0 = Monday … 4 = Friday
 ages: "5–15"  # confirmed
 status: active  # active = meets on fixed days; forming = group is being formed, days not fixed yet
@@ -16,7 +16,13 @@ activities:
 gains: ["თავისუფალი გამოხატვა", "დაკვირვება", "ნამუშევრის წარდგენა", "ხელის მოტორიკა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
-draftDetails: true  # tagline, activities and gains on the club page were drafted for the design: still to be reviewed
+draftDetails: true  # activities and gains on the club page were drafted for the design: still to be reviewed
 ---
 
-ხატვა, ძერწვა და კოლაჟი. მოსწავლე სხვადასხვა მასალას სცდის, მეგობრების ნამუშევრებს უყურებს და თანდათან საკუთარ სტილს პოულობს.
+ხელოვნების და კრეატიულობის კლუბი იქნება სივრცე მოსწავლეებისთვის, სადაც ისინი მეგზურთან ერთად აღმოაჩენენ ხელოვნების სხვადასხვა მიმართულებას — პრიმიტიული ხელოვნებიდან დაწყებული და თანამედროვეთი დამთავრებული.
+
+მეგზურის მხარდაჭერით, მოსწავლეები გამოცდიან მრავალფეროვან ტექნიკებსა და ვიზუალურ საშუალებებს საკუთარი ისტორიების გადმოსაცემად, გაეცნობიან ხელოვანთა ამბებს, გამოთქვამენ საკუთარ ხედვას და ჩამოაყალიბებენ დამოუკიდებელ აზრს ხელოვნების ნიმუშებზე.
+
+„ჩემს ცხოვრებაში ყველაზე მნიშვნელოვანი აღმოჩენები სწორედ იმ ადამიანებმა განაპირობეს, ვინც მასწავლეს არა ხატვა, არამედ ხელოვნების დანახვა და საკუთარი თავის გამოხატვა.
+
+ჩემი მიზანია, ბავშვებს გავუზიარო ეს გამოცდილება და დავეხმარო მათ სამყაროს საკუთარი ხედვით აღმოჩენაში“ — ამ კლუბში ჩვენი მეგზური თეა გელაშვილი იქნება, კინოს მხატვარი, რომელიც პარალელურად 12 წელია მოსწავლეებთანაც მუშაობს.

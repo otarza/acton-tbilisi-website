@@ -136,7 +136,7 @@ const homePage = defineCollection({
       formTitle: z.string(),
     }),
     faqPreview: z.object({ label: z.string(), allLink: z.string() }),
-    /** Homepage clubs section (after "day"). Club names, taglines and icons come from the clubs collection. */
+    /** Homepage clubs section (after "day"). Club names and icons come from the clubs collection. */
     /** Short block linking to /philosophy (between the daily schedule/clubs and the fit check). */
     philosophy: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/philosophy'), photos: z.array(photoId).default([]) }),
     clubs: z.object({
@@ -320,7 +320,7 @@ const clubsPage = defineCollection({
       schoolOther: z.string(),
       agePlaceholder: z.string(),
       ageSuffix: z.string(),
-      note: z.string(),
+      note: z.string().default(''),
       success: z.string(),
       successChoice: z.string(),
       successNone: z.string(),
@@ -375,7 +375,8 @@ const clubs = defineCollection({
     name: z.string(),
     order: z.number().default(100),
     category: z.enum(CLUB_CATEGORIES),
-    tagline: z.string(),
+    /** Short card text on /clubs (about 100–120 characters, so the cards stay even). The body is the full text on the club page. */
+    summary: z.string(),
     /** SVG path data (24×24 viewBox, stroked) for the club icon. */
     icon: z.string(),
     /** Light tile background + dark icon/text colour. Pick a pair with at least 4.5:1 contrast. */
@@ -391,7 +392,7 @@ const clubs = defineCollection({
     activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     gains: z.array(z.string()).default([]),
     guide: z.object({ name: z.string(), bio: z.string(), photo: photoId.optional() }).optional(),
-    /** true = tagline, activities and gains (club page) are drafts still to be reviewed (outlined on previews). */
+    /** true = activities and gains (club page) are drafts still to be reviewed (outlined on previews). */
     draftDetails: z.boolean().default(false),
     placeholder,
   }),

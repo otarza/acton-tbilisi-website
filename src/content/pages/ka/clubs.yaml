@@ -1,7 +1,8 @@
 # CLUBS PAGE COPY (Georgian): /clubs and every /clubs/<club> page.
 # The clubs themselves live in src/content/clubs/ka/ (one file each). Confirmed club FAQ answers live in
 # src/content/faq/ka/ with `category: clubs` (the assistant answers from those too).
-# Confirmed by Vakho (2026-11-29): 7 clubs (5 meet on fixed days, 2 groups are being formed), ages 5–17 by club,
+# Confirmed by Vakho (2026-11-29): 7 clubs (5 meet on fixed days, 2 groups are being formed), ages 5–17 by club;
+# 2026-12-03: literature (8–17), Socrates (12–17) and hiking (12–17) added as forming groups,
 # other schools welcome at the same price, twice a week on weekdays, 16:00–18:00 (changed 2026-11-30),
 # 150 GEL per club per month (two clubs 300 GEL), phone +995 500 50 36 05.
 seo:
@@ -87,11 +88,11 @@ join:
   chooseHint: "აირჩიეთ ერთი ან რამდენიმე კლუბი"
   whichClubs: "რომელი კლუბი?"
   school: "სად სწავლობს?"
-  schoolOurs: "ექტონის აკადემიაში"
+  schoolOurs: "ექტონში"
   schoolOther: "სხვა სკოლაში"
   agePlaceholder: "აირჩიეთ"
   ageSuffix: "წლის"
-  note: "ნომერს მხოლოდ ამ განაცხადისთვის გამოვიყენებთ."
+  note: ""  # optional line next to the send button (removed 2026-12-03)
   success: "გმადლობთ! მალე დაგირეკავთ."
   successChoice: "თქვენი არჩევანი: {clubs}."
   successNone: "კლუბს ერთად შევარჩევთ ზარისას."
@@ -101,10 +102,7 @@ join:
 faq:
   title: "ხშირი"
   accent: "კითხვები"
-  pending:
-    - q: "შეიძლება ჯერ ერთხელ მოვიდეს და ვნახოთ?"
-      a: "[დასადასტურებელია: საცდელი შეხვედრის წესი]"
-      placeholder: true
+  pending: []  # the trial-visit question is answered now: src/content/faq/ka/clubs-trial-visit.md (2026-12-03)
 
 # Single club page (/clubs/<club>)
 club:
@@ -137,7 +135,7 @@ club:
     audience: "ვისთვის"
     price: "ღირებულება"
   groupSize:
-    value: "[მაქს. მოსწავლე]"
-    placeholder: true
+    value: "მაქსიმუმ 15 მოსწავლე"
+    placeholder: false  # confirmed by the school 2026-12-03
   question: "კითხვა გაქვთ? ყველაფერს გიპასუხებთ."
   related: { title: "შეიძლება", accent: "ესეც", after: "მოეწონოს", all: "ყველა კლუბი →", see: "ნახვა →" }

@@ -56,17 +56,17 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
           <div class="field"><label for="cs-name">{f.parentName}</label><input id="cs-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
           <div class="field"><label for="cs-phone">{f.phone}</label><input id="cs-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="5XX XX XX XX" /></div>
           <div class="field"><label for="cs-age">{f.childAge}</label>
-            <select id="cs-age" name="childAge"><option value="">{j.agePlaceholder}</option>{ages.map((a) => <option value={a}>{a} {j.ageSuffix}</option>)}</select>
+            <div class="select-wrap"><select id="cs-age" name="childAge"><option value="">{j.agePlaceholder}</option>{ages.map((a) => <option value={a}>{a} {j.ageSuffix}</option>)}</select></div>
           </div>
           <div class="field"><label for="cs-school">{j.school}</label>
-            <select id="cs-school" name="school"><option value="ours">{j.schoolOurs}</option><option value="other">{j.schoolOther}</option></select>
+            <div class="select-wrap" style="--pick-cols: 1"><select id="cs-school" name="school"><option value="ours">{j.schoolOurs}</option><option value="other">{j.schoolOther}</option></select></div>
           </div>
         </div>
         <label class="csign__consent"><input type="checkbox" name="consent" required /> <span>{f.consent}</span></label>
         <Turnstile />
         <div class="row" style="--row-gap: 12px; align-items: center">
           <Button type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</Button>
-          <span class="xs muted">{j.note}</span>
+          {j.note && <span class="xs muted">{j.note}</span>}
         </div>
         <p class="csign__status" role="status" aria-live="polite"></p>
         <template data-msg="error">{f.error} <a href={s.phoneHref}>{s.phone}</a></template>
@@ -176,6 +176,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
   .cbox input:focus-visible + span { outline: 3px solid var(--color-navy); outline-offset: 2px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field input, .field select { min-height: 52px; border-radius: var(--radius-control); border: 2px solid var(--color-line); padding: 0 16px; font: inherit; font-size: 16px; color: var(--color-navy); background: var(--color-white); width: 100%; box-sizing: border-box; }
+  .field select { padding-right: 44px; } /* room for the dropdown arrow (.select-wrap) */
   .field input:focus, .field select:focus { outline: 3px solid var(--color-hl); border-color: var(--color-navy); }
   .csign__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
   .csign__consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }

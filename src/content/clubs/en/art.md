@@ -1,7 +1,6 @@
 ---
 # English translation of clubs/ka/art.md: texts only. Days, ages, photo, colours and status come from the Georgian file.
 name: "Art and creativity"
-tagline: "Colour, form and a style of your own"
 activities:
   - { title: "Materials", text: "Paint, clay, paper and whatever we have to hand" }
   - { title: "A big piece", text: "Together we paint a mural, like a rainbow" }

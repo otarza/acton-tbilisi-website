@@ -1,7 +1,6 @@
 ---
 # English translation of clubs/ka/business.md: texts only. Days, ages, photo, colours and status come from the Georgian file.
 name: "Business"
-tagline: "From an idea to the first sale"
 activities:
   - { title: "Idea", text: "Looking for a problem people would pay to solve" }
   - { title: "Costs and price", text: "Counting materials and time, and setting a price" }

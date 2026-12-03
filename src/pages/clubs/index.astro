@@ -24,7 +24,6 @@ const p = await getPage('clubsPage', lang);
 const ui = t(lang).clubs;
 const clubs = await getClubs(lang);
 const cats = CLUB_CATEGORIES.filter((k) => clubs.some((c) => c.data.category === k));
-const firstParagraph = (md = '') => md.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)[0] ?? '';
 const faqs = await Promise.all(
   (await getLocalized('faq', lang)).filter((f) => f.data.category === 'clubs').sort((a, b) => a.data.order - b.data.order)
     .map(async (f) => ({ ...f, slug: slugOf(f.id), Content: (await render(f)).Content })),
@@ -96,7 +95,7 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
             <div class="ccard__body stack" style="--stack-gap: 12px">
               <span class="ccard__cat">{p.categories[c.category]}</span>
               <div class="ccard__head"><span class="cico"><ClubIcon d={c.icon} size={26} /></span><h3 class="display h3 ccard__name"><a href={clubUrl(club)}>{c.name}</a></h3></div>
-              <p class="ccard__desc" data-placeholder={c.placeholder || undefined}>{firstParagraph(club.body)}</p>
+              <p class="ccard__desc" data-placeholder={c.placeholder || undefined}>{c.summary}</p>
               {c.status === 'forming' ? (
                 <div class="ccard__forming"><span class="cform">{p.list.forming}</span><span class="meta">{p.list.formingNote}</span></div>
               ) : (
@@ -229,8 +228,11 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   .ccard[hidden] { display: none; }
   .ccard:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
   .ccard.is-chosen { border: 3px solid var(--color-navy); }
-  .ccard__cover { height: 200px; position: relative; }
-  .ccard__cover :global(img) { object-position: center 30%; }
+  /* 2:1 at every width, so the poster crop (and the club name on it) is the same on all screens. */
+  .ccard__cover { aspect-ratio: 2 / 1; position: relative; overflow: hidden; }
+  .ccard__cover :global(.photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Club covers are square posters (logo on top, name in the middle): show the name, not the logo. */
+  .ccard__cover :global(img) { object-position: center 65%; }
   .ccard__cat { font-size: var(--text-xs); font-weight: 800; color: var(--color-blue); }
   .ccard__forming { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
   .cform { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 10px; font-size: var(--text-xs); font-weight: 800; background: var(--color-bg-sky); color: var(--color-navy); border: 1px solid var(--color-line-strong); }
@@ -240,7 +242,8 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   .ccard__name { margin: 0; font-size: 24px; line-height: 1.2; }
   .ccard__name a { color: inherit; text-decoration: none; }
   .ccard__name a:hover { text-decoration: underline; }
-  .ccard__desc { margin: 0; font-size: 16px; line-height: 1.55; }
+  /* Grows to fill, so the days, facts and buttons line up across a row even when one text is a line longer. */
+  .ccard__desc { margin: 0; font-size: 16px; line-height: 1.55; flex: 1; }
   .ccard__days { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .ccard__days .meta { margin-left: 4px; }
   .cday { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 30px; padding: 0 8px; border-radius: 10px; font-size: var(--text-xs); font-weight: 800; background: var(--color-bg-ice); color: var(--color-muted); }

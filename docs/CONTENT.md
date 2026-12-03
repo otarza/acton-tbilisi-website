@@ -77,21 +77,21 @@ the school has not answered yet, shown with `placeholder: true`. Confirmed club 
 name: "რობოტიკა"
 order: 3                     # position everywhere (list, switcher, form)
 category: tech               # create | tech | bizsport (labels in pages/ka/clubs.yaml → categories)
-tagline: "ააწყე, დააპროგრამე, აამოძრავე"
+summary: "…"                 # card text on /clubs: short (about 100–120 characters, so cards stay even), matching the full text
 icon: "M6 9h12v10H6z …"      # SVG path data, 24×24, stroked line icon
 colors: { bg: "#E9FDFE", fg: "#00707A" }   # light tile + dark icon/text; check-content requires 4.5:1 contrast
-photo: clubs-gamelab         # optional photo id; without it the card has no picture (club page: coloured icon tile)
+photo: club-poster-robotics  # optional photo id (square club poster); card crops it 2:1 around the name, club page shows it whole
 days: [1, 3]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
 ages: "7–12"                 # shown as "7–12 წელი"
 status: active               # active | forming (group being formed: no days yet, card shows "ჯგუფი იკრიბება")
-draftDetails: true           # tagline, activities and gains still drafts (outlined on previews); placeholder = the description
+draftDetails: true           # activities and gains still drafts (outlined on previews); placeholder = the description
 activities:                  # "რას აკეთებენ მოსწავლეები" cards
   - { title: "აწყობა", text: "…" }
 gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills
 guide: { name: "…", bio: "…" }   # optional; without it a placeholder guide card is shown
 placeholder: true
 ```
-Body (Markdown) = the description (its first paragraph is used on the list card). The sign-up form on `/clubs#join`
+Body (Markdown) = the full description, shown on the club page (the card uses `summary`). The sign-up form on `/clubs#join`
 posts to `/api/lead` with `type: "club"` (see BACKEND.md); `/clubs?club=<slug>#join` pre-selects a club.
 
 ### `faq/ka/<slug>.md` — one question per file

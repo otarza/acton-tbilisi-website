@@ -1,7 +1,6 @@
 ---
 # English translation of clubs/ka/table-tennis.md: texts only. Days, ages, photo, colours and status come from the Georgian file.
 name: "Table tennis"
-tagline: "Speed, focus and fair play"
 activities:
   - { title: "Technique", text: "Strokes, serves and footwork" }
   - { title: "Pairs", text: "Playing with different partners" }
