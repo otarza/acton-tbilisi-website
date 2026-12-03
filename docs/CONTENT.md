@@ -22,7 +22,8 @@ otherwise break YAML (`title: "ფასი: 1000 ₾"`).
 
 ### `settings/ka.yaml` — site-wide
 School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, links (`bookingUrl` =
-Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`),
+Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`), `turnstileSiteKey` (public key of the
+forms' spam check, empty = off, see docs/BACKEND.md),
 `nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
 
 ### `pages/ka/home.yaml` — homepage, in page order
