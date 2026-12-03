@@ -32,7 +32,7 @@ migrations_dir = "migrations"
 # The live site (actonsaburtalo.edu.ge).
 [env.production.vars]
 DEPLOY_ENV = "production"
-SHEET_URL = ""   # optional: the Google Sheet's address, linked from staff alerts
+# SHEET_URL (the Google Sheet's address, for the alert button) is a secret: this repository is public.
 
 [[env.production.d1_databases]]
 binding = "DB"

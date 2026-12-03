@@ -32,6 +32,7 @@ export interface Submission {
   sheet_synced_at: string | null;
   notified_at: string | null;
   emailed_at: string | null;
+  sheet_url: string | null;
   attempts: number;
   last_error: string | null;
   purge_after: string;
@@ -50,6 +51,7 @@ export async function insertSubmission(env: Env, s: NewSubmission): Promise<Subm
     sheet_synced_at: null,
     notified_at: null,
     emailed_at: null,
+    sheet_url: null,
     attempts: 0,
     last_error: null,
     purge_after: addMonths(received, RETENTION_MONTHS),
@@ -86,7 +88,6 @@ export function alertText(env: Env, s: Submission): string {
   } else if (s.preferred_time) {
     lines.push(`სასურველი დრო: ${s.preferred_time}`);
   }
-  if (env.SHEET_URL) lines.push(`ცხრილი: ${env.SHEET_URL}`);
   lines.push(`ID: ${s.id}`);
   return lines.join('\n');
 }
@@ -115,12 +116,18 @@ export async function syncSubmission(env: Env, s: Submission): Promise<void> {
   let sheet = s.sheet_synced_at;
   let notified = s.notified_at;
   let emailed = s.emailed_at;
+  let sheetUrl = s.sheet_url;
   if (!sheet && sheetsConfigured(env)) {
     const r = await callSheets(env, sheetPayload(s));
-    if (r.ok) sheet = nowIso(); else errors.push('sheet');
+    if (r.ok) {
+      sheet = nowIso();
+      if (typeof r.data?.url === 'string' && r.data.url.startsWith('https://')) sheetUrl = r.data.url;
+    } else errors.push('sheet');
   }
   if (!notified && telegramConfigured(env)) {
-    if (await sendTelegram(env, alertText(env, s))) notified = nowIso(); else errors.push('telegram');
+    const url = sheetUrl || env.SHEET_URL;
+    const button = url ? { text: '📋 ცხრილში ნახვა', url } : undefined;
+    if (await sendTelegram(env, alertText(env, s), button)) notified = nowIso(); else errors.push('telegram');
   }
   if (!emailed && emailConfigured(env)) {
     const { subject, body } = emailText(s);
@@ -128,6 +135,6 @@ export async function syncSubmission(env: Env, s: Submission): Promise<void> {
   }
   const tried = (!s.sheet_synced_at && sheetsConfigured(env)) || (!s.notified_at && telegramConfigured(env)) || (!s.emailed_at && emailConfigured(env));
   if (!tried) return;
-  await env.DB!.prepare('UPDATE submissions SET sheet_synced_at = ?, notified_at = ?, emailed_at = ?, attempts = attempts + 1, last_error = ? WHERE id = ?')
-    .bind(sheet, notified, emailed, errors.length ? errors.join(',') : null, s.id).run();
+  await env.DB!.prepare('UPDATE submissions SET sheet_synced_at = ?, notified_at = ?, emailed_at = ?, sheet_url = ?, attempts = attempts + 1, last_error = ? WHERE id = ?')
+    .bind(sheet, notified, emailed, sheetUrl, errors.length ? errors.join(',') : null, s.id).run();
 }

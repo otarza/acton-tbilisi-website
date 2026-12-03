@@ -50,23 +50,25 @@ function doPost(e) {
 
 function addLead(d) {
   var sh = tab('Leads', LEAD_HEADERS);
-  if (d.id && hasId(sh, d.id)) return { ok: true, duplicate: true }; // a retry of a row that already arrived
+  var dup = d.id ? idRow(sh, d.id) : 0; // a retry of a row that already arrived
+  if (dup) return { ok: true, duplicate: true, url: rowUrl(sh, dup) };
   appendByHeader(sh, {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
     'Preferred time': d.preferredTime, 'Form': d.source, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
   });
-  return { ok: true };
+  return { ok: true, url: rowUrl(sh, sh.getLastRow()) };
 }
 
 function addClubSignup(d) {
   var sh = tab('Club signups', CLUB_HEADERS);
-  if (d.id && hasId(sh, d.id)) return { ok: true, duplicate: true };
+  var dup = d.id ? idRow(sh, d.id) : 0;
+  if (dup) return { ok: true, duplicate: true, url: rowUrl(sh, dup) };
   var school = d.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია';
   appendByHeader(sh, {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
     'School': school, 'Clubs': d.clubs, 'Club count': d.clubCount, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
   });
-  return { ok: true };
+  return { ok: true, url: rowUrl(sh, sh.getLastRow()) };
 }
 
 /**
@@ -222,15 +224,20 @@ function findRow(sh, name, value) {
   return 0;
 }
 
-/** True if one of the last 200 rows already has this ID (retries never create a second row). */
-function hasId(sh, id) {
+/** Row number of this ID among the last 200 rows, or 0 (retries never create a second row). */
+function idRow(sh, id) {
   var col = headers(sh).indexOf('ID');
   var last = sh.getLastRow();
-  if (col === -1 || last < 2) return false;
+  if (col === -1 || last < 2) return 0;
   var start = Math.max(2, last - 199);
   var values = sh.getRange(start, col + 1, last - start + 1, 1).getValues();
-  for (var i = 0; i < values.length; i++) if (String(values[i][0]) === String(id)) return true;
-  return false;
+  for (var i = 0; i < values.length; i++) if (String(values[i][0]) === String(id)) return start + i;
+  return 0;
+}
+
+/** A link that opens this tab with the row selected (used by the Telegram button). */
+function rowUrl(sh, row) {
+  return SpreadsheetApp.getActive().getUrl().replace(/\/edit.*$/, '') + '/edit#gid=' + sh.getSheetId() + '&range=' + row + ':' + row;
 }
 
 function out(obj) {

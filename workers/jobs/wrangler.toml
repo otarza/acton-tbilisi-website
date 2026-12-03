@@ -1,6 +1,6 @@
 # acton-forms-jobs: scheduled jobs for the website's form database. Deploy: see docs/BACKEND.md.
 # Secrets (same values as the Pages project, set once with `npx wrangler secret put <NAME>` from this folder):
-#   SHEETS_WEBHOOK_URL, SHEETS_WEBHOOK_SECRET, STAFF_EMAILS, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+#   SHEETS_WEBHOOK_URL, SHEETS_WEBHOOK_SECRET, SHEET_URL, STAFF_EMAILS, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 name = "acton-forms-jobs"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
@@ -8,7 +8,6 @@ workers_dev = false
 
 [vars]
 DEPLOY_ENV = "production"
-SHEET_URL = ""   # optional: the Google Sheet's address, linked from alerts
 
 [[d1_databases]]
 binding = "DB"
