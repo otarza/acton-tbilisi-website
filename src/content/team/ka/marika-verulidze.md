@@ -1,13 +1,7 @@
 ---
-name: მარიკა ვერულიძე
+name: "მარიკა ვერულიძე"
 group: guide
-role: "მეგზური · ინგლისური და საჯარო გამოსვლა"
-order: 4
-facts:
-  - "Acton-ის მომზადება ✓"
-  - "ნასამართლობის შემოწმება ✓"
-  - "პირველი დახმარება ✓"
-placeholder: true  # bio and facts must be confirmed by the person
+role: "მეგზური"
+photo: "guide-marika-verulidze"
+order: 6
 ---
-
-ინგლისურის და საჯარო გამოსვლის მეგზური ყველა სტუდიისთვის. ამზადებს ბავშვებს გამოფენებისთვის.

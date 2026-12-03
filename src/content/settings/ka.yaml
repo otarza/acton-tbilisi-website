@@ -1,26 +1,18 @@
-# Site-wide settings in Georgian. Used by the header, footer, announcement bar and forms.
+# Site-wide settings in Georgian. Used by the header, footer and forms.
 # Fields marked "placeholder" are not confirmed yet. Run `npm run placeholders` to list them.
 schoolName: ექტონის აკადემია
 schoolNameShort: ექტონის აკადემია · საბურთალო
-logoSubtitle: საბურთალო · ამერიკული სკოლა   # OPEN DECISION: "Acton Academy" vs "American School" naming (docs/OPEN-QUESTIONS.md)
-phone: +995 500 503 605
+logoSubtitle: "საბურთალო"   # the school's name is "ექტონის აკადემია - საბურთალო" (decided by Vakho 2026-11-27)
+phone: "+995 500 50 36 05"
 phoneHref: tel:+995500503605
 email: info@americanschool.ge
-address: საბურთალო, ვაჟა-ფშაველას გამზ. [№]
-addressPlaceholder: true
-responseTime: ვპასუხობთ 1 საათში
+address: "გივი კარტოზიას #10, საბურთალო"   # confirmed by Vakho 2026-11-29
+addressPlaceholder: false
 bookingUrl: https://calendly.com/admin-americanschool/30min
 messengerUrl: https://m.me/AmericanSchoolTbilisi
 whatsappUrl: https://wa.me/995500503605
 facebookUrl: https://www.facebook.com/AmericanSchoolTbilisi
 instagramUrl: https://www.instagram.com/american.school.tbilisi/
-
-announcement:
-  enabled: true
-  text: ღია კარის დღე · შაბათი, 5 დეკემბერი, 11:00
-  linkText: ადგილის დაჯავშნა →
-  href: /#join
-  placeholder: true
 
 nextExhibition:
   date: 2026-12-12
@@ -30,23 +22,29 @@ nextExhibition:
 nav:
   - label: "ჩვენ შესახებ"
     href: "/about"
+  - label: "ფილოსოფია"
+    href: "/philosophy"
+  - label: "კლუბები"
+    href: "/clubs"
   - label: "ერთი დღე"
     href: "/#day"
-  - label: "ქვიზი"
-    href: "/#fit"
+    header: false   # footer only (Vakho, 2026-11-29)
   - label: "ფასი"
-    href: "/#price"
+    href: "/price"
   - label: "კითხვები"
     href: "/faq"
   - label: "სტატიები"
     href: "/articles"
 
 footer:
-  headline: შენი თავგადასავალი
-  headlineAccent: იწყება აქ.
+  headline: "თქვენი შვილის თავგადასავალი აქ იწყება"
+  headlineAccent: ""   # optional highlighted words after the headline (none since 2026-11-29)
   about:
-    - ამერიკული სკოლა, 2025 წლიდან
-    - IALDS-ის აკრედიტებული
+    - "2025 წლიდან"
+    - "Acton Academy-ის საერთაშორისო ქსელის წევრი"
+  links:
+    - label: "ექტონის ისტორია"
+      href: "/articles/network-history"
 
 seo:
   title: ექტონის აკადემია · საბურთალო

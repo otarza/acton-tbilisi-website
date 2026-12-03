@@ -67,23 +67,31 @@ Before finishing any task: `npm run check && npm run build`.
 
 ```
 src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every field)
-  settings/ka.yaml           phone, email, address, nav, announcement bar, next exhibition date
+  settings/ka.yaml           phone, email, address, nav, next exhibition date
   pages/ka/home.yaml         every homepage section's text, in page order
-  pages/ka/about.yaml        about page text, investors list, safety, privacy
-  pages/ka/faq.yaml          FAQ page text, category + topic names
+  pages/ka/about.yaml        about page text (who we are), founders list (people only)
+  pages/ka/privacy.yaml      photo and data rules page /privacy (footer link)
+  pages/ka/faq.yaml          FAQ page text + category names
   faq/ka/*.md                one file per FAQ question (body = answer)
-  questions/ka/NNN.md        question of the week archive; highest number = current week
+  questions/ka/NNN.md        question of the week archive; highest number = current week (archive page: /questions)
+  pages/ka/questions.yaml    weekly-question archive page copy + topic names
+  pages/ka/price.yaml        admissions & fees page /price (fee card, per-day calculator, extras, terms, 4 steps)
+  pages/ka/philosophy.md     educational philosophy page /philosophy (frontmatter: SEO, heading, CTA; body = text)
   studios/ka/*.md            age groups (5–7, 8–11, 12–14)
-  team/ka/*.md               founders, guides and contributors (body = bio); article authors come from here
+  team/ka/*.md               guides, administration and contributors (body = bio); article authors come from here
   testimonials/ka/*.md       parent quotes (body = quote)
   articles/ka/*.md           articles / სტატიები (file name = URL /articles/<name>)
   pages/ka/articles.yaml     articles page copy, the 6 topic labels + colours, newsletter, homepage section 08
+  clubs/ka/*.md              after-school clubs / კლუბები (file name = URL /clubs/<name>; body = description)
+  pages/ka/clubs.yaml        clubs page copy + shared club facts (ages, time, price, phone), interest groups, weekdays
   photos.yaml                photo register: id, file, alt, consent
 src/assets/photos/           photo files (referenced by id, never by path)
 src/content.config.ts        the content schema (field names + types). Change docs/CONTENT.md with it.
-src/pages/                   routes: index, about, faq, articles/ (list, [slug], authors/[author]), design-system, 404
-src/components/              home/, about/, articles/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
+src/pages/                   routes: index, about, privacy, price, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
+src/components/              home/, about/, articles/, clubs/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
 src/lib/articles.ts          article helpers: reading time, author lookup, related articles
+src/lib/accordion.ts         animated FAQ accordion, one question open at a time (/faq and the homepage)
+src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs
 src/styles/tokens.css        design tokens (colours, type, spacing)
 src/i18n/ui.ts               interface strings
 functions/api/               Cloudflare Pages Functions: lead, vote, votes, subscribe (newsletter), feedback ("was it helpful")
@@ -99,10 +107,13 @@ docs/                        assistant/PLAYBOOK, SETUP.ka, PARTNER-ACCESS, CONTE
   If the change confirms a placeholder, remove `placeholder: true` from that block.
 - **Add an article** → `npm run new:article -- my-slug "სათაური" salome-davituliani`, write the body with `##`
   subheadings (they become the table of contents), pick 1–3 `topics` from the fixed list, set `draft: false`.
-  Cover must be a photo id from `photos.yaml`. The author must be a team file; a parent/investor who writes gets a
+  Cover must be a photo id from `photos.yaml`. The author must be a team file; a founder/parent who writes gets a
   team file with `group: contributor`. Reading time, author card, related articles and the homepage section are automatic.
 - **Add an article topic** → add the key to `ARTICLE_TOPICS` in `src/content.config.ts`, its label + colour to
   `topics` in `pages/ka/articles.yaml`, and the key list in `scripts/check-content.mjs`. Keep the list short.
+- **Add / change a club** → `src/content/clubs/ka/<slug>.md` (see docs/CONTENT.md). Price, time, ages and phone
+  shared by all clubs are in `pages/ka/clubs.yaml → facts`. Club weekdays are `days: [0, 2]` (0 = Monday).
+  Homepage tiles, the list, the weekly schedule, the sign-up form and `/clubs/<slug>` update automatically.
 - **New question of the week** (every Monday) → `npm run new:question -- "კითხვა?"`. On Friday, add
   `conclusion:` (the kids' summary) to that file. The homepage automatically shows the highest number.
 - **Add / edit an FAQ** → `src/content/faq/ka/`. Add `keywords:` so the assistant can find it; `chip:` makes it a

@@ -17,15 +17,22 @@ export async function getSettings(lang: Lang = defaultLang) {
   return entry.data;
 }
 
-type PageKey = 'homePage' | 'aboutPage' | 'faqPage' | 'articlesPage';
+type PageKey = 'homePage' | 'aboutPage' | 'privacyPage' | 'pricePage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
+
+/** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
+export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
+  const entry = await getEntry('editorialPages', `${lang}/${name}`);
+  if (!entry) throw new Error(`Missing src/content/pages/${lang}/${name}.md`);
+  return entry;
+}
 export async function getPage<C extends PageKey>(collection: C, lang: Lang = defaultLang): Promise<CollectionEntry<C>['data']> {
-  const name = { homePage: 'home', aboutPage: 'about', faqPage: 'faq', articlesPage: 'articles' }[collection];
+  const name = { homePage: 'home', aboutPage: 'about', privacyPage: 'privacy', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' }[collection];
   const entry = (await getEntry(collection as PageKey, `${lang}/${name}`)) as CollectionEntry<C> | undefined;
   if (!entry) throw new Error(`Missing src/content/pages/${lang}/${name}.yaml`);
   return entry.data;
 }
 
-/** The slug part of an entry id: "ka/saturday-market" → "saturday-market". */
+/** The slug part of an entry id: "ka/network-history" → "network-history". */
 export const slugOf = (id: string) => id.split('/').slice(1).join('/');
 
 /* ---------- Photos ---------- */

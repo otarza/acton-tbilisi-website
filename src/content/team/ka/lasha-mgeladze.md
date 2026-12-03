@@ -1,11 +1,7 @@
 ---
-name: ლაშა მგელაძე
-group: founder
-role: "დამფუძნებელი"
-order: 5
-facts:
-  - "დამფუძნებელი, 2025"
-placeholder: true  # bio and facts must be confirmed by the person
+name: "ლაშა მგელაძე"
+group: guide
+role: "მეგზური"
+photo: "guide-lasha-mgeladze"
+order: 4
 ---
-
-პასუხობს სივრცეზე, უსაფრთხოებასა და ყოველდღიურ ოპერაციებზე.

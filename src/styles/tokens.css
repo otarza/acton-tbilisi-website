@@ -6,7 +6,8 @@
  *
  * Accessibility rules baked in:
  *  - Never put white text on --color-cyan (#00C0FF): contrast is only 2.1:1. On cyan, text is always navy.
- *  - Highlight bars (--color-hl) always carry navy text.
+ *  - Highlight bars (--color-hl) carry navy text and are only used on large headings.
+ *  - --color-hl is the logo's eagle blue. Small text on it, or drawn in it on navy, is white (contrast).
  *  - Never use CSS text-transform: uppercase on Georgian. Use the <Caps> component / toMtavruli() instead.
  */
 :root {
@@ -16,7 +17,7 @@
   --color-blue: #2F6DCB;        /* section labels, links, progress, the "join" box */
   --color-blue-dark: #1F56A8;   /* link text, tags */
   --color-cyan: #00C0FF;        /* logo colour: hero bands, CTA bands, timeline lines. Navy text only. */
-  --color-hl: #7AFDFF;          /* highlight bars behind accent words; accents on navy */
+  --color-hl: #0080DF;          /* brand blue (the eagle in the logo): buttons on navy, highlight bars, accents, focus on navy */
   --color-trail: #9FD8F5;       /* dashed timeline trails */
 
   /* Text */
@@ -36,7 +37,7 @@
   --color-qmark: rgba(11, 31, 74, .10); /* giant "?" shapes on cyan */
 
   /* Avatar circles (initials of team members / article authors). Navy text on all of them. */
-  --av-1: #7AFDFF;
+  --av-1: var(--color-hl);
   --av-2: #FFD84D;
   --av-3: #5BB8F5;
   --av-4: #F07C7E;
@@ -66,6 +67,7 @@
   --text-h2: clamp(34px, 4.4vw, 58px);
   --text-h1: clamp(46px, 6vw, 88px);
   --text-h1-home: clamp(44px, 5.4vw, 80px);
+  --text-h1-article: clamp(30px, 3.2vw, 44px);   /* calm editorial pages (e.g. /philosophy): title in max. 2 lines */
   --leading-body: 1.6;
   --leading-tight: 1.02;
 

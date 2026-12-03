@@ -1,15 +1,12 @@
 ---
-name: მკვლევრების სამყარო
+name: "პატარების სტუდია"
 ageMin: 8
 ageMax: 11
-photo: ant-quest
+photos: [ant-quest, spark-garden, spark-medals, spark-insects, spark-memory-game]   # temporary (2026-12-01): the four spark-* photos stay until this studio's own photos arrive
 color: blue
 order: 2
-points:
-  - მაქს. 10 ბავშვი ერთ მეგზურზე
-  - ბეჯები და პორტფოლიო
-  - შაბათის ბაზრობა
-placeholder: true  # ratios and features need confirmation
+points:   # confirmed by Vakho 2026-11-29
+  - "საბაზო უნარები საკუთარი ტემპით"
+  - "გუნდური პროექტები („თავგადასავლები“) და გამოფენა 6 კვირაში ერთხელ"
+  - "დაუფლების მედლები"
 ---
-
-ქვესტები, ექსპერიმენტები და საკუთარი სწავლის მართვა. ყოველ კვირას ბავშვი თავად წერს მიზნებს და ამოწმებს მათ.

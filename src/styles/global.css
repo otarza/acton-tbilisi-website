@@ -4,12 +4,15 @@
 @import '@fontsource/noto-sans-georgian/georgian-800.css';
 @import '@fontsource/noto-sans-georgian/georgian-900.css';
 @import '@fontsource/noto-sans-georgian/latin-400.css';
+@import '@fontsource/noto-sans-georgian/latin-600.css';
 @import '@fontsource/noto-sans-georgian/latin-700.css';
 @import '@fontsource/noto-sans-georgian/latin-900.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Links like /#price land with a little air above the section. */
+main [id] { scroll-margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -44,12 +47,23 @@ p { margin: 0; }
 .bg-sky { background: var(--color-bg-sky); }
 .bg-cyan { background: var(--color-cyan); color: var(--color-navy); }
 .bg-navy { background: var(--color-navy); color: var(--color-on-dark); }
-.bg-cyan a:not(.btn):not(.tag), .bg-cyan .muted, .bg-cyan .lead { color: var(--color-navy); }
+/* The navy header sits inside cyan page tops: its links keep their own light colours. */
+.bg-cyan a:not(.btn):not(.tag):not(.hdr-bar a), .bg-cyan .muted, .bg-cyan .lead { color: var(--color-navy); }
 a.tag { text-decoration: none; }
 a.tag:hover { text-decoration: underline; }
 
 /* Giant decorative "?" on cyan bands (aria-hidden) */
 .qmark-band { position: relative; overflow: hidden; }
+/* Calm page top (no cyan band, no big "?"), for editorial pages like /philosophy. */
+.top--calm { background: var(--color-bg); }
+/* Homepage on desktop (same breakpoint as the desktop menu): header + hero fill one screen.
+   The hero takes whatever height is left; on short screens it grows so nothing is cut off. */
+@media (min-width: 961px) {
+  .first-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  .first-screen > .top { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .first-screen > .top > .wrap { width: 100%; }
+  .first-screen > .top > .hero { flex: 1 0 auto; padding-top: 32px; padding-bottom: 32px; }
+}
 .qmark { position: absolute; font-weight: var(--weight-display); color: var(--color-qmark); line-height: 1; pointer-events: none; user-select: none; font-size: clamp(340px, 46vw, 560px); right: -20px; top: clamp(-140px, -9vw, -40px); }
 .qmark--big { font-size: clamp(340px, 52vw, 720px); right: -40px; top: clamp(-160px, -10vw, -40px); }
 .qmark-band > :not(.qmark) { position: relative; }
@@ -64,10 +78,11 @@ a.tag:hover { text-decoration: underline; }
 /* position+z-index keep the bar under the descenders of the line above (the heading isolates the stacking). */
 .display, .hl-host { isolation: isolate; }
 .hl { position: relative; z-index: -1; background: var(--color-hl); color: var(--color-navy); padding: 0 .1em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.bg-cyan .hl { background: var(--color-white); }
+/* White bar on cyan: shorter than the line, so it never touches the line above on two-line headings. */
+.bg-cyan .hl { background: linear-gradient(var(--color-white), var(--color-white)) 0 70% / 100% 74% no-repeat; }
 /* Small coloured words (dates, little labels) */
 .accent { color: var(--color-blue); }
-.bg-navy .accent { color: var(--color-hl); }
+.bg-navy .accent { color: var(--color-white); }
 .lead { font-size: 19px; color: var(--color-navy); max-width: 600px; }
 .muted { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
@@ -95,7 +110,7 @@ a.tag:hover { text-decoration: underline; }
 .tag--red { background: var(--tag-red-bg); color: var(--tag-red-fg); }
 .tag--gold { background: var(--tag-gold-bg); color: var(--tag-gold-fg); }
 .tag--green { background: var(--tag-green-bg); color: var(--tag-green-fg); }
-.tag--navy { background: var(--color-navy); color: var(--color-hl); }
+.tag--navy { background: var(--color-navy); color: var(--color-white); }
 
 /* Toggle chips / tabs used by interactive widgets */
 .choice { min-height: var(--tap); padding: 0 18px; border-radius: var(--radius-pill); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 16px; cursor: pointer; transition: transform .15s; }
@@ -131,6 +146,18 @@ a.tag:hover { text-decoration: underline; }
 .acc summary::after { content: "+"; color: var(--color-blue); font-size: 22px; line-height: 1; }
 .acc details[open] summary::after { content: "−"; }
 .acc details > :not(summary) { margin-top: 10px; }
+/* Smooth version, one question open at a time (src/lib/accordion.ts). Put the space above the answer on an element
+   inside .acc__body, so nothing snaps when the animation starts or ends. */
+.acc--smooth details > .acc__body { display: flow-root; margin-top: 0; }
+.acc--smooth [data-moving] > .acc__body { overflow: hidden; }
+/* Plus sign whose vertical line shrinks into a minus. */
+.acc--smooth summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; margin-top: 4px;
+  background: linear-gradient(var(--color-blue), var(--color-blue)) center / 14px 3px no-repeat, linear-gradient(var(--color-blue), var(--color-blue)) center / 3px 14px no-repeat;
+  transition: background-size .34s cubic-bezier(.4, 0, .2, 1);
+}
+.acc--smooth details[open] summary::after { content: ""; }
+.acc--smooth details[open]:not([data-closing]) summary::after { background-size: 14px 3px, 3px 0; }
 
 /* Animation helper */
 .pop { animation: pop .35s ease-out; }
@@ -154,7 +181,7 @@ a.tag:hover { text-decoration: underline; }
 .bg-navy .card { color: var(--color-ink); }
 .bg-navy .card .display { color: var(--color-navy); }
 .bg-navy .card .accent { color: var(--color-blue); }
-.bg-navy .card--glass { background: rgba(255, 255, 255, .06); border: 1px solid rgba(122, 253, 255, .25); color: var(--color-on-dark); }
+.bg-navy .card--glass { background: rgba(255, 255, 255, .06); border: 1px solid color-mix(in srgb, var(--color-hl) 45%, transparent); color: var(--color-on-dark); }
 .bg-navy .card--glass .display { color: var(--color-white); }
 .bar-row > :last-child { white-space: nowrap; }
 .row > * { min-width: 0; }

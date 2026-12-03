@@ -1,0 +1,28 @@
+---
+/** Short, calm text block linking to /philosophy, with an optional quiet row of photos. Text: pages/ka/home.yaml → philosophy. */
+import Button from '@/components/ui/Button.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { getPage } from '@/lib/content';
+const { philosophy: p } = await getPage('homePage');
+---
+<section class="wrap sec">
+  <div class="stack phil" style="--stack-gap: 16px">
+    <h2 id="philosophy-title" class="display h2 phil__t">{p.title}</h2>
+    <p class="lead phil__p">{p.text}</p>
+    <div class="phil__cta"><Button href={p.href} aria-describedby="philosophy-title">{p.link}</Button></div>
+  </div>
+  {p.photos.length > 0 && (
+    <div class="phil__photos">
+      {p.photos.map((id) => <div class="phil__ph"><Photo id={id} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 500px" /></div>)}
+    </div>
+  )}
+</section>
+<style>
+  /* The heading is wider than the text, so its first two words stay on one line on desktop. */
+  .phil__t { max-width: 1000px; text-wrap: balance; }
+  .phil__photos { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; }
+  .phil__ph { aspect-ratio: 3 / 2; border-radius: var(--radius-card); overflow: hidden; }
+  @media (max-width: 860px) { .phil__photos { grid-template-columns: 1fr; gap: 12px; } }
+  .phil__p { max-width: 740px; line-height: 1.7; }
+  .phil__cta { margin-top: 8px; }
+</style>

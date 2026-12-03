@@ -48,7 +48,8 @@ Claude-ში მზა ბრძანებებიც არის (და�
 | --- | --- |
 | ტელეფონი, ელფოსტა, მისამართი, ზედა ზოლი, გამოფენის თარიღი | `src/content/settings/ka.yaml` |
 | მთავარი გვერდის ტექსტი, ფასი, განრიგი | `src/content/pages/ka/home.yaml` |
-| „ჩვენ შესახებ“, ინვესტორები, უსაფრთხოება | `src/content/pages/ka/about.yaml` |
+| „ჩვენ შესახებ“ გვერდი (დამფუძნებლები, გუნდი, ისტორია) | `src/content/pages/ka/about.yaml` |
+| ფოტოების და მონაცემების წესი (/privacy) | `src/content/pages/ka/privacy.yaml` |
 | ხშირი კითხვები | `src/content/faq/ka/` (ერთი ფაილი = ერთი კითხვა) |
 | კვირის კითხვა | `src/content/questions/ka/` (ყველაზე დიდი ნომერი = ამ კვირის) |
 | გუნდი / მშობლების შეფასებები | `src/content/team/ka/` / `src/content/testimonials/ka/` |

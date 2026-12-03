@@ -7,37 +7,47 @@ const s = await getSettings();
 const ui = t();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
-<header class="hdr wrap">
-  <Logo name={s.schoolName} subtitle={s.logoSubtitle} />
+<header class="hdr-bar bg-navy">
+<div class="hdr wrap">
+  <Logo name={s.schoolName} subtitle={s.logoSubtitle} onDark />
   <nav class="hdr__nav" aria-label="მთავარი მენიუ">
-    {s.nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+    {s.nav.filter((n) => n.header).map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
   </nav>
   <div class="hdr__actions">
-    <Button href="/#join" size="sm" class="hdr__cta">{ui.bookMeeting}</Button>
+    <Button href="/#join" size="sm" variant="hl" class="hdr__cta">{ui.bookMeeting}</Button>
     <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-      <span class="sr-only">{ui.menu}</span><span aria-hidden="true" data-menu-icon>☰</span>
+      <span class="sr-only">{ui.menu}</span>
+      {/* Drawn icons, not the ☰ / ✕ characters: fonts place those off-centre. */}
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="hdr__open" d="M4 5h12M4 10h12M4 15h12" />
+        <path class="hdr__close" d="M5 5l10 10M15 5L5 15" />
+      </svg>
     </button>
   </div>
   <nav id="mobile-menu" class="hdr__mobile" hidden aria-label={ui.menu}>
-    {s.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    {s.nav.filter((n) => n.header).map((n) => <a href={n.href}>{n.label}</a>)}
   </nav>
+</div>
 </header>
 <script>
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')) {
     const menu = document.getElementById(btn.getAttribute('aria-controls')!)!;
-    const icon = btn.querySelector('[data-menu-icon]')!;
-    const set = (open: boolean) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); icon.textContent = open ? '✕' : '☰'; };
+    const set = (open: boolean) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
     btn.addEventListener('click', () => set(Boolean(menu.hidden)));
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
   }
 </script>
 <style>
-  .hdr { position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .hdr__nav { display: flex; gap: 22px; font-weight: 800; font-size: var(--text-sm); }
-  .hdr__nav a { color: var(--color-navy); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
-  .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { border-bottom-color: var(--color-navy); }
+  /* Full-width navy bar (the button colour); the content stays in the page width. Light items, brand-blue accents (`.bg-navy`). */
+  .hdr { position: relative; padding-top: 22px; padding-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px 16px; flex-wrap: wrap; }
+  .hdr__nav { display: flex; gap: 14px; font-weight: 800; font-size: var(--text-sm); }
+  .hdr__nav a { color: var(--color-white); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { border-bottom-color: var(--color-hl); }
   .hdr__actions { display: flex; align-items: center; gap: 10px; }
-  .hdr__burger { display: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--color-navy); color: var(--color-white); font-size: 20px; cursor: pointer; }
+  /* Smaller than the brand-blue button default (19px), at the school's request; between the button sizes 16 and 18. */
+  .hdr__actions :global(.hdr__cta) { font-size: 17px; }
+  .hdr__burger { display: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--color-hl); color: var(--color-white); padding: 0; cursor: pointer; }
+  .hdr__burger[aria-expanded="false"] .hdr__close, .hdr__burger[aria-expanded="true"] .hdr__open { display: none; }
   .hdr__mobile { flex-basis: 100%; display: flex; flex-direction: column; gap: 4px; }
   .hdr__mobile[hidden] { display: none; }
   .hdr__mobile a { background: var(--color-white); border-radius: var(--radius-sm); padding: 12px 16px; font-weight: 800; color: var(--color-navy); text-decoration: none; }

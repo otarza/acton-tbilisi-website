@@ -1,23 +1,37 @@
 ---
+/** Homepage "one real day" (#day): the confirmed schedule on the left, calm cards on the rhythm of the day on the right.
+ *  Text: pages/ka/home.yaml → day. The footer links here (/#day); the header menu does not. */
 import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import WeeklyQuestion from '@/components/shared/WeeklyQuestion.astro';
 const { day } = await getPage('homePage');
+const { num = '03' } = Astro.props as { num?: string };
 ---
 <section id="day" class="sec">
-  <div class="wrap row" style="--row-gap: 48px; align-items: flex-start">
-    <div class="stack" style="flex: 1 1 380px; --stack-gap: 20px">
-      <SectionHeading num="03" label={day.label} title={day.title} accent={day.accent} />
+  <div class="wrap stack" style="--stack-gap: 28px">
+    <SectionHeading num={num} label={day.label} title={day.title} accent={day.accent} />
+    <div class="day">
       <ol class="sched" data-placeholder={day.placeholder || undefined}>
         {day.schedule.map((s) => <li><b>{s.time} · {s.title}</b> {s.text}</li>)}
       </ol>
+      {day.rhythm.length > 0 && (
+        <div class="rhythm">
+          {day.rhythm.map((r) => <div class="rcard"><h3 class="rcard__t">{r.title}</h3><p class="rcard__p">{r.text}</p></div>)}
+          {day.rhythmLink && <a class="rhythm__a" href={day.rhythmHref}>{day.rhythmLink}</a>}
+        </div>
+      )}
     </div>
-    <div style="flex: 1 1 520px; min-width: 0"><WeeklyQuestion /></div>
   </div>
 </section>
 <style>
+  .day { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
   .sched { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--color-cyan); }
   .sched li { padding: 0 0 16px 24px; }
   .sched li:last-child { padding-bottom: 0; }
   .sched b { color: var(--color-navy); }
+  .rhythm { display: flex; flex-direction: column; gap: 14px; }
+  .rcard { background: var(--color-bg-sky); border-left: 3px solid var(--color-navy); border-radius: 0 var(--radius-card) var(--radius-card) 0; padding: 18px 20px; }
+  .rcard__t { font-size: var(--text-base); font-weight: 800; color: var(--color-navy); margin: 0 0 6px; line-height: 1.4; }
+  .rcard__p { margin: 0; font-size: var(--text-sm); line-height: 1.65; color: var(--color-ink); }
+  .rhythm__a { font-weight: 700; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 860px) { .day { grid-template-columns: 1fr; gap: 28px; } }
 </style>

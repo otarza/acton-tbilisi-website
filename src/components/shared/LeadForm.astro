@@ -21,10 +21,12 @@ const uid = `lf-${source}`;
   <label for={`${uid}-phone`}>{f.phone}</label>
   <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="5XX XX XX XX" />
   <label for={`${uid}-age`}>{f.childAge}</label>
-  <select id={`${uid}-age`} name="childAge">
-    <option value="">—</option>
-    {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => <option value={n}>{n}</option>)}
-  </select>
+  <div class="lead__select">
+    <select id={`${uid}-age`} name="childAge">
+      <option value="">{f.agePlaceholder}</option>
+      {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((n) => <option value={n}>{n} {f.ageSuffix}</option>)}
+    </select>
+  </div>
   {!compact && <>
     <label for={`${uid}-time`}>{f.preferredTime}</label>
     <input id={`${uid}-time`} name="preferredTime" type="text" maxlength="80" />
@@ -71,6 +73,39 @@ const uid = `lf-${source}`;
   .lead__title { font-size: 22px; margin-bottom: 8px; }
   .lead label { font-size: 14px; font-weight: 700; color: var(--color-navy); margin-top: 8px; }
   .lead input[type="text"], .lead input[type="tel"], .lead select { min-height: var(--tap); border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); padding: 0 14px; font-family: inherit; font-size: 16px; background: var(--color-white); color: var(--color-navy); }
+  /* Age: a real <select> (keyboard, screen readers and the phone's own picker keep working) with our own look. */
+  .lead__select { position: relative; }
+  .lead__select select { appearance: none; width: 100%; padding-right: 44px; cursor: pointer; transition: border-color .15s; }
+  .lead__select select:hover { border-color: var(--color-navy); }
+  .lead__select select:has(option[value=""]:checked) { color: var(--color-muted); }
+  .lead__select option { color: var(--color-navy); }
+  .lead__select::after {
+    content: ""; position: absolute; right: 19px; top: 50%; width: 8px; height: 8px; margin-top: -7px; pointer-events: none;
+    border: solid var(--color-navy); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s, margin-top .2s;
+  }
+  /* With a mouse, in browsers that can style the list: all 12 ages in a 3 × 4 grid. Others show their standard list. */
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+      .lead__select select, .lead__select select::picker(select) { appearance: base-select; }
+      .lead__select select { display: flex; align-items: center; }
+      .lead__select select::picker-icon { display: none; }
+      .lead__select:has(select:open)::after { transform: rotate(225deg); margin-top: -2px; }
+      .lead__select select::picker(select) {
+        box-sizing: border-box; width: anchor-size(width); margin: 8px 0; padding: 10px; border: 1px solid var(--color-line);
+        border-radius: var(--radius-control); background: var(--color-white); box-shadow: var(--shadow-pop);
+      }
+      .lead__select select:open::picker(select) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .lead__select option {
+        display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; border-radius: var(--radius-sm);
+        background: var(--color-bg-sky); font-size: var(--text-sm); font-weight: 700; white-space: nowrap; cursor: pointer;
+      }
+      .lead__select option::checkmark { display: none; }
+      .lead__select option[value=""] { grid-column: 1 / -1; min-height: 36px; background: none; color: var(--color-muted); font-weight: 500; }
+      .lead__select option:hover, .lead__select option:focus-visible { outline: 2px solid var(--color-navy); outline-offset: -2px; border-radius: var(--radius-sm); }
+      .lead__select option:not([value=""]):checked { background: var(--color-navy); color: var(--color-white); }
+      .lead__select option:not([value=""]):checked:focus-visible { outline-color: var(--color-hl); }
+    }
+  }
   .lead__consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500 !important; font-size: 14px !important; margin: 10px 0 8px !important; }
   .lead__consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
   .lead__status { font-weight: 700; color: var(--color-navy); min-height: 1em; }

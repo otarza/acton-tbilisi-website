@@ -61,6 +61,7 @@ export async function cardData(a: Article, lang: Lang = defaultLang) {
     description: a.data.description,
     date: a.data.date,
     cover: a.data.cover,
+    coverPosition: a.data.coverPosition,
     minutes: readMinutes(a),
     topics: a.data.topics.map((k) => topics.find((t) => t.key === k)!),
     authorSlug: a.data.author,

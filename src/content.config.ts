@@ -17,7 +17,7 @@ import { z } from 'astro/zod';
 const placeholder = z.boolean().default(false);
 const photoId = z.string();
 
-/* ---------- Site-wide settings (contacts, nav, announcement bar, dates) ---------- */
+/* ---------- Site-wide settings (contacts, nav, dates) ---------- */
 const settings = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/settings' }),
   schema: z.object({
@@ -29,21 +29,20 @@ const settings = defineCollection({
     email: z.string(),
     address: z.string(),
     addressPlaceholder: placeholder,
-    responseTime: z.string(),
     bookingUrl: z.string(),
     messengerUrl: z.string(),
     whatsappUrl: z.string(),
     facebookUrl: z.string(),
     instagramUrl: z.string(),
-    announcement: z
-      .object({ enabled: z.boolean(), text: z.string(), linkText: z.string(), href: z.string(), placeholder })
-      .optional(),
     nextExhibition: z.object({ date: z.coerce.date(), title: z.string(), placeholder }),
-    nav: z.array(z.object({ label: z.string(), href: z.string() })),
+    /** `header: false` = only in the footer page list, not in the top menu. */
+    nav: z.array(z.object({ label: z.string(), href: z.string(), header: z.boolean().default(true) })),
     footer: z.object({
       headline: z.string(),
-      headlineAccent: z.string(),
+      headlineAccent: z.string().default(''),
       about: z.array(z.string()),
+      /** Extra links in the footer's first (school) column, e.g. the history page. */
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     }),
     seo: z.object({ title: z.string(), description: z.string() }),
   }),
@@ -56,6 +55,8 @@ const sectionHeading = z.object({
   accent: z.string().optional(),
   titleAfter: z.string().optional(),
   placeholder,
+  /** true = the section is not shown (e.g. until real content exists). Homepage section numbers close the gap. */
+  hidden: z.boolean().default(false),
 });
 
 const homePage = defineCollection({
@@ -63,24 +64,31 @@ const homePage = defineCollection({
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({
-      kicker: z.string(),
       title: z.string(),
-      accent: z.string(),
-      lead: z.string(),
+      /** Optional highlighted words after the title (none since the calm hero, 2026-11-29). */
+      accent: z.string().default(''),
+      /** One item = one paragraph. */
+      lead: z.array(z.string()),
       cta: z.string(),
-      secondaryCta: z.string(),
       photo: photoId,
       placeholder,
     }),
-    marquee: z.array(z.string()),
+    /** Moving banner under the hero. */
+    marquee: z.object({ hidden: z.boolean().default(false), items: z.array(z.string()) }),
     honest: sectionHeading.extend({
       quote: z.string(),
       quoteAuthor: z.string(),
+      /** true = the quote is not shown (until a confirmed quote exists); the values list stays. */
+      quoteHidden: z.boolean().default(false),
       values: z.array(z.string()),
     }),
     studios: sectionHeading,
     day: sectionHeading.extend({
-      schedule: z.array(z.object({ time: z.string(), title: z.string(), text: z.string() })),
+      schedule: z.array(z.object({ time: z.string(), title: z.string(), text: z.string().default('') })),
+      /** Calm cards next to the schedule that explain the rhythm of the day, plus an optional link under them. */
+      rhythm: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+      rhythmLink: z.string().optional(),
+      rhythmHref: z.string().default('/philosophy'),
     }),
     progress: sectionHeading.extend({
       sample: z.object({
@@ -118,23 +126,25 @@ const homePage = defineCollection({
     trust: sectionHeading.extend({
       cards: z.array(z.object({ kind: z.enum(['accreditation', 'team', 'safety']), title: z.string(), big: z.string().optional(), text: z.string(), href: z.string() })),
     }),
-    price: sectionHeading.extend({
-      amount: z.string(),
-      period: z.string(),
-      includes: z.array(z.string()),
-      comparison: z.object({
-        title: z.string(),
-        rows: z.array(z.object({ label: z.string(), value: z.string(), percent: z.number(), ours: z.boolean().default(false) })),
-        note: z.string(),
-      }),
-      extras: z.array(z.object({ label: z.string(), value: z.string() })),
-    }),
+    /** Short price block (full page: /price, pages/<lang>/price.yaml). Keeps id="price" so old /#price links still land here. */
+    price: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/price') }),
     join: sectionHeading.extend({
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
       formTitle: z.string(),
-      formNote: z.string(),
     }),
     faqPreview: z.object({ label: z.string(), allLink: z.string() }),
+    /** Homepage clubs section (after "day"). Club names, taglines and icons come from the clubs collection. */
+    /** Short block linking to /philosophy (between the daily schedule/clubs and the fit check). */
+    philosophy: z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string().default('/philosophy'), photos: z.array(photoId).default([]) }),
+    clubs: z.object({
+      kicker: z.string(),
+      title: z.string(),
+      text: z.string(),
+      link: z.string(),
+      href: z.string().default('/clubs'),
+      /** 2–3 real club photos shown next to the text. */
+      photos: z.array(photoId).min(1).max(3),
+    }),
   }),
 });
 
@@ -142,23 +152,40 @@ const aboutPage = defineCollection({
   loader: glob({ pattern: '**/about.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string(), stats: z.array(z.object({ big: z.string(), text: z.string() })), placeholder }),
-    story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })) }),
+    hero: z.object({
+      label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string(),
+      stats: z.array(z.object({ big: z.string(), text: z.string() })), placeholder,
+      /** Short intro under the fact cards, and plain links (e.g. to the full articles). */
+      intro: z.string().optional(),
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      /** Wide photo after the intro, with a short caption. */
+      photo: z.object({ id: photoId, caption: z.string().optional() }).optional(),
+    }),
+    story: sectionHeading.extend({ items: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })), photo: photoId.optional() }),
     team: sectionHeading.extend({
-      groups: z.object({ founder: z.object({ label: z.string(), intro: z.string() }), guide: z.object({ label: z.string(), intro: z.string() }), investor: z.object({ label: z.string(), intro: z.string() }) }),
-      investors: z.array(z.object({ name: z.string(), isParent: z.boolean().default(false) })),
+      groups: z.object({ guide: z.object({ label: z.string(), intro: z.string(), showPeople: z.boolean().default(true) }), admin: z.object({ label: z.string(), intro: z.string().optional(), showPeople: z.boolean().default(true) }) }),
       bioNote: z.string(),
     }),
-    accreditation: sectionHeading.extend({
-      cards: z.array(z.object({ status: z.enum(['confirmed', 'pending', 'info']), statusLabel: z.string(), title: z.string(), text: z.string(), link: z.object({ text: z.string(), href: z.string() }).optional() })),
-    }),
-    safety: sectionHeading.extend({ intro: z.string(), items: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string() })) }),
-    privacy: sectionHeading.extend({
+    /** Founders (owners) block. People only, no shares. `intro` may use {n} (all founders) and {p} (parents). */
+    founders: sectionHeading.extend({
       intro: z.string(),
-      details: z.array(z.object({ q: z.string(), a: z.string() })),
-      consentDemo: z.object({ title: z.string(), intro: z.string(), switches: z.array(z.object({ label: z.string(), hint: z.string(), on: z.boolean() })), noneText: z.string(), someText: z.string() }),
+      parentLabel: z.string(),
+      memoryLabel: z.string(),
+      people: z.array(z.object({ name: z.string(), isParent: z.boolean().default(false), inMemory: z.boolean().default(false), photo: photoId.optional(), /** Profession or activity, one short line under the name. */ role: z.string().optional() })),
     }),
     cta: z.object({ title: z.string(), accent: z.string(), button: z.string() }),
+  }),
+});
+
+/** Photo and data rules page (/privacy), calm editorial layout. Footer link "ფოტოების და მონაცემების წესი". */
+const privacyPage = defineCollection({
+  loader: glob({ pattern: '**/privacy.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string() }),
+    intro: z.string(),
+    details: z.array(z.object({ q: z.string(), a: z.string() })),
+    consentDemo: z.object({ title: z.string(), intro: z.string(), switches: z.array(z.object({ label: z.string(), hint: z.string(), on: z.boolean() })), noneText: z.string(), someText: z.string() }),
   }),
 });
 
@@ -166,9 +193,33 @@ const faqPage = defineCollection({
   loader: glob({ pattern: '**/faq.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
     categories: z.record(z.string(), z.string()),
-    archive: sectionHeading.extend({ intro: z.string(), topics: z.record(z.string(), z.string()) }),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }),
+  }),
+});
+
+/** Calm editorial page texts in pages/<lang>/: philosophy.md (/philosophy). Frontmatter = page bits, body = the text.
+ *  (Articles can use the same design with `layout: editorial`.) */
+const editorialPages = defineCollection({
+  loader: glob({ pattern: '**/philosophy.md', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }).optional(),
+    label: z.string().optional(),
+    title: z.string().optional(),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }).optional(),
+  }),
+});
+
+/** Weekly-question archive page (/questions). The questions themselves: src/content/questions/<lang>/. */
+const questionsPage = defineCollection({
+  loader: glob({ pattern: '**/questions.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), lead: z.string() }),
+    /** Shown instead of the archive while there are no questions yet. */
+    empty: z.object({ title: z.string(), accent: z.string(), lead: z.string() }),
+    topics: z.record(z.string(), z.string()),
     cta: z.object({ title: z.string(), accent: z.string(), button: z.string() }),
   }),
 });
@@ -179,13 +230,118 @@ const articlesPage = defineCollection({
   loader: glob({ pattern: '**/articles.yaml', base: './src/content/pages' }),
   schema: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
-    hero: z.object({ label: z.string(), title: z.string(), accent: z.string(), after: z.string().optional(), lead: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
     /** Label + tag colour for every topic in ARTICLE_TOPICS. */
     topics: z.record(z.enum(ARTICLE_TOPICS), z.object({ label: z.string(), color: z.enum(['blue', 'teal', 'gold', 'red', 'green', 'navy']) })),
-    list: z.object({ title: z.string(), accent: z.string(), cadence: z.string() }),
+    /** Filters, search and sorting appear only once there are more than `filtersFrom` articles. */
+    list: z.object({ title: z.string(), filtersFrom: z.number().int().default(6) }),
     newsletter: z.object({ enabled: z.boolean(), title: z.string(), accent: z.string(), text: z.string(), success: z.string(), placeholder }),
     cta: z.object({ title: z.string(), accent: z.string(), text: z.string(), button: z.string(), secondary: z.string() }),
     home: sectionHeading.extend({ intro: z.string() }),
+  }),
+});
+
+/** Club interest groups. Labels: src/content/pages/ka/clubs.yaml → categories. */
+export const CLUB_CATEGORIES = ['create', 'tech', 'bizsport'] as const;
+const clubsPage = defineCollection({
+  loader: glob({ pattern: '**/clubs.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    /** Facts shared by every club. `price` is a number (GEL per club per month), used for the live total. */
+    facts: z.object({
+      ages: z.string(),
+      agesText: z.string(),
+      ageMin: z.number().int(),
+      ageMax: z.number().int(),
+      frequency: z.string(),
+      time: z.string(),
+      /** Short note after the time, e.g. "გაყვანა 18:00-მდე". */
+      timeNote: z.string().default(''),
+      price: z.number(),
+      currency: z.string(),
+      perMonth: z.string(),
+      phone: z.string(),
+      phoneHref: z.string(),
+      audience: z.string(),
+    }),
+    categories: z.record(z.enum(CLUB_CATEGORIES), z.string()),
+    /** Weekday names, Monday first. Club `days` are indexes into this list (0 = Monday). */
+    days: z.array(z.object({ short: z.string(), full: z.string() })).length(5),
+    hero: z.object({
+      kicker: z.string(),
+      title: z.string(),
+      accent: z.string().default(''),
+      lead: z.string(),
+      facts: z.array(z.object({ big: z.string(), text: z.string() })),
+      photos: z.array(photoId).length(3),
+      cta: z.string(),
+    }),
+    steps: z.array(z.object({ title: z.string(), text: z.string() })),
+    list: z.object({
+      title: z.string(),
+      accent: z.string().default(''),
+      viewCards: z.string(),
+      viewWeek: z.string(),
+      interest: z.string(),
+      day: z.string(),
+      all: z.string(),
+      anyDay: z.string(),
+      daysPlaceholderNote: z.string(),
+      weekNote: z.string(),
+      total: z.string(),
+      found: z.string(),
+      clear: z.string(),
+      noResultsTitle: z.string(),
+      noResultsText: z.string(),
+      noResultsButton: z.string(),
+      /** Badge + line for clubs whose group is still being formed (status: forming). */
+      forming: z.string(),
+      formingNote: z.string(),
+      /** Under the weekly schedule; {clubs} = names of the forming clubs. */
+      formingWeek: z.string(),
+      add: z.string(),
+      added: z.string(),
+      details: z.string(),
+    }),
+    join: z.object({
+      title: z.string(),
+      accent: z.string().default(''),
+      text: z.string(),
+      chosen: z.string(),
+      chooseHint: z.string(),
+      whichClubs: z.string(),
+      school: z.string(),
+      schoolOurs: z.string(),
+      schoolOther: z.string(),
+      agePlaceholder: z.string(),
+      ageSuffix: z.string(),
+      note: z.string(),
+      success: z.string(),
+      successChoice: z.string(),
+      successNone: z.string(),
+      again: z.string(),
+      required: z.string(),
+    }),
+    faq: z.object({
+      title: z.string(),
+      accent: z.string(),
+      /** Questions the school still has to answer. Confirmed answers live in src/content/faq/ka/ (category: clubs). */
+      pending: z.array(z.object({ q: z.string(), a: z.string(), placeholder })).default([]),
+    }),
+    club: z.object({
+      switcher: z.string(),
+      breadcrumb: z.string(),
+      signUp: z.string(),
+      activities: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
+      timeline: z.object({ title: z.string(), accent: z.string(), placeholder, items: z.array(z.object({ time: z.string(), title: z.string(), text: z.string() })) }),
+      gains: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
+      guide: z.object({ label: z.string(), emptyName: z.string(), emptyBio: z.string() }),
+      factsTitle: z.string(),
+      factLabels: z.object({ ages: z.string(), frequency: z.string(), time: z.string(), days: z.string(), group: z.string(), audience: z.string(), price: z.string() }),
+      groupSize: z.object({ value: z.string(), placeholder }),
+      question: z.string(),
+      related: z.object({ title: z.string(), accent: z.string(), after: z.string().optional(), all: z.string(), see: z.string() }),
+    }),
   }),
 });
 
@@ -196,15 +352,47 @@ const studios = defineCollection({
     name: z.string(),
     ageMin: z.number().int(),
     ageMax: z.number().int(),
-    photo: photoId,
-    color: z.enum(['teal', 'blue', 'red']),
+    /** true = no upper age limit: shown as "15+" (ageMax is then the last age button). */
+    openEnded: z.boolean().default(false),
+    /** Square photos, in order. With more than one, the card shows a carousel. */
+    photos: z.array(photoId).min(1),
+    color: z.enum(['teal', 'blue', 'red', 'gold']),
     points: z.array(z.string()),
     order: z.number().default(0),
     placeholder,
   }),
 });
 
-export const FAQ_CATEGORIES = ['learning', 'status', 'daily', 'price', 'enrollment'] as const;
+/* ---------- After-school clubs (კლუბები): one file per club, body = description ---------- */
+const clubs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/clubs' }),
+  schema: z.object({
+    name: z.string(),
+    order: z.number().default(100),
+    category: z.enum(CLUB_CATEGORIES),
+    tagline: z.string(),
+    /** SVG path data (24×24 viewBox, stroked) for the club icon. */
+    icon: z.string(),
+    /** Light tile background + dark icon/text colour. Pick a pair with at least 4.5:1 contrast. */
+    colors: z.object({ bg: z.string().regex(/^#[0-9A-Fa-f]{6}$/), fg: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }),
+    /** Cover photo id from photos.yaml. Without one the card has no picture and the club page shows the coloured icon tile. */
+    photo: photoId.optional(),
+    /** Weekdays the club meets: 0 = Monday … 4 = Friday. Empty while the group is being formed. */
+    days: z.array(z.number().int().min(0).max(4)).max(5).default([]),
+    /** Ages for this club, e.g. "5–15" or "8+" (shown with "წელი"). */
+    ages: z.string(),
+    /** active = meets on fixed days; forming = group is being formed (sign-up open, days not fixed yet). */
+    status: z.enum(['active', 'forming']).default('active'),
+    activities: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    gains: z.array(z.string()).default([]),
+    guide: z.object({ name: z.string(), bio: z.string(), photo: photoId.optional() }).optional(),
+    /** true = tagline, activities and gains (club page) are drafts still to be reviewed (outlined on previews). */
+    draftDetails: z.boolean().default(false),
+    placeholder,
+  }),
+});
+
+export const FAQ_CATEGORIES = ['status', 'learning', 'progress', 'daily', 'enrollment', 'clubs'] as const;
 const faq = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
   schema: z.object({
@@ -246,8 +434,9 @@ const team = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
   schema: z.object({
     name: z.string(),
-    /** founder / guide = shown on the About page team block. contributor = only an article author (a parent, an investor…). */
-    group: z.enum(['founder', 'guide', 'contributor']),
+    /** guide / admin = shown on the About page team block. contributor = only an article author (a founder, a parent…).
+     *  Founders are a plain list in pages/<lang>/about.yaml → founders. */
+    group: z.enum(['guide', 'admin', 'contributor']),
     role: z.string(),
     isParent: z.boolean().default(false),
     facts: z.array(z.string()).default([]),
@@ -285,11 +474,19 @@ const articles = defineCollection({
     topics: z.array(z.enum(ARTICLE_TOPICS)).min(1).max(3),
     cover: photoId,
     coverCaption: z.string().optional(),
+    /** Optional crop focus for the cover on cards (CSS object-position), e.g. "50% 18%" to keep a face in view. */
+    coverPosition: z.string().optional(),
     /** "Short version, if you have 30 seconds": 1–4 bullet points shown above the text. */
     summary: z.array(z.string()).max(4).default([]),
     /** Minutes to read. Leave empty: it is counted from the text. */
     readMinutes: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
+    /** 'editorial' = calm layout like /philosophy (white top, 720px column, list cards, navy CTA); 'classic' = default. */
+    layout: z.enum(['classic', 'editorial']).default('classic'),
+    /** Editorial layout: small label above the title (default: the first topic). */
+    eyebrow: z.string().optional(),
+    /** Editorial layout: own CTA at the end (default: the articles page CTA). */
+    cta: z.object({ title: z.string(), text: z.string().optional(), button: z.string(), href: z.string().default('/#join') }).optional(),
     placeholder,
   }),
 });
@@ -308,4 +505,39 @@ const photos = defineCollection({
   }),
 });
 
-export const collections = { settings, homePage, aboutPage, faqPage, studios, faq, questions, team, testimonials, articles, articlesPage, photos };
+/* ---------- Admissions & fees page (/price): pages/<lang>/price.yaml ---------- */
+/** Per-day calculator. Per-day numbers are computed (yearly fee ÷ school days), not typed in. */
+const priceCalc = z.object({
+  title: z.string(),
+  intro: z.string(),
+  ourYear: z.number(),          // our yearly tuition, GEL
+  ourDays: z.number(),          // our school days per year
+  otherFee: z.string(),         // input label: other school's yearly fee
+  otherDays: z.string(),        // input label: other school's school days
+  otherDaysDefault: z.number(),
+  otherDaysHint: z.string(),
+  addonsTitle: z.string(),
+  addons: z.array(z.object({ label: z.string(), yearly: z.number() })),  // added to OUR yearly cost when ticked
+  resultOther: z.string(),
+  resultOurs: z.string(),
+  moreDays: z.string(),         // "{n}" = how many more school days we have
+  empty: z.string(),
+  note: z.string(),
+});
+
+const pricePage = defineCollection({
+  loader: glob({ pattern: '**/price.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
+    /** Main fee card (left) + calculator (right). */
+    fee: z.object({ amount: z.string(), period: z.string(), year: z.string(), day: z.string(), includes: z.array(z.string()), link: z.object({ label: z.string(), href: z.string() }).optional() }),
+    calc: priceCalc,
+    extras: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    terms: z.object({ title: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    steps: z.object({ title: z.string(), intro: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }),
+    cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }),
+  }),
+});
+
+export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos };

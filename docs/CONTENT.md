@@ -21,28 +21,81 @@ otherwise break YAML (`title: "ფასი: 1000 ₾"`).
 ## Collections
 
 ### `settings/ka.yaml` — site-wide
-School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, `responseTime`, links (`bookingUrl` =
-Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`), `announcement` (top bar; `enabled`
-to hide), `nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
+School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, links (`bookingUrl` =
+Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`),
+`nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
 
 ### `pages/ka/home.yaml` — homepage, in page order
-`seo`, `hero`, `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
+`seo`, `hero` (`lead` = list of paragraphs), `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
 `progress` (04 portfolio sample, badges), `fit` (05 "for you / not for you" + quiz with 2 audiences × 4
 questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId` to make a video play),
-`testimonials` (07 heading), `trust` (08 cards), `price` (09), `join` (10 steps + form text), `faqPreview`.
+`testimonials` (07 heading), `trust` (08 cards), `price` (short block: `title`, `text`, `link`, `href` → /price; keeps `id="price"`), `join` (10 steps + form text), `faqPreview`,
+`clubs` (compact block after `day`: `kicker`, `title`, `text`, `link`, `href` → /clubs, 1–3 `photos`; the full catalogue is only on /clubs),
+
+Homepage sections can be switched off with `hidden: true` (`marquee`, `progress`, `videos`, `testimonials`, `trust`); the visible sections are numbered 01, 02, … automatically (`src/pages/index.astro`). `marquee.items` = texts of the moving banner under the hero. `honest.quoteHidden: true` hides only the quote. `day.schedule[].text` is optional.
 
 ### `pages/ka/about.yaml`
-`hero` (+ `stats`), `story.items`, `team` (group names/intros, `investors` list with `isParent`),
-`accreditation.cards` (`status`: confirmed | pending | info), `safety.items`, `privacy` (`details` Q&A,
-`consentDemo` switches), `cta`.
+`hero` (+ 3 `stats` cards, `intro`, `links`, optional `photo`), `story.items` (optional `photo`), `team` (group names + intros: `guide`, `admin` (intro optional), `showPeople`), `founders` (heading, `intro` with {n}/{p}, `people`: `name`, `isParent`, `inMemory`, optional `photo`, optional `role` = profession or activity, one short line), `cta`.
+Since 2026-11-29 /about is only about who we are (founders, parents, administration). Accreditation/status and safety are answered on /faq.
+
+### `pages/ka/privacy.yaml` — photo and data rules (/privacy)
+`seo`, `hero` (`label`, `title`), `intro`, `details` (Q&A), `consentDemo` (switches + texts). Calm editorial page, linked only from the footer ("ფოტოების და მონაცემების წესი"). Keep it in sync with the forms (docs/BACKEND.md).
 
 ### `pages/ka/faq.yaml`
-`hero`, `categories` (id → Georgian name), `archive` (`title` may contain `{n}`, `topics` id → name), `cta`.
+`seo`, `hero`, `categories` (id → Georgian name), `cta`.
+
+Articles: optional `coverPosition` (CSS object-position, e.g. "50% 18%") keeps a face in view when the cover is cropped on cards. Settings `nav[].header: false` = footer page list only.
+
+### `pages/ka/price.yaml` — admissions & fees page (/price)
+`seo`, `hero` (`label`, `title`, `lead`), `fee` (main card: `amount`, `period`, `year`, `day`, `includes`), `calc` (per-school-day calculator: `ourYear`/`ourDays`, other school's fee/days, add-ons added to OUR yearly cost; per-day numbers are computed), `extras` / `terms` (`title` + cards with `title`, `text`), `steps` (`title`, `intro`, 4 items), `cta`. Calm editorial layout; calculator component: `src/components/price/PriceCalc.astro`.
+
+### Editorial page: `pages/ka/philosophy.md` (/philosophy)
+Calm editorial layout (`src/components/editorial/`: EditorialHead, EditorialBody, EditorialCta; `BaseLayout calmTop`).
+The same design is used by /about (top + fact cards + `hero.intro`/`hero.links`) and by articles with `layout: editorial`
+(optional `eyebrow` label and own `cta`: `title`, `text`, `button`, `href`), e.g. `network-history` and `why-we-started`.
+Footer: `settings → footer` (`headline`, optional `headlineAccent`, `about` lines, `links`, e.g. the history article).
+
+Frontmatter: `seo`, `label`, `title`, `cta` (`title`, `text`, `button`, `href`). Body = the page text (`##` = sections); the bullet list and a `<div class="pillars">…</div>` block (blank lines inside) are shown as calm cards. The page uses `BaseLayout calmTop` (white top, no cyan band). The homepage block linking here is `home.yaml → philosophy` (`title`, `text`, `link`).
+
+### `pages/ka/questions.yaml` — weekly-question archive page (/questions)
+`seo`, `hero` (`title` may contain `{n}` = number of archived questions), `topics` (id → name), `cta`.
+
+### `pages/ka/clubs.yaml` — clubs page + every single club page
+`seo`; `facts` (shared by all clubs: `ages`, `agesText`, `ageMin`/`ageMax` (form age list), `frequency`, `time`,
+`price` (a number, GEL per club per month: the sign-up form multiplies it), `currency`, `perMonth`, `phone`/`phoneHref`,
+`audience`); `categories` (interest id → name; ids: create | tech | think | move); `days` (5 weekdays, Monday first,
+`short` + `full`); `hero` (+ `facts`, 3 `photos`, `cta`); `steps` (how it works); `list` (filter, view and card labels;
+`{n}` = number of clubs); `join` (sign-up form text; `{n}`, `{clubs}`); `faq` (`title`/`accent` + `pending`: questions
+the school has not answered yet, shown with `placeholder: true`. Confirmed club answers live in `faq/ka/` with
+`category: clubs`, so the assistant can answer them too); `club` (single club page: section titles, the sample
+`timeline`, `groupSize`, facts card labels, related clubs).
+
+### `clubs/ka/<slug>.md` — one after-school club per file (URL `/clubs/<slug>`)
+```yaml
+name: "რობოტიკა"
+order: 3                     # position everywhere (list, switcher, form)
+category: tech               # create | tech | bizsport (labels in pages/ka/clubs.yaml → categories)
+tagline: "ააწყე, დააპროგრამე, აამოძრავე"
+icon: "M6 9h12v10H6z …"      # SVG path data, 24×24, stroked line icon
+colors: { bg: "#E9FDFE", fg: "#00707A" }   # light tile + dark icon/text; check-content requires 4.5:1 contrast
+photo: clubs-gamelab         # optional photo id; without it the card has no picture (club page: coloured icon tile)
+days: [1, 3]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
+ages: "7–12"                 # shown as "7–12 წელი"
+status: active               # active | forming (group being formed: no days yet, card shows "ჯგუფი იკრიბება")
+draftDetails: true           # tagline, activities and gains still drafts (outlined on previews); placeholder = the description
+activities:                  # "რას აკეთებენ მოსწავლეები" cards
+  - { title: "აწყობა", text: "…" }
+gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills
+guide: { name: "…", bio: "…" }   # optional; without it a placeholder guide card is shown
+placeholder: true
+```
+Body (Markdown) = the description (its first paragraph is used on the list card). The sign-up form on `/clubs#join`
+posts to `/api/lead` with `type: "club"` (see BACKEND.md); `/clubs?club=<slug>#join` pre-selects a club.
 
 ### `faq/ka/<slug>.md` — one question per file
 ```yaml
 question: "რა ღირს სწავლა?"
-category: price          # learning | status | daily | price | enrollment
+category: enrollment     # status | learning | progress | daily | enrollment | clubs
 order: 1
 showOnHome: true         # optional: show in the homepage FAQ block
 chip: "რამდენი ღირს?"     # optional: quick button in the assistant
@@ -55,22 +108,22 @@ Body (Markdown) = the full answer. URL anchor: `/faq#<slug>`.
 ### `questions/ka/NNN.md` — question of the week
 `number` (unique), `week` (Monday date), `topic` (fairness | science | money | people), `question`,
 `options` (2–4, used for voting while current), `results` (optional fallback %), `conclusion` (kids' summary),
-`studios`. **The highest number is "this week's" question** on the homepage; all others form the archive.
+`studios`. **The highest number is "this week's" question** on the homepage; all others form the archive at `/questions`.
 
 ### `studios/ka/<slug>.md`
-`name`, `ageMin`, `ageMax`, `photo`, `color` (teal | blue | red), `points` (3 short facts), `order`. Body = description.
+`name`, `ageMin`, `ageMax`, optional `openEnded: true` (no upper limit, shown as "15+"), `photos` (list of photo ids, shown square; more than one = a carousel with arrow buttons), `color` (teal | blue | red | gold), `points` (short facts), `order`. Body = description, shown under the `points`.
 The age buttons on the homepage are generated from the min/max of all studios.
 
 ### `team/ka/<slug>.md`
-`name`, `group` (founder | guide | contributor), `role`, `isParent`, `facts` (badges), `photo` (optional),
+`name`, `group` (guide | admin | contributor), `role`, `isParent`, `facts` (badges), `photo` (optional),
 `since` (optional, e.g. "2025 წლიდან", shown on the author page), `order`. Body = bio.
-Founders and guides appear in the About page team block. `contributor` = someone who only writes articles (a parent,
-an investor). Investors are a simple list in `about.yaml`. The same file feeds the article author card and the
+Guides and administration appear in the About page team block. `contributor` = someone who only writes articles (a parent,
+a founder). Founders are a simple list in `about.yaml → founders` (no shares; add `photo` as photos arrive). The same file feeds the article author card and the
 author page `/articles/authors/<file name>`, so bio and photo are edited in one place.
 
 ### `testimonials/ka/<slug>.md`
 `name`, `role`, `order`, `approved` (the parent approved this exact wording). Body = quote.
-`npm run check` refuses `placeholder: false` without `approved: true`.
+`npm run check` refuses `placeholder: false` without `approved: true`. Only approved quotes are shown on the homepage; with none approved, the section is hidden.
 
 ### `articles/ka/<slug>.md` — articles (სტატიები)
 | Field | Meaning |

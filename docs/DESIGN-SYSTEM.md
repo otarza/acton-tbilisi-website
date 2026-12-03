@@ -5,14 +5,14 @@ Origin: design round 8 ("S4, all suggestions applied"), approved by the school o
 `Home4`, `About4`, `Faq4`, `Mobile4` on the design canvas. All future work builds on this design.
 
 The look in one line: **bright cyan `#00C0FF` hero bands with a giant faint "?" shape, heavy navy display type
-(Noto Sans Georgian 900), cyan `#7AFDFF` highlight bars behind key words, pill buttons, big rounded cards.**
+(Noto Sans Georgian 900), brand-blue `#0080DF` (the logo's eagle) highlight bars behind key words, pill buttons, big rounded cards.**
 
 ## Tokens — `src/styles/tokens.css`
 Use the CSS variables, never raw hex in components.
 
 | Group | Tokens |
 | --- | --- |
-| Brand | `--color-navy` #0B1F4A (primary), `--color-navy-2` (hover), `--color-cyan` #00C0FF (hero/CTA bands, lines), `--color-hl` #7AFDFF (highlight bars, accents on navy), `--color-blue` #2F6DCB (labels, links, progress, join box), `--color-blue-dark` (links), `--color-trail` (dashed trails) |
+| Brand | `--color-navy` #0B1F4A (primary), `--color-navy-2` (hover), `--color-cyan` #00C0FF (hero/CTA bands, lines), `--color-hl` #0080DF (brand blue, the eagle in the logo: buttons on navy, highlight bars, accents on navy; small text on it or in it on navy is white), `--color-blue` #2F6DCB (labels, links, progress, join box), `--color-blue-dark` (links), `--color-trail` (dashed trails) |
 | Text | `--color-ink` body, `--color-muted` captions, `--color-on-dark` body on navy |
 | Surfaces | `--color-bg-sky` #EEF6FD alternate sections and soft cards, `--color-bg-ice` callouts, `--color-line`, `--color-line-dashed`, `--color-track`, `--color-qmark` |
 | Avatars | `--av-1..4` initials circles (navy text) |
@@ -25,8 +25,9 @@ Fonts are self-hosted via `@fontsource` (Georgian + Latin subsets only), no Goog
 ## Rules
 - **No CSS uppercase on Georgian.** Use `<Caps text="…">` (converts to Mtavruli characters).
 - **No white text on cyan** (2.1:1). On `.bg-cyan` everything is navy; highlight bars become white there automatically.
-- **Highlight bars carry navy text**, always. `#7AFDFF` text is fine on navy but not on `--color-blue`
-  (about 4.2:1), so small text inside the blue "join" box is white (deliberate deviation from the S4 mock).
+- **Brand blue `--color-hl` (#0080DF)** is mid-tone: navy text on it is 4.2:1 and white 3.8:1, so it only carries large
+  text (highlight bars on headings, 18px+ bold buttons with white text). Small text on it, or drawn in it on navy, is white.
+  `--color-blue` (#2F6DCB) is the same story, so small text inside the blue "join" box is white (deliberate deviation from the S4 mock).
 - Headings: `.display` (900). Accent words: `.hl` highlight bar (SectionHeading's `accent` prop does this for you).
   `.accent` is only for small blue words such as dates.
 - Giant "?" shapes: `.qmark-band` on the container + `<span class="qmark" aria-hidden="true">?</span>`
@@ -41,13 +42,13 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 `.card` + `--sky --outline --float --dashed --glass` (glass = on navy); `.bar` progress; `.av` avatar; `.tag` + colour; `.badge` dashed circle;
 `.choice` (pill toggle using `aria-pressed`/`aria-selected`), `.chip` (big answer pill), `.opt` (quiz answer),
 `.fchip` (filter chip with a count), `.seg` (segmented sort control), `.meta` (small grey date/author line);
-`.acc` accordion around `<details>`; `.prose` for Markdown.
+`.acc` accordion around `<details>` (`.acc--smooth` + `src/lib/accordion.ts` = animated, one question open at a time); `.prose` for Markdown.
 
 ## Components
 | Folder | Components |
 | --- | --- |
-| `ui/` | `Button` (variant primary/light/ghost/soft/hl, size sm/md/lg), `SectionHeading` (label + h1/h2 + highlighted accent), `SectionLabel` (navy number circle), `Caps`, `Photo` (by register id, responsive), `Logo` (placeholder shield, white on cyan; swap SVG for real logo) |
-| `layout/` | `AnnouncementBar`, `Header` (desktop nav + mobile menu), `Footer`, `MobileActionBar` (book / Messenger / call + bottom-sheet form) |
+| `ui/` | `Button` (variant primary/light/ghost/soft/hl, size sm/md/lg), `SectionHeading` (label + h1/h2 + highlighted accent), `SectionLabel` (navy number circle), `Caps`, `Photo` (by register id, responsive), `PhotoCarousel` (square; swipe + see-through arrows), `Logo` (placeholder shield, white on cyan; swap SVG for real logo) |
+| `layout/` | `Header` (desktop nav + mobile menu), `Footer`, `MobileActionBar` (book / Messenger / call + bottom-sheet form) |
 | `shared/` | `LeadForm`, `WeeklyQuestion` (voting), `Assistant`, `Countdown`, `PageHero` (cyan band hero), `CtaBand` (cyan band), `PostCard` |
 | `home/` | One component per homepage section, numbered 01–11 (08 = `LatestArticles`) |
 | `about/` | `TeamExplorer`, `ConsentDemo` |
@@ -56,5 +57,10 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 Interactive components use a small inline `<script>`; each finds its root by a `data-*` attribute.
 
 ## Replacing the logo
-Put the real logo SVG in `src/assets/` and swap the inline SVG in `src/components/ui/Logo.astro` and
-`public/favicon.svg`. Keep the shield white on cyan and navy text.
+The header (navy) shows the real logo, light version: `src/assets/brand/logo-light.png` (292×116, cut from the school's artwork, transparent background), 52px tall on desktop and 44px on phones. When the designer delivers SVGs, replace that file (light version) and add a dark version for light backgrounds in `src/components/ui/Logo.astro`; until then light backgrounds use the old placeholder shield.
+Keep the shield white on cyan and navy text.
+
+## Replacing the favicon
+Replace these files in `public/` (same names, e.g. from favicon.io): `favicon.ico`, `favicon-16x16.png`,
+`favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`.
+Keep the school name in `public/site.webmanifest`. The links are in `src/layouts/BaseLayout.astro`.

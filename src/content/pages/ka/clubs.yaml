@@ -1,0 +1,143 @@
+# CLUBS PAGE COPY (Georgian): /clubs and every /clubs/<club> page.
+# The clubs themselves live in src/content/clubs/ka/ (one file each). Confirmed club FAQ answers live in
+# src/content/faq/ka/ with `category: clubs` (the assistant answers from those too).
+# Confirmed by Vakho (2026-11-29): 7 clubs (5 meet on fixed days, 2 groups are being formed), ages 5–17 by club,
+# other schools welcome at the same price, twice a week on weekdays, 16:00–18:00 (changed 2026-11-30),
+# 150 GEL per club per month (two clubs 300 GEL), phone +995 500 50 36 05.
+seo:
+  title: "კლუბები სკოლის შემდეგ · ექტონის აკადემია საბურთალო"
+  description: "კლუბები სკოლის შემდეგ 5–17 წლის მოსწავლეებისთვის: ხელოვნება, თოჯინების თეატრი, რობოტიკა, ბიზნესი, მაგიდის ჩოგბურთი და სხვა. კვირაში 2-ჯერ, 16:00–18:00, 150 ₾ თვეში — ჩვენი და სხვა სკოლების მოსწავლეებისთვის."
+
+facts:
+  ages: "5–17"
+  agesText: "5–17 წელი"
+  ageMin: 5
+  ageMax: 17
+  frequency: "კვირაში 2-ჯერ"
+  time: "16:00–18:00"
+  price: 150
+  currency: "₾"
+  perMonth: "/ თვე"
+  phone: "+995 500 50 36 05"
+  phoneHref: "tel:+995500503605"
+  audience: "ჩვენი და სხვა სკოლის მოსწავლეები (ფასი ყველასთვის ერთნაირია)"
+
+# Interest groups. Keys must match `category` in the club files.
+categories:
+  create: "შექმნა და სცენა"
+  tech: "ტექნოლოგია და თამაშები"
+  bizsport: "ბიზნესი და სპორტი"
+
+days:
+  - { short: "ორშ", full: "ორშაბათი" }
+  - { short: "სამ", full: "სამშაბათი" }
+  - { short: "ოთხ", full: "ოთხშაბათი" }
+  - { short: "ხუთ", full: "ხუთშაბათი" }
+  - { short: "პარ", full: "პარასკევი" }
+
+hero:
+  kicker: "16:00–18:00 · სკოლის შემდეგ"
+  title: "კლუბები სკოლის შემდეგ"
+  lead: "კლუბებში მოსწავლე სხვადასხვა საქმეს მოსინჯავს — ხელოვნებიდან და თოჯინების თეატრიდან ბიზნესამდე, რობოტიკამდე და მაგიდის ჩოგბურთამდე. მოსვლა შეუძლიათ როგორც ჩვენი, ისე სხვა სკოლების მოსწავლეებს — ფასი ყველასთვის ერთნაირია."
+  facts:
+    - { big: "5–17 წელი", text: "კლუბის მიხედვით · ჩვენი და სხვა სკოლების მოსწავლეებისთვის" }
+    - { big: "კვირაში 2-ჯერ", text: "სამუშაო დღეებში" }
+    - { big: "16:00–18:00", text: "სკოლის შემდეგ" }
+    - { big: "150 ₾ / თვე", text: "ერთი კლუბი · 300 ₾ — ორი კლუბი" }
+  photos: [clubs-art-group, clubs-science, clubs-gamelab]
+  cta: "კლუბში ჩაწერა"
+
+steps:
+  - title: "აირჩიეთ კლუბი"
+    text: "ერთი ან რამდენიმე, მოსწავლის ინტერესის მიხედვით"
+  - title: "დაგვიკავშირდით"
+    text: "შეავსეთ ფორმა ან დაგვირეკეთ: +995 500 50 36 05"
+  - title: "პირველი შეხვედრა"
+    text: "მოსწავლე გაიცნობს მეგზურს და ჯგუფს, 16:00 საათზე"
+  - title: "150 ₾ თვეში"
+    text: "თითოეულ კლუბზე, კვირაში ორი შეხვედრა (ყველა მოსწავლისთვის)"
+
+list:
+  title: "აირჩიეთ კლუბი"
+  viewCards: "ბარათები"
+  viewWeek: "კვირის განრიგი"
+  interest: "ინტერესი"
+  day: "თავისუფალი დღე"
+  all: "ყველა"
+  anyDay: "ნებისმიერი"
+  daysPlaceholderNote: "დღეები დასადასტურებელია"
+  weekNote: "დააჭირეთ კლუბს, რომ ჩაწერის სიაში დაამატოთ."
+  total: "სულ {n} კლუბი · 5–17 წლის მოსწავლეებისთვის"
+  found: "ნაპოვნია {n} კლუბი"
+  clear: "ფილტრების გასუფთავება"
+  noResultsTitle: "ამ დღეს ამ მიმართულების კლუბი არ იკრიბება."
+  noResultsText: "სცადეთ სხვა დღე ან ინტერესი. ან დაგვირეკეთ და ერთად მოვძებნოთ შესაფერისი."
+  noResultsButton: "ყველა კლუბის ნახვა"
+  forming: "ჯგუფი იკრიბება"
+  formingNote: "დღეები დაზუსტდება ჯგუფის შეკრებისთანავე"
+  formingWeek: "ჯგუფი იკრიბება: {clubs}. დღეები დაზუსტდება ჯგუფის შეკრებისთანავე, ჩაწერა უკვე ღიაა."
+  add: "+ ჩაწერის სიაში"
+  added: "✓ არჩეულია"
+  details: "დეტალურად →"
+
+join:
+  title: "კლუბში ჩაწერა"
+  text: "აირჩიეთ კლუბები, დაგვიტოვეთ ნომერი და დაგირეკავთ. მოსწავლის სახელს აქ არ ვითხოვთ, მას შეხვედრაზე გავიცნობთ."
+  chosen: "არჩეული: {n} კლუბი"
+  chooseHint: "აირჩიეთ ერთი ან რამდენიმე კლუბი"
+  whichClubs: "რომელი კლუბი?"
+  school: "სად სწავლობს?"
+  schoolOurs: "ექტონის აკადემიაში"
+  schoolOther: "სხვა სკოლაში"
+  agePlaceholder: "აირჩიეთ"
+  ageSuffix: "წლის"
+  note: "ნომერს მხოლოდ ამ განაცხადისთვის გამოვიყენებთ."
+  success: "გმადლობთ! მალე დაგირეკავთ."
+  successChoice: "თქვენი არჩევანი: {clubs}."
+  successNone: "კლუბს ერთად შევარჩევთ ზარისას."
+  again: "კიდევ ერთი განაცხადი"
+  required: "გთხოვთ, შეავსოთ სახელი, ტელეფონი და მონიშნოთ თანხმობა."
+
+faq:
+  title: "ხშირი"
+  accent: "კითხვები"
+  pending:
+    - q: "შეიძლება ჯერ ერთხელ მოვიდეს და ვნახოთ?"
+      a: "[დასადასტურებელია: საცდელი შეხვედრის წესი]"
+      placeholder: true
+
+# Single club page (/clubs/<club>)
+club:
+  switcher: "სხვა კლუბზე გადასვლა"
+  breadcrumb: "კლუბები"
+  signUp: "ჩაწერა ამ კლუბში"
+  activities: { title: "რას", accent: "აკეთებენ", after: "მოსწავლეები" }
+  timeline:
+    title: "ერთი შეხვედრა,"
+    accent: "16:00–17:45"
+    placeholder: true   # typical session plan drafted for the design; school must confirm
+    items:
+      - { time: "16:00", title: "შეკრება", text: "მოსწავლეები ერთმანეთს ხვდებიან, მცირე შესვენება და ხემსი" }
+      - { time: "16:15", title: "დღის გამოწვევა", text: "მეგზური სვამს კითხვას ან დავალებას. მოსწავლეები გეგმავენ, როგორ მიუდგნენ" }
+      - { time: "16:30", title: "საქმე", text: "მუშაობა წყვილებში ან გუნდად" }
+      - { time: "17:30", title: "ჩვენება", text: "ყველა აჩვენებს, რა გამოუვიდა და რა ისწავლა" }
+      - { time: "17:45", title: "მშობლები მოდიან", text: "გაყვანა 18:00-მდე. მოსწავლე თავად უყვება მშობელს, რა გააკეთა დღეს" }
+  gains: { title: "რას", accent: "წაიღებს", after: "მოსწავლე" }
+  guide:
+    label: "კლუბის მეგზური"
+    emptyName: "[მეგზურის სახელი]"
+    emptyBio: "[2–3 წინადადება: ვინ არის, რა გამოცდილება აქვს ამ მიმართულებით და რატომ უყვარს მოსწავლეებთან მუშაობა.]"
+  factsTitle: "მოკლედ"
+  factLabels:
+    ages: "ასაკი"
+    frequency: "სიხშირე"
+    time: "დრო"
+    days: "დღეები"
+    group: "ჯგუფი"
+    audience: "ვისთვის"
+    price: "ღირებულება"
+  groupSize:
+    value: "[მაქს. მოსწავლე]"
+    placeholder: true
+  question: "კითხვა გაქვთ? ყველაფერს გიპასუხებთ."
+  related: { title: "შეიძლება", accent: "ესეც", after: "მოეწონოს", all: "ყველა კლუბი →", see: "ნახვა →" }

@@ -7,7 +7,6 @@
  *   </BaseLayout>
  */
 import '@/styles/global.css';
-import AnnouncementBar from '@/components/layout/AnnouncementBar.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import MobileActionBar from '@/components/layout/MobileActionBar.astro';
@@ -15,9 +14,9 @@ import { getSettings, getPhoto } from '@/lib/content';
 import { getImage } from 'astro:assets';
 import { t } from '@/i18n/ui';
 
-interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean }
+interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: header + hero together fill the screen (homepage) */ fullTop?: boolean }
 const s = await getSettings();
-const { title = s.seo.title, description = s.seo.description, ogPhoto = 'studio-girl', noindex = false, type = 'website', bigQmark = false } = Astro.props;
+const { title = s.seo.title, description = s.seo.description, ogPhoto = 'studio-girl', noindex = false, type = 'website', bigQmark = false, calmTop = false, fullTop = false } = Astro.props;
 const ui = t();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: (await getPhoto(ogPhoto)).src, width: 1200, format: 'jpg' });
@@ -47,7 +46,11 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#00C0FF" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -63,16 +66,34 @@ const jsonLd = {
   </head>
   <body class:list={{ 'show-placeholders': showPlaceholders }}>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
-    <AnnouncementBar />
-    <div class:list={['top bg-cyan qmark-band']}>
-      <span class:list={['qmark', { 'qmark--big': bigQmark }]} aria-hidden="true">?</span>
-      <Header />
-      <slot name="hero" />
+    <div class:list={{ 'first-screen': fullTop }}>
+      <div class:list={['top', calmTop ? 'top--calm' : 'bg-cyan qmark-band']}>
+        {!calmTop && <span class:list={['qmark', { 'qmark--big': bigQmark }]} aria-hidden="true">?</span>}
+        <Header />
+        <slot name="hero" />
+      </div>
     </div>
     <main id="main">
       <slot />
     </main>
     <Footer />
     <MobileActionBar />
+    <script>
+      // Links like /#join from another page: the browser jumps before fonts and images finish loading, and the
+      // content above then grows, so the section ends up off-screen. Re-align once the page has settled,
+      // unless the visitor has already started scrolling.
+      if (location.hash.length > 1) {
+        let touched = false;
+        const stop = () => { touched = true; };
+        for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) addEventListener(ev, stop, { once: true, passive: true });
+        const align = () => {
+          if (touched) return;
+          const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (el) el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+        };
+        document.fonts?.ready.then(align);
+        if (document.readyState === 'complete') align(); else addEventListener('load', () => { align(); setTimeout(align, 300); }, { once: true });
+      }
+    </script>
   </body>
 </html>

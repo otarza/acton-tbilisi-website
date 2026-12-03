@@ -1,0 +1,28 @@
+---
+/** Compact clubs block on the homepage: text + link on the left, 2–3 real club photos on the right.
+ *  Text: pages/ka/home.yaml → clubs. The full catalogue, schedule and sign-up form live on /clubs. */
+import { getPage } from '@/lib/content';
+import Photo from '@/components/ui/Photo.astro';
+const { clubs: c } = await getPage('homePage');
+---
+<section id="clubs" class="wrap sec hcl">
+  <div class="hcl__text">
+    <p class="hcl__kicker">{c.kicker}</p>
+    <h2 class="display h2 hcl__t">{c.title}</h2>
+    <p class="lead hcl__p">{c.text}</p>
+    <a class="hcl__a" href={c.href}>{c.link}</a>
+  </div>
+  <div class="hcl__photos" style={`--n: ${c.photos.length}`}>
+    {c.photos.map((id) => <div class="hcl__ph"><Photo id={id} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 300px" /></div>)}
+  </div>
+</section>
+<style>
+  .hcl { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hcl__kicker { font-size: var(--text-sm); font-weight: 700; color: var(--color-blue); margin: 0 0 12px; }
+  .hcl__t { margin: 0; }
+  .hcl__p { margin: 18px 0 0; max-width: none; line-height: 1.7; }
+  .hcl__a { display: inline-block; margin-top: 18px; font-weight: 800; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+  .hcl__photos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 14px; }
+  .hcl__ph { aspect-ratio: 3 / 4; border-radius: var(--radius-card); overflow: hidden; }
+  @media (max-width: 860px) { .hcl { grid-template-columns: 1fr; gap: 24px; } .hcl__ph { aspect-ratio: 4 / 3; } }
+</style>

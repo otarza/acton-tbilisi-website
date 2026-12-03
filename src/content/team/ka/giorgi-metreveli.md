@@ -1,13 +1,7 @@
 ---
-name: გიორგი მეტრეველი
+name: "გიორგი მეტრეველი"
 group: guide
-role: "მეგზური · იდეებიდან მოქმედებამდე (12–14)"
-order: 2
-facts:
-  - "Acton-ის მომზადება ✓"
-  - "ნასამართლობის შემოწმება ✓"
-  - "პირველი დახმარება ✓"
-placeholder: true  # bio and facts must be confirmed by the person
+role: "მეგზური"
+photo: "guide-giorgi-metreveli"
+order: 5
 ---
-
-იდეებიდან მოქმედებამდე სტუდიის (12–14) მეგზური. ხელმძღვანელობს შაბათის ბაზრობას და ბიზნეს პროექტებს.
