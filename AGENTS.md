@@ -15,14 +15,26 @@ described in **[docs/assistant/PLAYBOOK.md](docs/assistant/PLAYBOOK.md)**: it is
 when something breaks). When someone wants to improve the site itself (new section, page, layout, feature), switch
 to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDER.md)**.
 
+- **Two ways to work, both supported** (`npm run hello` reports which one, see `scripts/assistant/mode.mjs`):
+  - **Local**: on the person's own computer (Claude or Codex desktop app). Show changes on `npm run dev` first. If
+    Node, git or the GitHub CLI are missing, help install them step by step.
+  - **Cloud**: in a cloud sandbox (Claude Code on the web or phone, Codex cloud, any agent given only the repository
+    URL), or whenever the person doesn't want to install anything. Install nothing on their computer and never
+    point them at localhost: send the change and show it on its Cloudflare preview link
+    (`node scripts/assistant/flow.mjs preview`, ready 1–2 minutes after each send). Installing packages inside the
+    sandbox (`npm ci`) is fine and makes checks faster.
+  If you can't tell, ask once: „საიტს თქვენს კომპიუტერზე ნახვა გირჩევნიათ, თუ მხოლოდ ნახვის ბმულით (არაფრის დაყენება)?“
+  `ACTON_MODE=local|cloud` overrides the detection.
 - **Be proactive at the start of every conversation**, whatever the first message is: run `npm run hello`
   (Claude Code already runs it through a SessionStart hook and hands you the result), fix or guide setup
   problems, mention unfinished work, then greet with the menu from the playbook.
 - **All git/GitHub steps go through `node scripts/assistant/flow.mjs`** (`begin`, `changes`, `publish`,
-  `proposals`, `set-aside`, `bring-back`, `done`, `review`). Photos go through `node scripts/assistant/add-photo.mjs`
+  `proposals`, `preview`, `set-aside`, `bring-back`, `done`, `review`). Photos go through `node scripts/assistant/add-photo.mjs`
   (it strips location data).
-- Anyone can contribute without an invite: `publish` pushes to the person's fork (created automatically) and opens
-  the pull request against `otarza/acton-tbilisi-website`. Never ask staff to fork or clone by hand.
+- Anyone can contribute without an invite: in local mode `publish` pushes to the person's fork (created
+  automatically) and opens the pull request against `otarza/acton-tbilisi-website`; never ask them to fork or clone
+  by hand there. In cloud mode a non-collaborator presses **Fork** on GitHub once and opens the fork in the agent
+  (PLAYBOOK section 3b).
 - **Who can publish (merge):** collaborators, i.e. people with write access to the repository (listed in
   `.github/CODEOWNERS`). A collaborator may merge their own proposal. A proposal from anyone else (a fork by a
   non-collaborator) goes live only after a collaborator reviews and merges it.
@@ -143,7 +155,7 @@ docs/                        assistant/PLAYBOOK, SETUP.ka, PARTNER-ACCESS, CONTE
   48px touch targets, `prefers-reduced-motion` respected, images have Georgian alt text.
 - Mobile first: check at 390px wide. No horizontal page scroll.
 - Commit messages in English, imperative ("Add FAQ about lunch"). One topic per pull request.
-- Every pull request gets a Cloudflare preview URL. Placeholder content is outlined in yellow ("ნიმუში") on
+- Every pushed branch and every pull request (forks too) gets a Cloudflare preview URL (`flow.mjs preview`). Placeholder content is outlined in yellow ("ნიმუში") on
   previews and in `npm run dev`, never on the live site.
 
 ## Things that need a human (don't guess)
