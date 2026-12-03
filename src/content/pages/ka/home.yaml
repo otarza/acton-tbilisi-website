@@ -6,7 +6,8 @@
 # `placeholder: true` = invented for the design, needs confirmation from the school.
 
 seo:
-  title: "სწავლის ძირიც ტკბილი არის — ექტონის აკადემია"
+  # Search title says what and where; the slogan stays as the page heading (hero.title). Proposed 2026-12-03, awaiting zboh.
+  title: "ექტონის აკადემია — კერძო სკოლა საბურთალოზე, თბილისი"
   # Ages "about 5–14" on purpose (some 4- and 16-year-olds join too); IALDS and EQE are both true (Otar, 2026-12-03).
   description: "მოსწავლის მიერ მართული სკოლა დაახლოებით 5–14 წლის მოსწავლეებისთვის საბურთალოზე — 4 სტუდია, ქართული და ინგლისური გარემო, IALDS-ის აკრედიტაცია და EQE-ს აღიარება."
 
