@@ -9,7 +9,9 @@
  * `await window.actonTurnstileToken(form)` and send the result as `cf-turnstile-response`.
  */
 import { getSettings } from '@/lib/content';
-const s = await getSettings();
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const s = await getSettings(lang);
 const key = import.meta.env.DEV ? '1x00000000000000000000AA' : s.turnstileSiteKey;
 ---
 {key && <>

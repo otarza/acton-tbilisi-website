@@ -7,7 +7,9 @@
 import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
-const { founders: f } = await getPage('aboutPage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { founders: f } = await getPage('aboutPage', lang);
 const collator = new Intl.Collator('ka');
 const people = [...f.people].sort((a, b) => collator.compare(a.name, b.name));
 const parents = people.filter((p) => p.isParent).length;

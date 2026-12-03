@@ -2,8 +2,8 @@
  * ARTICLES (სტატიები) — helpers shared by /articles, /articles/<slug>, /articles/authors/<author> and the homepage.
  * Content: src/content/articles/<lang>/<slug>.md. Authors are team members (src/content/team/<lang>/<author>.md).
  */
-import { getEntry, type CollectionEntry } from 'astro:content';
-import { getLocalized, slugOf, getPage } from '@/lib/content';
+import type { CollectionEntry } from 'astro:content';
+import { getLocalized, getLocalizedEntry, slugOf, getPage } from '@/lib/content';
 import { defaultLang, type Lang } from '@/i18n/ui';
 import { ARTICLE_TOPICS } from '@/content.config';
 
@@ -22,6 +22,23 @@ export async function getArticles(lang: Lang = defaultLang): Promise<Article[]> 
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** Routes for /articles/<slug> in one language (used by the Georgian page and its English twin). */
+export async function articlePaths(lang: Lang) {
+  const all = await getArticles(lang);
+  return all.map((article, i) => ({
+    params: { slug: slugOf(article.id) },
+    // previous = the older article, next = the newer one (wraps around so both always exist)
+    props: { article, all, older: all.length > 1 ? all[(i + 1) % all.length] : undefined, newer: all.length > 1 ? all[(i - 1 + all.length) % all.length] : undefined },
+  }));
+}
+
+/** Routes for /articles/authors/<author>: every team member who wrote at least one article. */
+export async function authorPaths(lang: Lang) {
+  const all = await getArticles(lang);
+  const slugs = [...new Set(all.map((a) => a.data.author))];
+  return slugs.map((author) => ({ params: { author }, props: { author, all } }));
+}
+
 export const articleUrl = (a: Article) => `/articles/${slugOf(a.id)}`;
 export const authorUrl = (authorSlug: string) => `/articles/authors/${authorSlug}`;
 
@@ -33,8 +50,8 @@ export function readMinutes(a: Article): number {
 }
 
 export async function getAuthor(slug: string, lang: Lang = defaultLang): Promise<Author> {
-  const entry = await getEntry('team', `${lang}/${slug}`);
-  if (!entry) throw new Error(`Article author "${slug}" is not a file in src/content/team/${lang}/ (use the file name without .md)`);
+  const entry = await getLocalizedEntry('team', slug, lang);
+  if (!entry) throw new Error(`Article author "${slug}" is not a file in src/content/team/ka/ (use the file name without .md)`);
   return entry;
 }
 

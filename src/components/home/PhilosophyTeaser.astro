@@ -3,7 +3,9 @@
 import Button from '@/components/ui/Button.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { getPage } from '@/lib/content';
-const { philosophy: p } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { philosophy: p } = await getPage('homePage', lang);
 ---
 <section class="wrap sec">
   <div class="stack phil" style="--stack-gap: 16px">

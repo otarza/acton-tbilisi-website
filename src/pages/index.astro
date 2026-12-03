@@ -22,9 +22,11 @@ import Join from '@/components/home/Join.astro';
 import FaqPreview from '@/components/home/FaqPreview.astro';
 import LatestArticles from '@/components/home/LatestArticles.astro';
 import { getLocalized, getPage } from '@/lib/content';
-const home = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const home = await getPage('homePage', lang);
 const { seo } = home;
-const hasQuotes = (await getLocalized('testimonials')).some((x) => x.data.approved);
+const hasQuotes = (await getLocalized('testimonials', lang)).some((x) => x.data.approved);
 const show = {
   marquee: !home.marquee.hidden,
   progress: !home.progress.hidden,

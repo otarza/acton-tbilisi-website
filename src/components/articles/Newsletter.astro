@@ -5,9 +5,11 @@
  */
 import { t } from '@/i18n/ui';
 import Turnstile from '@/components/shared/Turnstile.astro';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { title: string; accent: string; text: string; success: string; placeholder?: boolean }
 const { title, accent, text, success, placeholder } = Astro.props;
-const ui = t().articles;
+const ui = t(lang).articles;
 ---
 <section class="wrap nl-wrap" data-placeholder={placeholder || undefined}>
   <div class="nl bg-navy qmark-band">

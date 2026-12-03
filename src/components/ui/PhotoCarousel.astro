@@ -5,9 +5,11 @@
  */
 import Photo from '@/components/ui/Photo.astro';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { photos: string[]; label: string; sizes?: string; widths?: number[] }
 const { photos, label, sizes = '(max-width: 860px) 100vw, 420px', widths = [400, 800, 1200] } = Astro.props;
-const ui = t();
+const ui = t(lang);
 const many = photos.length > 1;
 ---
 <div class="pcar" role={many ? 'group' : undefined} aria-label={many ? ui.photosOf(label) : undefined} data-photo-carousel>

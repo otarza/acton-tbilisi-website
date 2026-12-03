@@ -7,14 +7,17 @@
  *   related  — like grid, shorter, no description
  * The data-* attributes are used by the filters on /articles (see ArticleFilters.astro).
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import Photo from '@/components/ui/Photo.astro';
 import AuthorAvatar from './AuthorAvatar.astro';
-import { formatDateKa } from '@/lib/georgian';
+import { formatDate } from '@/i18n/format';
 import { t } from '@/i18n/ui';
 import type { CardData } from '@/lib/articles';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { a: CardData; variant?: 'grid' | 'featured' | 'row' | 'related'; showAuthor?: boolean; badge?: string; eager?: boolean; headingLevel?: 2 | 3 }
 const { a, variant = 'grid', showAuthor = true, badge, eager = false, headingLevel = 3 } = Astro.props;
-const ui = t().articles;
+const ui = t(lang).articles;
 const H = headingLevel === 2 ? 'h2' : 'h3';
 const sizes = variant === 'featured' ? '(max-width: 860px) 100vw, 600px' : variant === 'row' ? '(max-width: 860px) 40vw, 220px' : '(max-width: 860px) 100vw, 400px';
 const search = `${a.title} ${a.description} ${a.authorName} ${a.topics.map((t) => t.label).join(' ')}`.toLowerCase();
@@ -39,14 +42,14 @@ const search = `${a.title} ${a.description} ${a.authorName} ${a.topics.map((t) =
   <div class="acard__body">
     {variant === 'row' && <span class={`tag ${a.topics[0].tag}`}>{a.topics[0].label}</span>}
     {variant === 'featured' && <span class="row" style="--row-gap: 8px">{a.topics.map((tp) => <span class={`tag ${tp.tag}`}>{tp.label}</span>)}</span>}
-    <H class="display acard__t">{a.title}</H>
+    <Untranslated entry={a} inline /><H class="display acard__t">{a.title}</H>
     {(variant === 'grid' || variant === 'featured') && <p class="acard__d">{a.description}</p>}
     <div class="acard__meta">
       {showAuthor && variant !== 'row' && <AuthorAvatar name={a.authorName} color={a.authorColor} photo={a.authorPhoto} size={variant === 'featured' ? 44 : 36} />}
       <span class="meta">
         {showAuthor && variant !== 'row' && <><b>{a.authorName}</b><br /></>}
         {variant === 'row' && <>{a.authorName} · </>}
-        {formatDateKa(a.date)} · {variant === 'row' ? ui.minutesShort(a.minutes) : ui.minutes(a.minutes)}{a.draft && ` · ${ui.draft}`}
+        {formatDate(a.date, lang)} · {variant === 'row' ? ui.minutesShort(a.minutes) : ui.minutes(a.minutes)}{a.draft && ` · ${ui.draft}`}
       </span>
       {variant === 'featured' && <span class="acard__go" aria-hidden="true">{ui.read}</span>}
     </div>

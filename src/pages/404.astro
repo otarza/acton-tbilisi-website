@@ -3,7 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/shared/PageHero.astro';
 import Button from '@/components/ui/Button.astro';
 import { t } from '@/i18n/ui';
-const ui = t().notFound;
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const ui = t(lang).notFound;
 ---
 <BaseLayout title={ui.title} noindex>
   <PageHero slot="hero" label="404" title={ui.title} lead={ui.text} />

@@ -12,11 +12,13 @@ import { t } from '@/i18n/ui';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import Turnstile from '@/components/shared/Turnstile.astro';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { page: CollectionEntry<'clubsPage'>['data']; clubs: Club[] }
 const { page: p, clubs } = Astro.props;
 const j = p.join;
-const f = t().form;
-const s = await getSettings();
+const f = t(lang).form;
+const s = await getSettings(lang);
 const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) => p.facts.ageMin + i);
 ---
 <section id="join" class="bg-navy qmark-band csign">

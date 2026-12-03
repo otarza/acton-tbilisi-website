@@ -5,6 +5,7 @@
  * Confirmed answers: src/content/faq/ka/ (category: clubs) · Sign-up form: src/components/clubs/ClubSignup.astro
  * JS is progressive: without it every club card, the form and the FAQ still work as plain HTML.
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
@@ -16,14 +17,16 @@ import { getLocalized, getPage, slugOf } from '@/lib/content';
 import { getClubs, clubUrl, clubSlug, clubVars, fill } from '@/lib/clubs';
 import { CLUB_CATEGORIES } from '@/content.config';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 
-const p = await getPage('clubsPage');
-const ui = t().clubs;
-const clubs = await getClubs();
+const p = await getPage('clubsPage', lang);
+const ui = t(lang).clubs;
+const clubs = await getClubs(lang);
 const cats = CLUB_CATEGORIES.filter((k) => clubs.some((c) => c.data.category === k));
 const firstParagraph = (md = '') => md.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)[0] ?? '';
 const faqs = await Promise.all(
-  (await getLocalized('faq')).filter((f) => f.data.category === 'clubs').sort((a, b) => a.data.order - b.data.order)
+  (await getLocalized('faq', lang)).filter((f) => f.data.category === 'clubs').sort((a, b) => a.data.order - b.data.order)
     .map(async (f) => ({ ...f, slug: slugOf(f.id), Content: (await render(f)).Content })),
 );
 const price = `${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}`;
@@ -101,7 +104,7 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
                   {p.days.map((d, i) => <span class:list={['cday', { 'is-on': c.days.includes(i) }]} title={d.full}>{d.short}</span>)}
                 </div>
               )}
-              <div class="meta">{c.ages} წელი · {p.facts.time}{p.facts.timeNote && ` (${p.facts.timeNote})`} · <b>{price}</b></div>
+              <div class="meta">{c.ages} {t(lang).years} · {p.facts.time}{p.facts.timeNote && ` (${p.facts.timeNote})`} · <b>{price}</b></div>
               <div class="ccard__actions">
                 <button type="button" class="cpick" aria-pressed="false" data-pick={slug} data-add={p.list.add} data-added={p.list.added} data-js-only hidden>{p.list.add}</button>
                 <a class="ccard__more" href={clubUrl(club)}>{p.list.details}</a>
@@ -145,7 +148,7 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   <section class="wrap sec stack cfaq" style="--stack-gap: 16px">
     <SectionHeading title={p.faq.title} accent={p.faq.accent} />
     <div class="acc">
-      {faqs.map((f, i) => <details id={f.slug} open={i === 0} data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div><f.Content /></div></details>)}
+      {faqs.map((f, i) => <details id={f.slug} open={i === 0} data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div><Untranslated entry={f} /><f.Content /></div></details>)}
       {p.faq.pending.map((f) => <details data-placeholder={f.placeholder || undefined}><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
   </section>

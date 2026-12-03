@@ -1,9 +1,11 @@
 /**
  * Short interface strings (buttons, labels, aria text) that are not page content.
- * Page content lives in src/content/. To add a language: copy the `ka` block, translate it,
- * and add the locale in astro.config.mjs (see docs/I18N.md).
+ * Page content lives in src/content/. Georgian (`ka`) is the source; English is in ./en.ts and must have
+ * the same keys (the type check fails if one is missing). See docs/I18N.md.
  */
-export const ui = {
+import { en } from './en';
+
+const georgian = {
   ka: {
     skipToContent: 'მთავარ შინაარსზე გადასვლა',
     menu: 'მენიუ',
@@ -138,11 +140,32 @@ export const ui = {
     },
     notFound: { title: 'ეს გვერდი ვერ ვიპოვეთ', text: 'შეიძლება ბმული შეიცვალა. დაბრუნდით მთავარ გვერდზე.', home: 'მთავარი გვერდი' },
     placeholderNote: 'ნიმუშის ტექსტი, დასაზუსტებელია',
+    // Added with the English version (2026-12-03)
+    homeAria: 'მთავარი გვერდი',
+    mainMenu: 'მთავარი მენიუ',
+    years: 'წელი',
+    /** Language switcher: the link to the OTHER language, written in that language. */
+    switchTo: { label: 'English', short: 'EN', aria: 'Switch to English' },
+    /** Shown on English pages where a text has no English version yet (the Georgian original is shown). Never shown in Georgian. */
+    untranslated: 'ეს ტექსტი ჯერ არ არის თარგმნილი.',
+    untranslatedPage: 'ეს გვერდი ჯერ არ არის თარგმნილი.',
+    untranslatedShort: 'თარგმნილი არ არის',
   },
 } as const;
+const ka = georgian.ka;
 
-export type Lang = keyof typeof ui;
+/** The shape every language must have: the same keys as Georgian, any wording. */
+type Strings<T> = {
+  -readonly [K in keyof T]: T[K] extends string ? string : T[K] extends (...args: infer A) => string ? (...args: A) => string : Strings<T[K]>;
+};
+export type UiStrings = Strings<typeof ka>;
+
+/** Languages of the site. Georgian is the default and has no URL prefix (/about); English is under /en (/en/about). */
+export const languages = ['ka', 'en'] as const;
+export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'ka';
-export function t(lang: Lang = defaultLang) {
+
+export const ui: Record<Lang, UiStrings> = { ka, en };
+export function t(lang: Lang = defaultLang): UiStrings {
   return ui[lang];
 }

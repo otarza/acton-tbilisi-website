@@ -3,14 +3,17 @@
  * Guides and administration come from src/content/team/<lang>/*.md (body = bio).
  * Founders are a separate block: components/about/Founders.astro.
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
 import { t } from '@/i18n/ui';
-const { team } = await getPage('aboutPage');
-const ui = t().team;
-const members = (await getLocalized('team')).sort((a, b) => a.data.order - b.data.order);
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { team } = await getPage('aboutPage', lang);
+const ui = t(lang).team;
+const members = (await getLocalized('team', lang)).sort((a, b) => a.data.order - b.data.order);
 const withBio = await Promise.all(members.map(async (m) => ({ ...m, Content: (await render(m)).Content })));
 // Administration first (opens by default). `showPeople: false` hides a group's cards and keeps only its description.
 const groups = [
@@ -36,7 +39,7 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
             <AuthorAvatar name={p.data.name} color={colors[0]} photo={p.data.photo} size={80} />
             <div class="stack" style="--stack-gap: 6px">
               <h3 class="display h3">{p.data.name} <span class="bio__role">— {p.data.isParent ? `${p.data.role} · ${ui.parent}` : p.data.role}</span></h3>
-              <div class="bio__text"><p.Content /></div>
+              <div class="bio__text"><Untranslated entry={p} inline /><p.Content /></div>
               {p.data.placeholder && <span class="xs muted">{team.bioNote}</span>}
             </div>
           </article>
@@ -67,7 +70,7 @@ const colors = ['#E6EEF8', '#D6ECFB', '#FFF3C4', '#DDF7F8', '#FBE2E2'];
             {g.people.map((p, i) => (
               <article class="card bio pop" data-bio={`${g.key}-${i}`} hidden={i !== 0} data-placeholder={p.data.placeholder || undefined}>
                 <div class="row" style="--row-gap: 14px; align-items: center"><AuthorAvatar name={p.data.name} color={colors[0]} photo={p.data.photo} size={72} /><div><h3 class="display h3">{p.data.name}</h3><span class="small muted">{p.data.role}</span></div></div>
-                <div class="bio__text"><p.Content /></div>
+                <div class="bio__text"><Untranslated entry={p} inline /><p.Content /></div>
                 {p.data.facts.length > 0 && <div class="row" style="--row-gap: 8px">{p.data.facts.map((f) => <span class="tag tag--green">{f}</span>)}</div>}
                 {p.data.placeholder && <span class="xs muted">{team.bioNote}</span>}
               </article>

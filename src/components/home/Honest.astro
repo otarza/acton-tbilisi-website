@@ -1,7 +1,9 @@
 ---
 import { getPage } from '@/lib/content';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
-const { honest } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { honest } = await getPage('homePage', lang);
 const { num = '01' } = Astro.props as { num?: string };
 ---
 <section class="bg-navy sec honest" aria-label={honest.label}>

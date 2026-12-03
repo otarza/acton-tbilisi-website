@@ -4,7 +4,9 @@
 import { getPage } from '@/lib/content';
 import Button from '@/components/ui/Button.astro';
 import Photo from '@/components/ui/Photo.astro';
-const { hero } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { hero } = await getPage('homePage', lang);
 ---
 <section class="wrap hero" data-placeholder={hero.placeholder || undefined}>
   <div class="hero__text">

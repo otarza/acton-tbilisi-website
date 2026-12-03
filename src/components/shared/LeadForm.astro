@@ -7,10 +7,12 @@ import { getSettings } from '@/lib/content';
 import { t } from '@/i18n/ui';
 import Button from '@/components/ui/Button.astro';
 import Turnstile from '@/components/shared/Turnstile.astro';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { title?: string; note?: string; source: string; compact?: boolean }
 const { title, note, source, compact = false } = Astro.props;
-const s = await getSettings();
-const f = t().form;
+const s = await getSettings(lang);
+const f = t(lang).form;
 const uid = `lf-${source}`;
 ---
 <form class:list={['lead', { 'lead--compact': compact }]} data-lead-form data-booking-url={s.bookingUrl} novalidate>

@@ -3,7 +3,9 @@
  *  Text: pages/ka/home.yaml → clubs. The full catalogue, schedule and sign-up form live on /clubs. */
 import { getPage } from '@/lib/content';
 import Photo from '@/components/ui/Photo.astro';
-const { clubs: c } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { clubs: c } = await getPage('homePage', lang);
 ---
 <section id="clubs" class="wrap sec hcl">
   <div class="hcl__text">

@@ -7,10 +7,13 @@
 import { Image } from 'astro:assets';
 import Caps from './Caps.astro';
 import logoLight from '@/assets/brand/logo-light.png';
+import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
 interface Props { name: string; subtitle: string; size?: 'md' | 'sm'; onDark?: boolean }
 const { name, subtitle, size = 'md', onDark = false } = Astro.props;
+const ui = t(langOf(Astro));
 ---
-<a href="/" class:list={['logo', `logo--${size}`, { 'logo--dark': onDark }]} aria-label={`${name} — მთავარი გვერდი`}>
+<a href="/" class:list={['logo', `logo--${size}`, { 'logo--dark': onDark }]} aria-label={`${name} — ${ui.homeAria}`}>
   {onDark ? (
     <Image src={logoLight} alt="" width={131} height={52} densities={[1, 2]} loading="eager" class="logo__img" />
   ) : (

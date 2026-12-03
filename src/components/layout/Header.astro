@@ -3,17 +3,27 @@ import { getSettings } from '@/lib/content';
 import { t } from '@/i18n/ui';
 import Logo from '@/components/ui/Logo.astro';
 import Button from '@/components/ui/Button.astro';
-const s = await getSettings();
-const ui = t();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+import { langOf, localizePath, stripLang } from '@/i18n/routing';
+import { languages } from '@/i18n/ui';
+const lang = langOf(Astro);
+const s = await getSettings(lang);
+const ui = t(lang);
+const path = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
+// Language switcher: the same page in the other language (/about ⇄ /en/about). `hreflang` keeps the link from being
+// rewritten to /en by the middleware. A small script below keeps ?query and #anchor when switching.
+const other = languages.find((l) => l !== lang)!;
+const otherHref = localizePath(Astro.url.pathname.replace(/\/$/, '') || '/', other);
 ---
 <header class="hdr-bar bg-navy">
 <div class="hdr wrap">
   <Logo name={s.schoolName} subtitle={s.logoSubtitle} onDark />
-  <nav class="hdr__nav" aria-label="მთავარი მენიუ">
+  <nav class="hdr__nav" aria-label={ui.mainMenu}>
     {s.nav.filter((n) => n.header).map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
   </nav>
   <div class="hdr__actions">
+    <a class="hdr__lang" href={otherHref} hreflang={other} lang={other} data-lang-switch>
+      <span class="hdr__lang-short" aria-hidden="true">{ui.switchTo.short}</span><span class="hdr__lang-full">{ui.switchTo.label}</span>
+    </a>
     <Button href="/#join" size="sm" variant="hl" class="hdr__cta">{ui.bookMeeting}</Button>
     <button type="button" class="hdr__burger" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="sr-only">{ui.menu}</span>
@@ -30,6 +40,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 </div>
 </header>
 <script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]')) a.href = a.getAttribute('href')! + location.search + location.hash;
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')) {
     const menu = document.getElementById(btn.getAttribute('aria-controls')!)!;
     const set = (open: boolean) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
@@ -46,6 +57,10 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   .hdr__actions { display: flex; align-items: center; gap: 10px; }
   /* Smaller than the brand-blue button default (19px), at the school's request; between the button sizes 16 and 18. */
   .hdr__actions :global(.hdr__cta) { font-size: 17px; }
+  /* Language switcher: a light outlined pill on the navy bar; "EN" / "ქარ" on phones, the full name on wider screens. */
+  .hdr__lang { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: var(--tap); padding: 0 14px; border: 2px solid var(--color-on-dark); border-radius: var(--radius-pill); color: var(--color-white); font-weight: 800; font-size: var(--text-sm); text-decoration: none; }
+  .hdr__lang:hover { border-color: var(--color-hl); color: var(--color-white); }
+  .hdr__lang-short { display: none; }
   .hdr__burger { display: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--color-hl); color: var(--color-white); padding: 0; cursor: pointer; }
   .hdr__burger[aria-expanded="false"] .hdr__close, .hdr__burger[aria-expanded="true"] .hdr__open { display: none; }
   .hdr__mobile { flex-basis: 100%; display: flex; flex-direction: column; gap: 4px; }
@@ -56,5 +71,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     .hdr__nav { display: none; }
     .hdr__burger { display: inline-flex; align-items: center; justify-content: center; }
     .hdr__actions :global(.hdr__cta) { display: none; }
+    .hdr__lang { min-height: var(--tap); padding: 0 12px; }
+    .hdr__lang-short { display: inline; }
+    .hdr__lang-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 </style>

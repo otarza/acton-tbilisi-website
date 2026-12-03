@@ -1,7 +1,8 @@
 /**
  * CONTENT MODEL — the single source of truth for what content exists and which fields it has.
  *
- * Every collection lives in src/content/<collection>/<locale>/...  (locale = "ka" for now).
+ * Every collection lives in src/content/<collection>/<locale>/...  (ka = Georgian, the source; en = English translation).
+ * A translation is the same file name in the en/ folder with the same fields, texts translated (docs/I18N.md).
  * If you add or rename a field here, update docs/CONTENT.md in the same change.
  *
  * Shared conventions:
@@ -500,6 +501,8 @@ const photos = defineCollection({
     id: z.string(),
     file: z.string(),
     alt: z.string(),
+    /** English alt text (English pages). Without it the Georgian `alt` is used. */
+    alt_en: z.string().optional(),
     /** signed = written parental consent on file; pending = not yet; none-needed = no identifiable children. */
     consent: z.enum(['signed', 'pending', 'none-needed']),
     source: z.string().optional(),

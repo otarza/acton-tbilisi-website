@@ -4,8 +4,10 @@ import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { t } from '@/i18n/ui';
-const { videos: v } = await getPage('homePage');
-const ui = t();
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { videos: v } = await getPage('homePage', lang);
+const ui = t(lang);
 const [main, ...rest] = v.items;
 const { num = '06' } = Astro.props as { num?: string };
 ---

@@ -1,7 +1,9 @@
 ---
 /** Interactive sample of the photo-consent form. Nothing is saved: it only shows parents what they will choose. */
 import { getPage } from '@/lib/content';
-const privacy = await getPage('privacyPage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const privacy = await getPage('privacyPage', lang);
 const c = privacy.consentDemo;
 ---
 <div class="card card--sky stack" style="--stack-gap: 12px" data-consent data-none={c.noneText} data-some={c.someText}>

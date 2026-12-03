@@ -1,0 +1,7 @@
+---
+// English version of /clubs/<slug>. The page is src/pages/clubs/[slug].astro; English club texts: src/content/clubs/en/.
+import Page from '../../clubs/[slug].astro';
+import { clubPaths } from '@/lib/clubs';
+export const getStaticPaths = () => clubPaths('en');
+---
+<Page {...(Astro.props as any)} />

@@ -7,7 +7,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
 import ConsentDemo from '@/components/about/ConsentDemo.astro';
 import { getPage } from '@/lib/content';
-const p = await getPage('privacyPage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const p = await getPage('privacyPage', lang);
 ---
 <BaseLayout title={p.seo.title} description={p.seo.description} calmTop>
   <article class="wrap ed">

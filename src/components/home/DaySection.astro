@@ -3,7 +3,9 @@
  *  Text: pages/ka/home.yaml → day. The footer links here (/#day); the header menu does not. */
 import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-const { day } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { day } = await getPage('homePage', lang);
 const { num = '03' } = Astro.props as { num?: string };
 ---
 <section id="day" class="sec">
