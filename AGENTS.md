@@ -30,7 +30,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
   (Claude Code already runs it through a SessionStart hook and hands you the result), fix or guide setup
   problems, mention unfinished work, then greet with the menu from the playbook.
 - **All git/GitHub steps go through `node scripts/assistant/flow.mjs`** (`begin`, `changes`, `publish`,
-  `proposals`, `preview`, `set-aside`, `bring-back`, `done`, `review`). Photos go through `node scripts/assistant/add-photo.mjs`
+  `proposals`, `preview`, `sync`, `set-aside`, `bring-back`, `done`, `review`, plus `forms` and `bug`). Photos go through `node scripts/assistant/add-photo.mjs`
   (it strips location data).
 - Anyone can contribute without an invite: in local mode `publish` pushes to the person's fork (created
   automatically) and opens the pull request against `otarza/acton-tbilisi-website`; never ask them to fork or clone
@@ -45,6 +45,12 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
   the person what changes (preview link, files) and get their yes. Non-collaborators: never merge, explain that a
   collaborator publishes it.
 - **Never** push to `main`, force-push, `reset --hard` or delete files to make something work.
+- **Commands.** Each has an English and a Georgian name, both work: `/add-photo` = `/ფოტო`, `/guide` =
+  `/დახმარება` (full table: [docs/assistant/COMMANDS.md](docs/assistant/COMMANDS.md)). The instructions for each are
+  in `docs/assistant/commands/<english-name>.md`. Claude Code has them as `/` commands (`.claude/commands/`), Codex
+  as skills (`.agents/skills/`, `$add-photo`). **Any agent:** when a message starts with `/` or `$` and one of those
+  names (English or Georgian), follow that command's file. Both copies are generated: edit the source, then
+  `npm run commands` (`npm run check` fails when they are out of date).
 - Developers can turn the greeting off with the environment variable `ACTON_ASSISTANT=off`.
 
 ## Golden rules
@@ -77,6 +83,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
 | `npm run build` | Production build into `dist/` |
 | `npm run check` | Type check (`astro check`) + content checks. **Must pass.** |
 | `npm run placeholders` | List every file that still has invented/unconfirmed content |
+| `npm run commands` | Regenerate the `/` commands and Codex skills from `docs/assistant/commands/` |
 | `npm run new:article -- slug "სათაური" author` | New article (draft); author = file name in `src/content/team/ka/` |
 | `npm run new:question -- "კითხვა?"` | New question of the week (auto-numbered) |
 | `npm run new:faq -- slug "კითხვა?" category` | New FAQ entry |
@@ -119,9 +126,9 @@ functions/_lib/              shared: store.ts (D1 + Sheet copy), notify.ts (Tele
 migrations/                  D1 database tables (apply: npm run db:migrate)
 workers/jobs/                acton-forms-jobs Worker: retries, retention clean-up, weekly summary (cron)
 google/apps-script/Code.gs   Google Sheets bridge (deployed by hand, see docs/BACKEND.md)
-scripts/                     check-content.mjs, new.mjs, assistant/ (hello, flow, add-photo)
+scripts/                     check-content.mjs, new.mjs, assistant/ (hello, flow, add-photo, commands)
 _new-photos/                 staff drop folder for new photos (git-ignored)
-docs/                        assistant/PLAYBOOK, SETUP.ka, PARTNER-ACCESS, CONTENT, DESIGN-SYSTEM, BACKEND, DEPLOY, ASSISTANT, I18N, OPEN-QUESTIONS, EDITING-GUIDE.ka
+docs/                        assistant/PLAYBOOK + COMMANDS + commands/, SETUP.ka, PARTNER-ACCESS, CONTENT, DESIGN-SYSTEM, BACKEND, DEPLOY, ASSISTANT, I18N, OPEN-QUESTIONS, EDITING-GUIDE.ka
 ```
 
 ## Common tasks (recipes)
