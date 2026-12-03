@@ -49,8 +49,9 @@ both built from existing styles.
    `/design-system` (new reusable component), AGENTS.md "Where things are" (new page or folder).
 3. Publish with `flow.mjs publish "Add <thing>"` and a body in Georgian with: what visitors will see, which page,
    which text is editable and in which file, how you checked it (desktop and phone), and the size (Small/Medium/Large).
-   Prefix the title with „✨“ for builder changes so the approver knows to look at the design.
-4. Tell them the approver will look at the design too, so it may take a little longer than a text change.
+   Prefix the title with „✨“ for builder changes so the reviewing collaborator knows to look at the design.
+4. Tell them a collaborator will look at the design too, so it may take a little longer than a text change. Even a
+   collaborator publishing their own design change should check the preview with another collaborator first.
 
 ## Ideas list
 If they ask „რა შეიძლება გავაუმჯობესოთ?“, offer 3 ideas that fit the school, sized, e.g.: an events/open-days

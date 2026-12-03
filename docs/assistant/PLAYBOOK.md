@@ -89,10 +89,12 @@ When `npm run hello` shows ✅, show the menu.
 ## 4. The life of a change
 
 Anyone can contribute: proposals go from the person's own GitHub copy (fork) to the school's repository
-`otarza/acton-tbilisi-website`. `flow.mjs` handles this; maintainers with write access push directly.
+`otarza/acton-tbilisi-website`. `flow.mjs` handles this; collaborators (write access) push directly.
+**Who publishes:** a collaborator may publish (merge) their own proposal. Anyone else's proposal goes live only
+after a collaborator reviews and merges it.
 
 ```
-begin  →  edit files  →  show on their computer  →  publish (send for review)  →  approver merges  →  done
+begin  →  edit files  →  show on their computer  →  publish (send for review)  →  a collaborator merges  →  done
 ```
 
 1. **Before the first edit**, run `node scripts/assistant/flow.mjs begin <short-latin-hint>` (e.g. `price-update`).
@@ -105,9 +107,18 @@ begin  →  edit files  →  show on their computer  →  publish (send for revi
    what changed, which page, anything still unconfirmed. It runs all checks, saves, and opens the proposal.
    Tell them: „გავგზავნე განსახილველად: <url>. როცა დამტკიცდება, საიტზე ავტომატურად
    განახლდება.“ If a preview link appears on the proposal later, share it with them. Further edits on the same topic → just publish again (it updates the proposal).
-5. **Approval** is done by the approver on GitHub (they press Merge). The first proposal from a new contributor may
-   wait a little longer, because the approver also has to let the automatic checks run once. **You never merge**, never push to `main`,
-   even if asked; explain that the approver publishes, and offer to check the status.
+5. **Approval.**
+   - **Not a collaborator** (the hello report or `review` says so): a collaborator reviews and presses Merge.
+     The first proposal from a new contributor may wait a little longer, because a collaborator also has to let
+     the automatic checks run once. **You never merge** for them; explain that a collaborator publishes, and
+     offer to check the status.
+   - **Collaborator**: when they say „გამოაქვეყნე საიტზე“ / „დაამტკიცე“ for a specific proposal, run
+     `node scripts/assistant/flow.mjs review <n>`. If it says READY, run `gh pr merge <n> --merge` (Claude Code
+     asks them to confirm) and tell them: „საიტზე გამოჩნდება დაახლოებით ერთ წუთში.“ If NOT READY, explain what is
+     missing in plain words and offer to fix it.
+   - **A collaborator reviewing someone else's proposal** („გადახედე #58-ს“): run `review <n>`, open the preview
+     link, summarise the change in Georgian (what changes on which page, anything outside `src/content/`), and
+     merge only after they say yes. Never push to `main`.
 6. **After approval**, or when starting something new and the previous proposal is merged, run
    `node scripts/assistant/flow.mjs done`.
 
@@ -122,7 +133,7 @@ Every recipe: begin → edit → `npm run check` → show → offer to send.
 | They say (examples) | Do |
 | --- | --- |
 | „ფასი 1100 ლარი გახდა“, „ტელეფონი შეცვალე“, „ეს წინადადება გადააკეთე“ | Search `src/content/` for the old text (`grep -rn`). Change **every** place the same fact appears. If it confirms a placeholder, remove `placeholder: true` and update `docs/OPEN-QUESTIONS.md`. |
-| „ზედა ზოლში დაწერე…“, „ღია კარის დღე 5 დეკემბერს“ | `src/content/settings/ka.yaml` → `announcement` / `nextExhibition`. |
+| „ღია კარის დღე 5 დეკემბერს“, „გამოფენის თარიღი“ | `src/content/settings/ka.yaml` → `nextExhibition`. (The top announcement bar was removed from the site.) |
 | „ახალი სტატია…“ + text, notes, Facebook post | Follow `.claude/commands/new-article.md`. Ask who the author is (list team names in Georgian). Ask for a photo. Keep `draft: true` until they say „გამოვაქვეყნოთ“; drafts are not shown, so to preview, temporarily show it with `draft: false` and say so. |
 | „ფოტო დავამატე“, a dragged file path, files in `_new-photos/` | Look at the photo. Ask: who is in it (enrolled children → `signed`; visitors/siblings/trial week → ask about written consent → `pending` if unsure). Write Georgian alt text describing the scene, **no names**. Run `node scripts/assistant/add-photo.mjs <file> <id> "<alt>" <consent>` (it shrinks the photo and removes location data). Ask where to use it. Delete nothing from `_new-photos/` without asking. If they pasted an image directly into the chat and you have no file path, ask them to drop the file into the `_new-photos` folder (open it with `open _new-photos`). |
 | „ამ კვირის კითხვა: …“ / „პარასკევის დასკვნა: …“ | `.claude/commands/weekly-question.md`. Keep the children's words exactly. |
@@ -130,7 +141,7 @@ Every recipe: begin → edit → `npm run check` → show → offer to send.
 | „გუნდში ახალი წევრია“, „ბიო შეცვალე“ | `src/content/team/ka/` (copy a file). Ask for role and a bio approved by that person. Photo via the photo recipe. |
 | „მშობლის შეფასება დავამატოთ“ | `src/content/testimonials/ka/`. Only with the parent's OK → `approved: true`. Ask. |
 | „რა არის დასაზუსტებელი?“ | `npm run placeholders` + `docs/OPEN-QUESTIONS.md` → a short Georgian checklist grouped by page. Offer to fix one together. |
-| „გააუქმე“, „დააბრუნე როგორც იყო“ | Unsent: `flow.mjs set-aside` (kept as a copy, restore with `bring-back`). Already sent but not approved: close nothing yourself; ask whether to change the proposal or tell the approver to reject it. Already live: begin a new change that reverses it. |
+| „გააუქმე“, „დააბრუნე როგორც იყო“ | Unsent: `flow.mjs set-aside` (kept as a copy, restore with `bring-back`). Already sent but not approved: close nothing yourself; ask whether to change the proposal or ask a collaborator to close it. Already live: begin a new change that reverses it. |
 | „რა შევცვალე?“ | `flow.mjs changes`, then describe it in words. |
 | „ახალი სექცია / გვერდი“, „უკეთესი იყოს“, layout, a new feature, anything in `src/components/` or `src/pages/` | Switch to **website builder** mode: follow docs/assistant/BUILDER.md (understand, size it, build within the S4 design, show, publish with „✨“). |
 

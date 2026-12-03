@@ -1,3 +1,4 @@
-# Who approves changes. With branch protection "Require review from Code Owners" on, every proposal
-# needs an approval from someone listed here before it can go live. Add the approvers' GitHub logins.
-* @otarza
+# Collaborators: people with write access who may review and publish (merge) proposals.
+# They may merge their own proposals. Proposals from anyone else need a review from one of them.
+# Keep this list in sync with Settings → Collaborators (everyone listed here needs write access).
+* @otarza @zboh @vakhomegrelishvili

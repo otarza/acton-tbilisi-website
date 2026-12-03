@@ -5,7 +5,11 @@
       {
         "matcher": "startup|resume|clear",
         "hooks": [
-          { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/assistant/session-start.sh\"", "timeout": 20 }
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/assistant/session-start.sh\"",
+            "timeout": 20
+          }
         ]
       }
     ]
@@ -31,9 +35,11 @@
       "Bash(git push -f:*)",
       "Bash(git push origin main:*)",
       "Bash(git reset --hard:*)",
-      "Bash(gh pr merge:*)",
       "Bash(gh repo delete:*)",
       "Bash(rm -rf:*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)"
     ]
   }
 }

@@ -3,7 +3,8 @@
  *
  * Model: anyone can contribute. The school's repository (UPSTREAM) is public; contributors don't need to be
  * invited. Their changes are pushed to their own fork on GitHub (created automatically the first time) and sent
- * as a pull request to UPSTREAM. The owner (or anyone with write access) pushes branches to UPSTREAM directly.
+ * as a pull request to UPSTREAM, where a collaborator reviews and merges it. Collaborators (write access) push
+ * branches to UPSTREAM directly and may merge their own proposals once the checks pass.
  */
 import { execSync } from 'node:child_process';
 
