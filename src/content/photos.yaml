@@ -210,6 +210,12 @@
   consent: none-needed
   source: "Sent by Vakho, 2026-11-30"
   note: adult founder, own photo supplied for the founders block
+- id: founder-revaz-zakalashvili
+  file: revaz-zakalashvili.webp
+  alt: "პორტრეტი: რევაზ ზაკალაშვილი"
+  consent: none-needed
+  source: "Sent by Otar, 2026-12-03"
+  note: adult founder, own photo supplied for the founders block
 - id: founder-aleksandre-ksovreli
   file: aleksandre-ksovreli.webp
   alt: "პორტრეტი: ალექსანდრე ქსოვრელი"
