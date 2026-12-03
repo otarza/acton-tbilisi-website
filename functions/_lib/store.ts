@@ -3,7 +3,7 @@
  * Used by functions/api/lead.ts (right after a submission) and by workers/jobs (retries).
  */
 import { addMonths, callSheets, newId, nowIso, safeCell, sheetsConfigured } from './sheets';
-import { sendTelegram, telegramConfigured } from './notify';
+import { emailConfigured, sendStaffEmail, sendTelegram, telegramConfigured } from './notify';
 import type { Env } from './types';
 
 /** Consent wording versions; the texts are in migrations/0001_forms.sql (table consent_texts). */
@@ -31,6 +31,7 @@ export interface Submission {
   consented_at: string;
   sheet_synced_at: string | null;
   notified_at: string | null;
+  emailed_at: string | null;
   attempts: number;
   last_error: string | null;
   purge_after: string;
@@ -48,6 +49,7 @@ export async function insertSubmission(env: Env, s: NewSubmission): Promise<Subm
     consented_at: received,
     sheet_synced_at: null,
     notified_at: null,
+    emailed_at: null,
     attempts: 0,
     last_error: null,
     purge_after: addMonths(received, RETENTION_MONTHS),
@@ -89,14 +91,30 @@ export function alertText(env: Env, s: Submission): string {
   return lines.join('\n');
 }
 
+/** Staff email: full details (name and phone), since staff call back from it. */
+export function emailText(s: Submission): { subject: string; body: string } {
+  const clubs = clubList(s);
+  const subject = (s.kind === 'club' ? 'კლუბში ჩაწერა საიტიდან: ' : 'ახალი მოთხოვნა საიტიდან: ') + s.parent_name;
+  const lines = [`მშობელი: ${s.parent_name}`, `ტელეფონი: ${s.phone}`, `ბავშვის ასაკი: ${s.child_age ?? '—'}`];
+  if (s.kind === 'club') {
+    lines.push(`სკოლა: ${s.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია'}`, `კლუბები: ${clubs.join(', ') || '— (ზარისას შევარჩევთ)'}`);
+  } else {
+    lines.push(`სასურველი დრო: ${s.preferred_time || '—'}`);
+  }
+  lines.push(`ფორმა: ${s.source ?? '—'} (${s.page ?? ''})`, `მიღებულია: ${s.received_at.slice(0, 16).replace('T', ' ')} UTC`, `ID: ${s.id}`);
+  // The Apps Script adds the Sheet's link.
+  return { subject, body: lines.join('\n') };
+}
+
 /**
- * Copy one submission to the Sheet and announce it, skipping whatever is already done or not configured.
+ * Copy one submission to the Sheet and alert staff (Telegram, email), skipping whatever is already done or not configured.
  * Records the result in D1 so the jobs Worker can retry later.
  */
 export async function syncSubmission(env: Env, s: Submission): Promise<void> {
   const errors: string[] = [];
   let sheet = s.sheet_synced_at;
   let notified = s.notified_at;
+  let emailed = s.emailed_at;
   if (!sheet && sheetsConfigured(env)) {
     const r = await callSheets(env, sheetPayload(s));
     if (r.ok) sheet = nowIso(); else errors.push('sheet');
@@ -104,8 +122,12 @@ export async function syncSubmission(env: Env, s: Submission): Promise<void> {
   if (!notified && telegramConfigured(env)) {
     if (await sendTelegram(env, alertText(env, s))) notified = nowIso(); else errors.push('telegram');
   }
-  const tried = (!s.sheet_synced_at && sheetsConfigured(env)) || (!s.notified_at && telegramConfigured(env));
+  if (!emailed && emailConfigured(env)) {
+    const { subject, body } = emailText(s);
+    if (await sendStaffEmail(env, subject, body)) emailed = nowIso(); else errors.push('email');
+  }
+  const tried = (!s.sheet_synced_at && sheetsConfigured(env)) || (!s.notified_at && telegramConfigured(env)) || (!s.emailed_at && emailConfigured(env));
   if (!tried) return;
-  await env.DB!.prepare('UPDATE submissions SET sheet_synced_at = ?, notified_at = ?, attempts = attempts + 1, last_error = ? WHERE id = ?')
-    .bind(sheet, notified, errors.length ? errors.join(',') : null, s.id).run();
+  await env.DB!.prepare('UPDATE submissions SET sheet_synced_at = ?, notified_at = ?, emailed_at = ?, attempts = attempts + 1, last_error = ? WHERE id = ?')
+    .bind(sheet, notified, emailed, errors.length ? errors.join(',') : null, s.id).run();
 }

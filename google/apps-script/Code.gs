@@ -2,14 +2,14 @@
  * Acton Tbilisi website → Google Sheets bridge (staff view) and email sender.
  *
  * The website saves every form in its own database (Cloudflare D1) first and then calls this script to copy the
- * row into this Sheet, where staff follow up (Status, Notes). It also sends the newsletter confirmation email.
+ * row into this Sheet, where staff follow up (Status, Notes). It also sends the staff alert emails (the list is the
+ * website's STAFF_EMAILS secret) and the newsletter confirmation email.
  *
  * SETUP (10 minutes, free, no billing account) — full steps: docs/BACKEND.md
  *  1. Create a Google Sheet (e.g. "Acton website – forms") in the school's Google account.
  *  2. Extensions → Apps Script. Replace the code with this file. Save.
  *  3. Project Settings → Script properties → add:
  *       SECRET           = a long random string (same value as SHEETS_WEBHOOK_SECRET in Cloudflare)
- *       NOTIFY_EMAIL     = (optional) address that gets an email for every new request
  *       RETENTION_MONTHS = (optional) months to keep requests in the Sheet, default 12
  *  4. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy.
  *  5. Copy the Web app URL into Cloudflare as SHEETS_WEBHOOK_URL.
@@ -33,8 +33,9 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    if (data.type === 'lead') return out(addLead(data, props));
-    if (data.type === 'club') return out(addClubSignup(data, props));
+    if (data.type === 'lead') return out(addLead(data));
+    if (data.type === 'club') return out(addClubSignup(data));
+    if (data.type === 'notify-email') return out(notifyStaff(data));
     if (data.type === 'subscribe') return out(addSubscriber(data));
     if (data.type === 'unsubscribe') return out(unsubscribe(data));
     if (data.type === 'confirm-email') return out(sendConfirmEmail(data));
@@ -48,23 +49,17 @@ function doPost(e) {
   }
 }
 
-function addLead(d, props) {
+function addLead(d) {
   var sh = tab('Leads', LEAD_HEADERS);
   if (d.id && hasId(sh, d.id)) return { ok: true, duplicate: true }; // a retry of a row that already arrived
   appendByHeader(sh, {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
     'Preferred time': d.preferredTime, 'Form': d.source, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
   });
-  var to = props.getProperty('NOTIFY_EMAIL');
-  if (to) {
-    MailApp.sendEmail(to, 'ახალი მოთხოვნა საიტიდან: ' + d.name,
-      'მშობელი: ' + d.name + '\nტელეფონი: ' + d.phone + '\nბავშვის ასაკი: ' + (d.childAge || '—') +
-      '\nსასურველი დრო: ' + (d.preferredTime || '—') + '\nფორმა: ' + d.source + '\n\nცხრილი: ' + SpreadsheetApp.getActive().getUrl());
-  }
   return { ok: true };
 }
 
-function addClubSignup(d, props) {
+function addClubSignup(d) {
   var sh = tab('Club signups', CLUB_HEADERS);
   if (d.id && hasId(sh, d.id)) return { ok: true, duplicate: true };
   var school = d.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია';
@@ -72,12 +67,17 @@ function addClubSignup(d, props) {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
     'School': school, 'Clubs': d.clubs, 'Club count': d.clubCount, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
   });
-  var to = props.getProperty('NOTIFY_EMAIL');
-  if (to) {
-    MailApp.sendEmail(to, 'კლუბში ჩაწერა საიტიდან: ' + d.name,
-      'მშობელი: ' + d.name + '\nტელეფონი: ' + d.phone + '\nბავშვის ასაკი: ' + (d.childAge || '—') +
-      '\nსკოლა: ' + school + '\nკლუბები: ' + (d.clubs || '— (ზარისას შევარჩევთ)') + '\n\nცხრილი: ' + SpreadsheetApp.getActive().getUrl());
-  }
+  return { ok: true };
+}
+
+/**
+ * Staff email for a new request. The website sends the recipients (its STAFF_EMAILS secret), subject and text,
+ * and retries if this fails. Each recipient counts toward the MailApp daily quota.
+ */
+function notifyStaff(d) {
+  var to = (d.to || []).filter(function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }).slice(0, 20);
+  if (!to.length || !d.subject) return { ok: false, error: 'invalid' };
+  MailApp.sendEmail({ to: to.join(','), subject: String(d.subject), body: String(d.body || '') + '\n\nცხრილი: ' + SpreadsheetApp.getActive().getUrl(), name: 'ექტონის აკადემიის საიტი' });
   return { ok: true };
 }
 

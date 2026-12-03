@@ -18,7 +18,7 @@ The live site is **https://actonsaburtalo.edu.ge** (and `www.`), served by the C
 ## Still to do
 - **Form connections:** since 2026-12 every form is saved in the Cloudflare D1 database `acton-forms` (EU), so
   nothing is lost even before the rest is connected. Still to connect, all in `docs/BACKEND.md` → "Setup":
-  the Google Sheet (Apps Script: `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`), the Telegram alerts
+  the Google Sheet (Apps Script: `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`), the staff email list (`STAFF_EMAILS`), the Telegram alerts
   (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), the Turnstile spam check (site key in `settings/ka.yaml`,
   `TURNSTILE_SECRET_KEY`) and the `acton-forms-jobs` Worker. Set secrets for **Production only**: previews can
   run code from outside contributors (see below), so they get their own database (`acton-forms-preview`) and no secrets.

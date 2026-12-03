@@ -12,7 +12,7 @@ browser ─POST /api/lead──────▶ Pages Function ──1. insert─
         ─POST /api/vote, /api/feedback, GET /api/votes ─▶ D1 only (anonymous)
 
 acton-forms-jobs Worker (cron, workers/jobs) ──▶ same D1:
-   every 10 min   retry the Sheet copy / Telegram alert for anything that did not go through (5 tries, then one alert)
+   every 10 min   retry the Sheet copy / staff email / Telegram alert where it did not go through (5 tries, then one alert)
    02:00 UTC      delete requests past their retention date, unconfirmed sign-ups (7 days), unsubscribed (30 days)
    Mon 05:00 UTC  weekly summary to the staff group (09:00 Tbilisi)
 ```
@@ -48,6 +48,8 @@ Plan and research: https://claude.ai/artifact/QBc2EEWcYbUmqVMgUaZWfS (private, a
 - **Weekly email** (`/api/subscribe`, hidden on the site until the school sends it): email only, consent checkbox,
   double opt-in. Every weekly email must include the subscriber's **Unsubscribe link** (a column in the Sheet).
 - **Votes and "was this helpful"**: question/article and the answer only. Anonymous.
+- Staff emails (to the `STAFF_EMAILS` list) carry the full request, including the phone number, because staff
+  call back from them.
 - Telegram alerts carry the parent's **first name only, no phone number** (set `TELEGRAM_INCLUDE_PHONE = "1"`
   to include it).
 - Turnstile sends the visitor's IP to Cloudflare for the check only; we never store IPs.
@@ -65,7 +67,7 @@ After adding a migration file in `migrations/`: `npm run db:migrate` (both remot
 1. In the school's Google account create a Google Sheet, e.g. **"Acton website – forms"**.
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code, paste `google/apps-script/Code.gs`, save.
 3. **Project Settings (gear) → Script properties → Add**: `SECRET` = a long random string; optional
-   `NOTIFY_EMAIL` (an email for each new request) and `RETENTION_MONTHS` (default 12).
+   `RETENTION_MONTHS` (default 12). (The old `NOTIFY_EMAIL` property is no longer used: see "Staff emails".)
 4. **Deploy → New deployment → Web app**. Execute as **Me**, Who has access **Anyone** → Deploy → authorise →
    copy the **Web app URL**.
 5. In the editor choose `installTriggers` and press **Run ▶** once (nightly clean-up of old rows).
@@ -79,14 +81,27 @@ After adding a migration file in `migrations/`: `npm run db:migrate` (both remot
 When you change `Code.gs`, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 Columns are matched by header name, so staff may add columns; don't rename the existing headers.
 
-### 3. Telegram alerts (~5 minutes)
+### 3. Staff emails (~2 minutes, after step 2)
+Every new meeting request and club sign-up is emailed right away to each address on the list. The list is a
+secret, not a file, because this repository is public:
+```
+npx wrangler pages secret put STAFF_EMAILS --project-name acton-tbilisi-website
+#   e.g.  admin@school.ge, director@school.ge      (comma separated, at most 20)
+```
+Set the same secret on the jobs Worker (step 6) so failed emails are retried. To change the list, run the command
+again with the full new list (it replaces the old one) and redeploy, or edit it in Cloudflare dashboard → Workers &
+Pages → acton-tbilisi-website → Settings → Variables and secrets.
+The emails go out from the Google account that owns the Apps Script, through MailApp. Its daily limit counts each
+recipient: about 100 a day on a plain Gmail account, 1,500 on Google Workspace (5 staff × 20 requests = 100).
+
+### 4. Telegram alerts (~5 minutes)
 1. In Telegram, talk to **@BotFather** → `/newbot` → copy the token.
 2. Create a group with the staff who follow up, add the bot, send any message in the group.
 3. Open `https://api.telegram.org/bot<token>/getUpdates` and copy the group's `chat.id` (a negative number).
 4. `npx wrangler pages secret put TELEGRAM_BOT_TOKEN --project-name acton-tbilisi-website` and the same for
    `TELEGRAM_CHAT_ID`.
 
-### 4. Turnstile spam check (~3 minutes)
+### 5. Turnstile spam check (~3 minutes)
 1. Cloudflare dashboard → **Turnstile → Add widget**: hostnames `actonsaburtalo.edu.ge` and
    `acton-tbilisi-website.pages.dev`, mode **Managed**.
 2. Put the **site key** (public) in `src/content/settings/ka.yaml` → `turnstileSiteKey`.
@@ -94,20 +109,21 @@ Columns are matched by header name, so staff may add columns; don't rename the e
    Order matters: publish the site key first (or at the same time). The server only demands the check when the
    secret is set. If Cloudflare's check service is unreachable, the request is let through rather than lost.
 
-### 5. Jobs Worker
+### 6. Jobs Worker
 ```
 cd workers/jobs
 npx wrangler secret put SHEETS_WEBHOOK_URL      # same values as the site
 npx wrangler secret put SHEETS_WEBHOOK_SECRET
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put STAFF_EMAILS
 cd ../.. && npm run deploy:jobs
 ```
 Redeploy with `npm run deploy:jobs` whenever `workers/jobs/` or `functions/_lib/` changes (Pages does not deploy it).
 
 ## Previews and local testing
 - **Previews** (branches and pull requests, including forks) use `acton-forms-preview` and have **no** Sheet,
-  Telegram or Turnstile secrets: previews can run code from outside contributors. Submissions there are saved
+  staff email, Telegram or Turnstile secrets: previews can run code from outside contributors. Submissions there are saved
   in the preview database only. Don't enter real families' data on a preview.
 - **Local:** `npm run dev:full` → http://localhost:8788. It creates a local copy of the preview database under
   `.wrangler/`. Copy `.dev.vars.example` to `.dev.vars` to try the Sheet, Telegram or the Turnstile test keys.

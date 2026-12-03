@@ -2,12 +2,12 @@
  * acton-forms-jobs — scheduled jobs for the website's form database (D1 "acton-forms").
  * Cloudflare Pages has no cron, so this small Worker runs next to the site with the same database. See docs/BACKEND.md.
  *
- *   every 10 minutes   retry copying requests to the Google Sheet / Telegram that did not go through
+ *   every 10 minutes   retry the Sheet copy, Telegram alert or staff email for requests where it did not go through
  *   daily 02:00 UTC    delete data past its retention date
  *   Monday 05:00 UTC   weekly summary to the staff Telegram group (09:00 in Tbilisi)
  */
 import { nowIso, sheetsConfigured } from '../../../functions/_lib/sheets';
-import { sendTelegram, telegramConfigured } from '../../../functions/_lib/notify';
+import { emailConfigured, sendTelegram, telegramConfigured } from '../../../functions/_lib/notify';
 import { MAX_ATTEMPTS, syncSubmission, type Submission } from '../../../functions/_lib/store';
 import type { D1Database, Env } from '../../../functions/_lib/types';
 
@@ -19,6 +19,7 @@ function pendingWhere(env: Env): string | null {
   const parts: string[] = [];
   if (sheetsConfigured(env)) parts.push('sheet_synced_at IS NULL');
   if (telegramConfigured(env)) parts.push('notified_at IS NULL');
+  if (emailConfigured(env)) parts.push('emailed_at IS NULL');
   return parts.length ? `(${parts.join(' OR ')})` : null;
 }
 

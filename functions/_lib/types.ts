@@ -26,6 +26,11 @@ export interface Env {
   /** Telegram bot that posts new requests to the staff group. */
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  /**
+   * Staff who get an email for every new request: comma-separated addresses (secret, so the list stays out of
+   * this public repository). Sent through the Apps Script (MailApp), so the Sheet bridge must be set up.
+   */
+  STAFF_EMAILS?: string;
   /** "1" = include the phone number in Telegram alerts (off by default: the number stays in the Sheet). */
   TELEGRAM_INCLUDE_PHONE?: string;
 }
