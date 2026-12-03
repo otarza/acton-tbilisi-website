@@ -19,13 +19,15 @@ export async function sendStaffEmail(env: Env, subject: string, body: string): P
 
 export const telegramConfigured = (env: Env) => !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
 
-export async function sendTelegram(env: Env, text: string): Promise<boolean> {
+/** Send a message; `button` adds one tap-to-open link under it (e.g. the request's row in the Sheet). */
+export async function sendTelegram(env: Env, text: string, button?: { text: string; url: string }): Promise<boolean> {
   if (!telegramConfigured(env)) return false;
+  const markup = button && /^https:\/\//.test(button.url) ? { reply_markup: { inline_keyboard: [[button]] } } : {};
   try {
     const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true, ...markup }),
     });
     return res.ok;
   } catch {

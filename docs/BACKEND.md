@@ -77,7 +77,8 @@ After adding a migration file in `migrations/`: `npm run db:migrate` (both remot
    npx wrangler pages secret put SHEETS_WEBHOOK_URL --project-name acton-tbilisi-website
    npx wrangler pages secret put SHEETS_WEBHOOK_SECRET --project-name acton-tbilisi-website
    ```
-   Optionally put the Sheet's address in `SHEET_URL` in `wrangler.toml` (production vars) so alerts link to it.
+   Also set `SHEET_URL` (the Sheet's address) the same way: Telegram alerts get a "📋 ცხრილში ნახვა" button that opens
+   the request's own row (the script returns that link), and fall back to the Sheet when the row is not known yet.
 
 When you change `Code.gs`, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 Columns are matched by header name, so staff may add columns; don't rename the existing headers.
@@ -118,6 +119,7 @@ npx wrangler secret put SHEETS_WEBHOOK_SECRET
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_CHAT_ID
 npx wrangler secret put STAFF_EMAILS
+npx wrangler secret put SHEET_URL
 cd ../.. && npm run deploy:jobs
 ```
 Redeploy with `npm run deploy:jobs` whenever `workers/jobs/` or `functions/_lib/` changes (Pages does not deploy it).

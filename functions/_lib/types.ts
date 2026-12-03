@@ -19,7 +19,7 @@ export interface Env {
   /** Google Apps Script web app that copies rows into the staff Google Sheet (secret). */
   SHEETS_WEBHOOK_URL?: string;
   SHEETS_WEBHOOK_SECRET?: string;
-  /** Optional link to the Google Sheet, shown in staff alerts. */
+  /** The Google Sheet's address (secret): the alert button's fallback when the row link is not known. */
   SHEET_URL?: string;
   /** Cloudflare Turnstile secret key. When set, the contact and newsletter forms must pass the check. */
   TURNSTILE_SECRET_KEY?: string;

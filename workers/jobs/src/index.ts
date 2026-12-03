@@ -71,7 +71,8 @@ export async function weekly(env: JobsEnv): Promise<string> {
     `ცხრილში ჯერ არ გადასული: ${stuck}`,
     `ყოველკვირეული წერილის გამომწერი: ${subs}`,
   ].join('\n');
-  return (await sendTelegram(env, text)) ? 'weekly: sent' : 'weekly: not sent (Telegram not configured or failed)';
+  const button = env.SHEET_URL ? { text: '📋 ცხრილის გახსნა', url: env.SHEET_URL } : undefined;
+  return (await sendTelegram(env, text, button)) ? 'weekly: sent' : 'weekly: not sent (Telegram not configured or failed)';
 }
 
 export default {
