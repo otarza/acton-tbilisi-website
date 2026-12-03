@@ -4,7 +4,8 @@ description: "მეგზური მარიკა ვერულიძე 
 date: 2026-12-03
 author: marika-verulidze   # file name in src/content/team/ka/
 topics: [method, life]
-cover: ant-quest
+cover: marika-verulidze-cover
+coverPosition: "50% 35%"   # keep the face in view on cards
 draft: false
 # Text by guide Marika Verulidze, sent by Vakho (2026-12-03), word for word. Title chosen by Claude.
 layout: editorial
