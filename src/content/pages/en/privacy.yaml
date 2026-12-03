@@ -20,7 +20,7 @@ details:
   - q: "The website forms"
     a: "In the meeting form we only ask for the parent's name, phone number and the child's age; for a club sign-up, also the chosen clubs and whether the child studies at our school or elsewhere. We never ask for the child's name. We also keep a record of your consent: which text you agreed to and when. The information is used only to get in touch with you."
   - q: "Where it is stored and for how long"
-    a: "Form data is stored in the school's private database (Cloudflare, on servers in the European Union) and in the school's private Google spreadsheet, which only the administration can see. Administration staff get an email and a short message in a private group (without the phone number) about each new request. We delete meeting and club requests 12 months after we receive them. You can ask for earlier deletion at any time."
+    a: "Form data is stored in the school's private database (Cloudflare, on servers in the European Union) and in the school's private Google spreadsheet, which only the administration can see. Administration staff get an email and a short message in the school's private group about each new request, so they can get back to you quickly. We delete meeting and club requests 12 months after we receive them. You can ask for earlier deletion at any time."
   - q: "The weekly email"
     a: "If you subscribe to the email, we keep only your email address. The subscription starts once you confirm it with the link we send to your email. We delete unconfirmed addresses after 7 days. Every email has an unsubscribe link; we delete unsubscribed addresses after 30 days."
   - q: "Spam protection"
