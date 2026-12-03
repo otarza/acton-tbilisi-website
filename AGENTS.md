@@ -19,12 +19,19 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
   (Claude Code already runs it through a SessionStart hook and hands you the result), fix or guide setup
   problems, mention unfinished work, then greet with the menu from the playbook.
 - **All git/GitHub steps go through `node scripts/assistant/flow.mjs`** (`begin`, `changes`, `publish`,
-  `proposals`, `set-aside`, `bring-back`, `done`). Photos go through `node scripts/assistant/add-photo.mjs`
+  `proposals`, `set-aside`, `bring-back`, `done`, `review`). Photos go through `node scripts/assistant/add-photo.mjs`
   (it strips location data).
 - Anyone can contribute without an invite: `publish` pushes to the person's fork (created automatically) and opens
   the pull request against `otarza/acton-tbilisi-website`. Never ask staff to fork or clone by hand.
-- **Never** push to `main`, merge a pull request, force-push, `reset --hard` or delete files to make something
-  work. Staff propose; an approver (see `.github/CODEOWNERS`) merges on GitHub.
+- **Who can publish (merge):** collaborators, i.e. people with write access to the repository (listed in
+  `.github/CODEOWNERS`). A collaborator may merge their own proposal. A proposal from anyone else (a fork by a
+  non-collaborator) goes live only after a collaborator reviews and merges it.
+- **Merging, only when all of these hold:** the person in this conversation is a collaborator, they asked for it
+  in so many words for that specific proposal, and `node scripts/assistant/flow.mjs review <n>` says READY. Then
+  run `gh pr merge <n> --merge` (Claude Code asks them to confirm). Before merging someone else's proposal, show
+  the person what changes (preview link, files) and get their yes. Non-collaborators: never merge, explain that a
+  collaborator publishes it.
+- **Never** push to `main`, force-push, `reset --hard` or delete files to make something work.
 - Developers can turn the greeting off with the environment variable `ACTON_ASSISTANT=off`.
 
 ## Golden rules
@@ -41,7 +48,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
    `src/content/faq/` without reading `docs/ASSISTANT.md`.
 5. **Georgian typography:** never use CSS `text-transform: uppercase` on Georgian; use `<Caps>` / `toMtavruli()`.
    Never put white text on cyan `#00C0FF` (contrast 2.1:1): text on cyan is navy. Highlighted heading words use
-   SectionHeading's `accent` (cyan bar). The approved design is **S4** (see docs/DESIGN-SYSTEM.md).
+   SectionHeading's `accent` (brand-blue `--color-hl` bar). The approved design is **S4** (see docs/DESIGN-SYSTEM.md).
 6. **Use design tokens** from `src/styles/tokens.css`. No new hex colours, fonts or font sizes in components.
 7. **Always quote text in YAML** (`title: "…"`). Georgian sentences contain `:` and `,` which break unquoted YAML.
 8. **Run the checks before you finish** (see below). Don't commit if they fail.

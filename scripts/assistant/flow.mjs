@@ -12,10 +12,12 @@
  *   node scripts/assistant/flow.mjs set-aside                   undo unsent changes, but keep a copy (git stash)
  *   node scripts/assistant/flow.mjs bring-back                  restore the last set-aside copy
  *   node scripts/assistant/flow.mjs done                        after approval: back to the live version, up to date
+ *   node scripts/assistant/flow.mjs review <number>             collaborators only: is this proposal ready to go live?
+ *                                                              (read-only; the merge itself is `gh pr merge <n> --merge`)
  */
 import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { UPSTREAM, upstreamRemote, pushTarget } from './repo.mjs';
+import { UPSTREAM, upstreamRemote, pushTarget, canPushUpstream } from './repo.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const [cmd, ...rest] = process.argv.slice(2);
@@ -93,7 +95,7 @@ function publish(title, bodyFile) {
   if (existing) { say(`Updated the proposal: ${existing}`); return; }
   const files = run(`git diff --name-only ${up()}/main...HEAD`).split('\n').filter(Boolean);
   const body = bodyFile ? readFileSync(bodyFile, 'utf8') : `## რა შეიცვალა\n${title}\n\n## ფაილები\n${files.map((f) => `- \`${f}\``).join('\n')}\n`;
-  const footer = `\n\n---\n✅ \`npm run check\` და \`npm run build\` გაიარა.\nგამოქვეყნება: დამმტკიცებელი დააჭერს **Merge**-ს.\n`;
+  const footer = `\n\n---\n✅ \`npm run check\` და \`npm run build\` გაიარა.\nგამოქვეყნება: თანამშრომელი (collaborator) დააჭერს **Merge**-ს.\n`;
   const url = run(`gh pr create --repo ${UPSTREAM} --base main --head ${q(target.head(b))} --title ${q(title)} --body ${q(body + footer)}`);
   say(`Sent for review: ${url}`);
 }
@@ -109,6 +111,28 @@ function proposals() {
     say(`#${p.number} [${p.state}${p.reviewDecision ? ' / ' + p.reviewDecision : ''}] ${p.title}`,
       `   ${p.url}  checks: ${checksState}${preview ? `  preview: ${preview}` : ''}`);
   }
+}
+
+function review(n) {
+  if (!/^\d+$/.test(n || '')) fail('Usage: review <proposal number>');
+  if (!canPushUpstream()) fail('Only collaborators (write access to the school repository) can approve and publish proposals.');
+  const raw = tryRun(`gh pr view ${n} --repo ${UPSTREAM} --json number,title,url,state,author,baseRefName,mergeable,reviewDecision,statusCheckRollup,files,comments`);
+  if (raw === null) fail(`Proposal #${n} not found.`);
+  const p = JSON.parse(raw);
+  const checks = (p.statusCheckRollup || []).map((c) => ({ name: c.name || c.context, state: c.conclusion || c.state }));
+  const bad = checks.filter((c) => !['SUCCESS', 'SKIPPED', 'NEUTRAL'].includes(c.state));
+  const role = tryRun(`gh api repos/${UPSTREAM}/collaborators/${p.author.login}/permission -q .permission`);
+  const authorIsCollaborator = ['admin', 'maintain', 'write'].includes(role);
+  const outside = (p.files || []).map((f) => f.path).filter((f) => !f.startsWith('src/content/') && !f.startsWith('src/assets/photos/'));
+  const preview = (JSON.stringify(p.comments || []).match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev/) || [])[0] || '';
+  say(`#${p.number} ${p.title}`, `   ${p.url}`,
+    `   from: ${p.author.login}${authorIsCollaborator ? ' (collaborator: may publish their own proposal)' : ' (not a collaborator: a collaborator must review it before it goes live)'}`,
+    `   state: ${p.state}, into: ${p.baseRefName}, conflicts: ${p.mergeable === 'CONFLICTING' ? 'YES' : 'no'}${p.reviewDecision ? `, review: ${p.reviewDecision}` : ''}`,
+    `   checks: ${checks.map((c) => `${c.name}=${c.state}`).join(', ') || 'none yet'}`,
+    preview ? `   preview: ${preview}` : '   preview: none yet',
+    outside.length ? `   look closely, changes outside content: ${outside.join(', ')}` : '   only content and photos changed');
+  const ready = p.state === 'OPEN' && p.baseRefName === 'main' && p.mergeable !== 'CONFLICTING' && checks.length && !bad.length;
+  say(ready ? 'READY: can go live once the person confirms.' : 'NOT READY: fix the items above first.');
 }
 
 function setAside() {
@@ -135,7 +159,7 @@ const bodyIdx = rest.indexOf('--body-file');
 const bodyFile = bodyIdx >= 0 ? rest.splice(bodyIdx, 2)[1] : undefined;
 try {
   ({ begin: () => begin(rest[0]), changes, publish: () => publish(rest.join(' ').trim(), bodyFile), proposals,
-     'set-aside': setAside, 'bring-back': bringBack, done }[cmd] || (() => fail(`Unknown command "${cmd}". See the top of scripts/assistant/flow.mjs`)))();
+     'set-aside': setAside, 'bring-back': bringBack, done, review: () => review(rest[0]) }[cmd] || (() => fail(`Unknown command "${cmd}". See the top of scripts/assistant/flow.mjs`)))();
 } catch (e) {
   fail(`${e.message.split('\n')[0]}\n${e.stderr?.toString() || ''}`.trim());
 }
