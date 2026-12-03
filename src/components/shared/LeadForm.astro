@@ -57,7 +57,8 @@ const uid = `lf-${source}`;
       if (!data.name?.trim() || !data.phone?.trim() || !data.consent) { status.textContent = msg('required'); return; }
       btn.disabled = true; btn.textContent = btn.dataset.sending!;
       try {
-        const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, elapsedMs: Date.now() - started, page: location.pathname }) });
+        const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
+        const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, 'cf-turnstile-response': token, elapsedMs: Date.now() - started, page: location.pathname }) });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.innerHTML = `${msg('success')} <a href="${form.dataset.bookingUrl}" target="_blank" rel="noopener">${msg('calendly')}</a>`;
@@ -65,8 +66,6 @@ const uid = `lf-${source}`;
         status.textContent = msg('error');
       } finally {
         btn.disabled = false; btn.textContent = btn.dataset.label!;
-        // A spam-check token works once: get a fresh one for the next send.
-        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
       }
     });
   }

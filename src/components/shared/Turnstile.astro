@@ -3,21 +3,42 @@
  * Cloudflare Turnstile spam check inside a form. Mostly invisible: it only shows a box when Cloudflare is unsure.
  * The site key is `turnstileSiteKey` in src/content/settings/ka.yaml (public). Without it nothing renders and the
  * server does not ask for the check (docs/BACKEND.md). Local dev uses Cloudflare's always-pass test key.
- * The widget adds a hidden `cf-turnstile-response` field, which the form scripts send with the rest.
+ *
+ * The check runs when the form is sent, not when the page loads: a widget inside a closed pop-up (the phone
+ * "book a meeting" sheet) never gets a token, and tokens expire after 5 minutes. Form scripts call
+ * `await window.actonTurnstileToken(form)` and send the result as `cf-turnstile-response`.
  */
 import { getSettings } from '@/lib/content';
 const s = await getSettings();
 const key = import.meta.env.DEV ? '1x00000000000000000000AA' : s.turnstileSiteKey;
 ---
 {key && <>
-  <div class="cf-turnstile ts" data-sitekey={key} data-appearance="interaction-only" data-size="flexible" data-language="auto"></div>
+  <div class="ts" data-turnstile data-sitekey={key}></div>
   <script is:inline>
-    if (!window.__tsLoaded) {
-      window.__tsLoaded = true;
+    if (!window.actonTurnstileToken) {
       var t = document.createElement('script');
-      t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       t.async = true; t.defer = true;
       document.head.appendChild(t);
+      /** Resolves to a fresh token for this form ('' if the check is off or fails; the server then decides). */
+      window.actonTurnstileToken = function (form) {
+        return new Promise(function (resolve) {
+          var el = form.querySelector('[data-turnstile]');
+          if (!el) return resolve('');
+          var done = false;
+          var finish = function (tok) { if (!done) { done = true; resolve(tok || ''); } };
+          setTimeout(function () { finish(''); }, 20000);
+          (function start(tries) {
+            var ts = window.turnstile;
+            if (!ts) return tries > 0 ? setTimeout(function () { start(tries - 1); }, 250) : finish('');
+            try { if (el.dataset.wid) ts.remove(el.dataset.wid); } catch (e) {}
+            el.dataset.wid = ts.render(el, {
+              sitekey: el.dataset.sitekey, appearance: 'interaction-only', size: 'flexible', language: 'auto',
+              callback: finish, 'error-callback': function () { finish(''); }
+            });
+          })(40);
+        });
+      };
     }
   </script>
 </>}

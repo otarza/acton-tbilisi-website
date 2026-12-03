@@ -127,10 +127,11 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
       const clubs = chosen().map((b) => b.dataset.name!);
       btn.disabled = true; btn.textContent = btn.dataset.sending!;
       try {
+        const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
         const res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...data, type: 'club', clubs, elapsedMs: Date.now() - started, page: location.pathname }),
+          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs, elapsedMs: Date.now() - started, page: location.pathname }),
         });
         if (!res.ok) throw new Error(String(res.status));
         const line = done.querySelector<HTMLElement>('[data-done-line]')!;
@@ -141,7 +142,6 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
         status.innerHTML = msg('error');
       } finally {
         btn.disabled = false; btn.textContent = btn.dataset.label!;
-        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
       }
     });
     section.querySelector('[data-again]')!.addEventListener('click', () => {

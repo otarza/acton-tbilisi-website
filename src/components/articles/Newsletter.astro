@@ -41,13 +41,13 @@ const ui = t().articles;
       if (!data.consent) { status.textContent = form.dataset.consentRequired!; return; }
       const btn = form.querySelector('button')!; btn.disabled = true;
       try {
+        const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
         const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...data, email, elapsedMs: Date.now() - started, page: location.pathname }) });
+          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, email, elapsedMs: Date.now() - started, page: location.pathname }) });
         if (!res.ok) throw new Error();
         form.innerHTML = `<p class="nl__ok"></p>`; form.querySelector('.nl__ok')!.textContent = form.dataset.success!;
       } catch {
         status.textContent = form.dataset.error!; btn.disabled = false;
-        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
       }
     });
   }
