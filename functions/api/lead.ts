@@ -1,13 +1,16 @@
 /**
- * POST /api/lead — "book a meeting" form → Google Sheet tab "Leads" (+ optional email to the school).
- * With `type: "club"` (the /clubs sign-up form) → tab "Club signups": chosen clubs, child age 5–17, our school / other school.
+ * POST /api/lead — "book a meeting" form (LeadForm) and, with `type: "club"`, the /clubs sign-up form.
+ * Saves the request in D1, answers the parent, then copies it to the Google Sheet ("Leads" / "Club signups")
+ * and alerts staff on Telegram in the background. The jobs Worker retries anything that did not go through.
  */
-import { callSheets, clean, json, safeCell, sameOrigin, type Ctx } from '../_lib/sheets';
+import { callSheets, clean, isProduction, json, readJson, safeCell, sameOrigin, type Ctx } from '../_lib/sheets';
+import { insertSubmission, syncSubmission, type NewSubmission } from '../_lib/store';
+import { passesTurnstile } from '../_lib/turnstile';
 
-export const onRequestPost = async ({ request, env }: Ctx) => {
+export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
   if (!sameOrigin(request)) return json({ ok: false, error: 'origin' }, 403);
-  let body: Record<string, unknown>;
-  try { body = await request.json(); } catch { return json({ ok: false, error: 'bad-json' }, 400); }
+  const body = await readJson(request);
+  if (!body) return json({ ok: false, error: 'bad-json' }, 400);
 
   // Spam traps: hidden "website" field must be empty and a human needs >2s to fill the form.
   if (clean(body.website, 200) || Number(body.elapsedMs ?? 9999) < 2000) return json({ ok: true });
@@ -16,34 +19,41 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   const phone = clean(body.phone, 30);
   const childAge = clean(body.childAge, 3);
   if (!name || !/^[+\d][\d\s()-]{5,}$/.test(phone) || !body.consent) return json({ ok: false, error: 'invalid' }, 422);
+  const age = childAge ? Number(childAge) : null;
+  if (age !== null && !(Number.isInteger(age) && age >= 3 && age <= 17)) return json({ ok: false, error: 'invalid' }, 422);
 
-  if (body.type === 'club') {
-    const clubs = (Array.isArray(body.clubs) ? body.clubs : []).slice(0, 20).map((c) => clean(c, 60)).filter(Boolean);
-    const age = Number(childAge);
-    if (childAge && !(age >= 5 && age <= 17)) return json({ ok: false, error: 'invalid' }, 422);
-    const result = await callSheets(env, {
-      type: 'club',
-      name: safeCell(name),
-      phone: safeCell(phone),
-      childAge,
-      school: body.school === 'other' ? 'other' : 'ours',
-      clubs: safeCell(clubs.join(', ')),
-      clubCount: clubs.length,
-      source: clean(body.source, 40),
-      page: clean(body.page, 120),
-    });
-    return result.ok ? json({ ok: true, mock: result.mock }) : json({ ok: false, error: 'upstream' }, 502);
+  const isClub = body.type === 'club';
+  if (isClub && age !== null && !(age >= 5 && age <= 17)) return json({ ok: false, error: 'invalid' }, 422);
+  const clubs = isClub ? (Array.isArray(body.clubs) ? body.clubs : []).slice(0, 20).map((c) => clean(c, 60)).filter(Boolean) : [];
+
+  if (!(await passesTurnstile(env, request, body['cf-turnstile-response']))) return json({ ok: false, error: 'captcha' }, 403);
+
+  const submission: NewSubmission = {
+    kind: isClub ? 'club' : 'lead',
+    parent_name: name,
+    phone,
+    child_age: age,
+    preferred_time: isClub ? null : clean(body.preferredTime, 80) || null,
+    clubs: isClub ? JSON.stringify(clubs) : null,
+    school: isClub ? (body.school === 'other' ? 'other' : 'ours') : null,
+    source: clean(body.source, 40) || null,
+    page: clean(body.page, 120) || null,
+  };
+
+  if (!env.DB) {
+    // No database bound (should not happen on Cloudflare: see wrangler.toml). Never fake success on the live site.
+    if (isProduction(env)) { console.error('[lead] DB binding missing'); return json({ ok: false, error: 'not-configured' }, 503); }
+    const r = await callSheets(env, { type: submission.kind, name: safeCell(name), phone: safeCell(phone), childAge, clubs: clubs.join(', '), clubCount: clubs.length });
+    return r.ok ? json({ ok: true, mock: r.mock }) : json({ ok: false, error: 'upstream' }, 502);
   }
 
-  const row = {
-    type: 'lead',
-    name: safeCell(name),
-    phone: safeCell(phone),
-    childAge,
-    preferredTime: safeCell(clean(body.preferredTime, 80)),
-    source: clean(body.source, 40),
-    page: clean(body.page, 120),
-  };
-  const result = await callSheets(env, row);
-  return result.ok ? json({ ok: true, mock: result.mock }) : json({ ok: false, error: 'upstream' }, 502);
+  let row;
+  try {
+    row = await insertSubmission(env, submission);
+  } catch (err) {
+    console.error('[lead] insert failed', String(err));
+    return json({ ok: false, error: 'store' }, 503);
+  }
+  waitUntil(syncSubmission(env, row).catch((err) => console.error('[lead] sync failed', row.id, String(err))));
+  return json({ ok: true, id: row.id });
 };

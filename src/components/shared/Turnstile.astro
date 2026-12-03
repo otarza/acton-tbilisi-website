@@ -1,0 +1,26 @@
+---
+/**
+ * Cloudflare Turnstile spam check inside a form. Mostly invisible: it only shows a box when Cloudflare is unsure.
+ * The site key is `turnstileSiteKey` in src/content/settings/ka.yaml (public). Without it nothing renders and the
+ * server does not ask for the check (docs/BACKEND.md). Local dev uses Cloudflare's always-pass test key.
+ * The widget adds a hidden `cf-turnstile-response` field, which the form scripts send with the rest.
+ */
+import { getSettings } from '@/lib/content';
+const s = await getSettings();
+const key = import.meta.env.DEV ? '1x00000000000000000000AA' : s.turnstileSiteKey;
+---
+{key && <>
+  <div class="cf-turnstile ts" data-sitekey={key} data-appearance="interaction-only" data-size="flexible" data-language="auto"></div>
+  <script is:inline>
+    if (!window.__tsLoaded) {
+      window.__tsLoaded = true;
+      var t = document.createElement('script');
+      t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      t.async = true; t.defer = true;
+      document.head.appendChild(t);
+    }
+  </script>
+</>}
+<style>
+  .ts:empty { display: none; }
+</style>

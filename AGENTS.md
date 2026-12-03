@@ -2,7 +2,8 @@
 
 This is the website of **Acton Academy Tbilisi (Saburtalo)**, a learner-driven school for children aged 5–14.
 The site is in **Georgian only** (structure is ready for more languages). It is built with **Astro** (static HTML),
-content lives in **Markdown/YAML files**, it is hosted on **Cloudflare Pages**, and forms go to **Google Sheets**.
+content lives in **Markdown/YAML files**, it is hosted on **Cloudflare Pages**, and forms are saved in **Cloudflare D1**
+and copied to a **Google Sheet** for staff (docs/BACKEND.md).
 
 Most requests you will get are content changes from school staff who are not developers. Make the change,
 keep the site building, and explain what you did in plain language (Georgian if they wrote in Georgian).
@@ -72,7 +73,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
 | `npm install` | Install dependencies (Node 22+) |
 | `npm run hello` | Assistant status: is this computer ready, unfinished work, open proposals |
 | `npm run dev` | Local site at http://localhost:4321 (forms show an error locally: no API) |
-| `npm run dev:full` | Build + run with Cloudflare Functions at http://localhost:8788 (forms work in mock mode) |
+| `npm run dev:full` | Build + run with Cloudflare Functions at http://localhost:8788 (forms save to a local copy of the database) |
 | `npm run build` | Production build into `dist/` |
 | `npm run check` | Type check (`astro check`) + content checks. **Must pass.** |
 | `npm run placeholders` | List every file that still has invented/unconfirmed content |
@@ -113,7 +114,10 @@ src/lib/accordion.ts         animated FAQ accordion, one question open at a time
 src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs
 src/styles/tokens.css        design tokens (colours, type, spacing)
 src/i18n/ui.ts               interface strings
-functions/api/               Cloudflare Pages Functions: lead, vote, votes, subscribe (newsletter), feedback ("was it helpful")
+functions/api/               Cloudflare Pages Functions: lead, vote, votes, subscribe/confirm/unsubscribe (newsletter), feedback
+functions/_lib/              shared: store.ts (D1 + Sheet copy), notify.ts (Telegram), turnstile.ts, sheets.ts
+migrations/                  D1 database tables (apply: npm run db:migrate)
+workers/jobs/                acton-forms-jobs Worker: retries, retention clean-up, weekly summary (cron)
 google/apps-script/Code.gs   Google Sheets bridge (deployed by hand, see docs/BACKEND.md)
 scripts/                     check-content.mjs, new.mjs, assistant/ (hello, flow, add-photo)
 _new-photos/                 staff drop folder for new photos (git-ignored)

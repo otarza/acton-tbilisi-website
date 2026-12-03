@@ -1,6 +1,10 @@
 ---
-/** "One email a week" sign-up (articles page). Sends the address to /api/subscribe → Google Sheet tab "Subscribers". */
+/**
+ * "One email a week" sign-up (articles page). Sends the address to /api/subscribe (double opt-in: the person gets a
+ * confirmation email and is added only after opening its link). See docs/BACKEND.md.
+ */
 import { t } from '@/i18n/ui';
+import Turnstile from '@/components/shared/Turnstile.astro';
 interface Props { title: string; accent: string; text: string; success: string; placeholder?: boolean }
 const { title, accent, text, success, placeholder } = Astro.props;
 const ui = t().articles;
@@ -12,13 +16,15 @@ const ui = t().articles;
       <h2 class="display nl__h">{title} <span class="hl">{accent}</span></h2>
       <p>{text}</p>
     </div>
-    <form class="nl__form stack" style="--stack-gap: 8px" data-newsletter data-success={success} data-error={ui.subscribeError} novalidate>
+    <form class="nl__form stack" style="--stack-gap: 8px" data-newsletter data-success={success} data-error={ui.subscribeError} data-consent-required={ui.subscribeConsentRequired} novalidate>
       <label for="nl-email" class="nl__lbl">{ui.email}</label>
       <div class="row" style="--row-gap: 8px">
         <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
         <button type="submit" class="btn btn--hl">{ui.subscribe}</button>
       </div>
+      <label class="nl__consent"><input type="checkbox" name="consent" required /> <span>{ui.subscribeConsent}</span></label>
+      <Turnstile />
       <p class="nl__status" aria-live="polite" data-status></p>
     </form>
   </div>
@@ -31,13 +37,18 @@ const ui = t().articles;
       e.preventDefault();
       const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = form.dataset.error!; return; }
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (!data.consent) { status.textContent = form.dataset.consentRequired!; return; }
       const btn = form.querySelector('button')!; btn.disabled = true;
       try {
         const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email, website: (form.elements.namedItem('website') as HTMLInputElement).value, elapsedMs: Date.now() - started, page: location.pathname }) });
+          body: JSON.stringify({ ...data, email, elapsedMs: Date.now() - started, page: location.pathname }) });
         if (!res.ok) throw new Error();
         form.innerHTML = `<p class="nl__ok"></p>`; form.querySelector('.nl__ok')!.textContent = form.dataset.success!;
-      } catch { status.textContent = form.dataset.error!; btn.disabled = false; }
+      } catch {
+        status.textContent = form.dataset.error!; btn.disabled = false;
+        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
+      }
     });
   }
 </script>
@@ -50,6 +61,8 @@ const ui = t().articles;
   .nl__form { flex: 1 1 380px; }
   .nl__lbl { color: var(--color-white); font-weight: 800; font-size: 15px; }
   .nl input[type="email"] { flex: 1 1 220px; min-height: 52px; border-radius: var(--radius-pill); border: 0; padding: 0 20px; font: inherit; font-size: 16px; }
+  .nl__consent { color: var(--color-white); font-size: var(--text-xs); display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+  .nl__consent input { margin-top: 3px; flex: none; }
   .nl__status { color: var(--color-white); font-size: 15px; min-height: 1em; }
   .nl :global(.nl__ok) { background: var(--color-white); color: var(--color-navy); border-radius: 20px; padding: 20px; font-weight: 800; }
   @media (max-width: 860px) { .nl { padding: 28px 20px; } }
