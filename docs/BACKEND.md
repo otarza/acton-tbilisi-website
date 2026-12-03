@@ -50,8 +50,8 @@ Plan and research: https://claude.ai/artifact/QBc2EEWcYbUmqVMgUaZWfS (private, a
 - **Votes and "was this helpful"**: question/article and the answer only. Anonymous.
 - Staff emails (to the `STAFF_EMAILS` list) carry the full request, including the phone number, because staff
   call back from them.
-- Telegram alerts carry the parent's **first name only, no phone number** (set `TELEGRAM_INCLUDE_PHONE = "1"`
-  to include it).
+- Telegram alerts carry the parent's first name and phone number (as `+995…`, so staff can tap to call), the child's
+  age and, for clubs, the chosen clubs. The group must stay private to the staff who follow up.
 - Turnstile sends the visitor's IP to Cloudflare for the check only; we never store IPs.
 - Retention: meeting and club requests are deleted **12 months** after they arrive (`RETENTION_MONTHS` in
   `store.ts`, and the same number in the Apps Script property). Keep `/privacy` (`src/content/pages/ka/privacy.yaml`)

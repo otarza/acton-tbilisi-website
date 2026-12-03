@@ -76,11 +76,22 @@ function sheetPayload(s: Submission): Record<string, unknown> {
   return { ...base, type: 'lead', preferredTime: safeCell(s.preferred_time ?? ''), source: s.source ?? '' };
 }
 
-/** Short Georgian alert. First name only; the phone number only when TELEGRAM_INCLUDE_PHONE = "1". */
+/**
+ * A Georgian number in international form without spaces (+995555123456), which Telegram turns into a
+ * tap-to-call link. Anything that does not look Georgian is shown as typed.
+ */
+export function telPhone(raw: string): string {
+  const d = raw.replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('995')) return `+${d}`;
+  if (d.length === 9) return `+995${d}`;
+  return raw.trim().startsWith('+') ? `+${d}` : raw.trim();
+}
+
+/** Short Georgian alert: first name and a tap-to-call phone number; the rest is in the Sheet. */
 export function alertText(env: Env, s: Submission): string {
   const first = s.parent_name.split(/\s+/)[0];
   const lines = [s.kind === 'club' ? '🧩 კლუბში ჩაწერა საიტიდან' : '📅 შეხვედრის მოთხოვნა საიტიდან', `მშობელი: ${first}`];
-  if (env.TELEGRAM_INCLUDE_PHONE === '1') lines.push(`ტელეფონი: ${s.phone}`);
+  lines.push(`ტელეფონი: ${telPhone(s.phone)}`);
   lines.push(`ბავშვის ასაკი: ${s.child_age ?? '—'}`);
   if (s.kind === 'club') {
     lines.push(`სკოლა: ${s.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია'}`);
