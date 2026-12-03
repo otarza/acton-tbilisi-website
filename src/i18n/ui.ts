@@ -53,6 +53,7 @@ export const ui = {
       successCalendly: 'თუ გსურთ, დრო ახლავე აირჩიეთ კალენდარში →',
       error: 'ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ:',
       required: 'გთხოვთ, შეავსოთ სახელი და ტელეფონი.',
+      // If you change this wording, add a new version to migrations (consent_texts) and CONSENT in functions/_lib/store.ts.
       consent: 'ვეთანხმები, რომ სკოლა დამიკავშირდეს ამ ნომერზე.',
     },
     assistant: {
@@ -130,6 +131,9 @@ export const ui = {
       email: 'თქვენი ელფოსტა',
       subscribe: 'გამოწერა',
       subscribeError: 'ვერ გაიგზავნა. სცადეთ თავიდან.',
+      // Same rule as form.consent: a new wording needs a new consent version (newsletter-…).
+      subscribeConsent: 'ვეთანხმები, რომ სკოლამ კვირაში ერთხელ მომწეროს ამ მისამართზე. გამოწერის გაუქმება ნებისმიერ დროს შეიძლება.',
+      subscribeConsentRequired: 'გთხოვთ, მონიშნოთ თანხმობა.',
       draft: 'DRAFT',
     },
     notFound: { title: 'ეს გვერდი ვერ ვიპოვეთ', text: 'შეიძლება ბმული შეიცვალა. დაბრუნდით მთავარ გვერდზე.', home: 'მთავარი გვერდი' },

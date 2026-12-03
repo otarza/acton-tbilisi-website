@@ -1,11 +1,12 @@
 ---
 /**
- * "Book a meeting" form. Posts to /api/lead (functions/api/lead.ts), which stores the row
- * in Google Sheets. We ask only for what we need: parent name, phone, child's age (no child name).
+ * "Book a meeting" form. Posts to /api/lead (functions/api/lead.ts), which saves it in the
+ * site's database and copies it to the staff Google Sheet (docs/BACKEND.md). We ask only for what we need: parent name, phone, child's age (no child name).
  */
 import { getSettings } from '@/lib/content';
 import { t } from '@/i18n/ui';
 import Button from '@/components/ui/Button.astro';
+import Turnstile from '@/components/shared/Turnstile.astro';
 interface Props { title?: string; note?: string; source: string; compact?: boolean }
 const { title, note, source, compact = false } = Astro.props;
 const s = await getSettings();
@@ -32,6 +33,7 @@ const uid = `lf-${source}`;
     <input id={`${uid}-time`} name="preferredTime" type="text" maxlength="80" />
   </>}
   <label class="lead__consent"><input type="checkbox" name="consent" required /> <span>{f.consent}</span></label>
+  <Turnstile />
   <Button type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</Button>
   <p class="lead__status" role="status" aria-live="polite"></p>
   {note && <span class="xs muted">{note}</span>}
@@ -63,6 +65,8 @@ const uid = `lf-${source}`;
         status.textContent = msg('error');
       } finally {
         btn.disabled = false; btn.textContent = btn.dataset.label!;
+        // A spam-check token works once: get a fresh one for the next send.
+        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
       }
     });
   }

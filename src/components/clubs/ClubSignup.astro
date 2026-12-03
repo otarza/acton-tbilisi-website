@@ -1,6 +1,6 @@
 ---
 /**
- * Club sign-up (#join on /clubs). Posts to /api/lead with type "club" → Google Sheet tab "Club signups".
+ * Club sign-up (#join on /clubs). Posts to /api/lead with type "club" → site database + Google Sheet tab "Club signups".
  * We ask only for: chosen clubs, parent name, phone, child's age, our school / other school (no child name).
  * The club checkboxes are the single source of truth: any `[data-pick="<slug>"]` button on the page
  * (cards, weekly schedule) toggles the matching checkbox, and `/clubs?club=<slug>#join` pre-selects one.
@@ -11,6 +11,7 @@ import { clubSlug, fill, type Club } from '@/lib/clubs';
 import { t } from '@/i18n/ui';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
+import Turnstile from '@/components/shared/Turnstile.astro';
 interface Props { page: CollectionEntry<'clubsPage'>['data']; clubs: Club[] }
 const { page: p, clubs } = Astro.props;
 const j = p.join;
@@ -58,6 +59,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
           </div>
         </div>
         <label class="csign__consent"><input type="checkbox" name="consent" required /> <span>{f.consent}</span></label>
+        <Turnstile />
         <div class="row" style="--row-gap: 12px; align-items: center">
           <Button type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</Button>
           <span class="xs muted">{j.note}</span>
@@ -139,6 +141,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
         status.innerHTML = msg('error');
       } finally {
         btn.disabled = false; btn.textContent = btn.dataset.label!;
+        try { (window as any).turnstile?.reset(form.querySelector('.cf-turnstile')); } catch {}
       }
     });
     section.querySelector('[data-again]')!.addEventListener('click', () => {
