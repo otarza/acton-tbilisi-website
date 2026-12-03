@@ -1,0 +1,30 @@
+---
+/**
+ * Google Analytics 4 (gtag.js), in the <head> of every page (BaseLayout), Georgian and English alike.
+ * The measurement ID is `gaMeasurementId` in src/content/settings/ka.yaml (public). Empty = nothing renders.
+ *
+ * Loads only on the live domain (actonsaburtalo.edu.ge): not in local dev, not on *.pages.dev previews, so test
+ * visits never reach the reports. The tag script is async and does not block rendering.
+ *
+ * Forms report success with `window.actonTrack(name, params)`; it does nothing where analytics is off.
+ * Events and key events: docs/ANALYTICS.md.
+ */
+import { getSettings } from '@/lib/content';
+import { langOf } from '@/i18n/routing';
+const s = await getSettings(langOf(Astro));
+const id = import.meta.env.DEV ? '' : s.gaMeasurementId;
+---
+{id && <script is:inline define:vars={{ id }}>
+  window.actonTrack = function () {};
+  if (/(^|\.)actonsaburtalo\.edu\.ge$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id);
+    window.actonTrack = function (name, params) { gtag('event', name, params || {}); };
+    var g = document.createElement('script');
+    g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(g);
+  }
+</script>}

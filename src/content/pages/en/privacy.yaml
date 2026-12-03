@@ -25,6 +25,8 @@ details:
     a: "If you subscribe to the email, we keep only your email address. The subscription starts once you confirm it with the link we send to your email. We delete unconfirmed addresses after 7 days. Every email has an unsubscribe link; we delete unsubscribed addresses after 30 days."
   - q: "Spam protection"
     a: "The forms are protected from spam by Cloudflare Turnstile, which checks whether a person or a program is filling in the form. We do not store the data from this check. Voting on the weekly question and rating an article are anonymous: we only store the chosen answer."
+  - q: "Website statistics (Google Analytics)"
+    a: "To understand which pages people read and how visitors find us, we use Google Analytics. It stores cookies in your browser and collects general information: which page you opened, on what kind of device, roughly which city you are in and which link brought you here. We never send Google the name, phone number or email you type into a form: it only learns that a form was sent. We look at this data only as totals and do not use it for advertising. If you prefer not to be counted, block cookies in your browser or install Google's opt-out add-on at tools.google.com/dlpage/gaoptout."
   - q: "Complaints and oversight"
     a: "Data protection is supervised by the State Audit Office (since March 2026). Our contact: info@americanschool.ge."
 consentDemo:
