@@ -66,11 +66,12 @@ After adding a migration file in `migrations/`: `npm run db:migrate` (both remot
 ### 2. Google Sheet (staff view, ~10 minutes)
 1. In the school's Google account create a Google Sheet, e.g. **"Acton website – forms"**.
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code, paste `google/apps-script/Code.gs`, save.
-3. **Project Settings (gear) → Script properties → Add**: `SECRET` = a long random string; optional
-   `RETENTION_MONTHS` (default 12). (The old `NOTIFY_EMAIL` property is no longer used: see "Staff emails".)
+3. Choose `setup` in the function list and press **Run ▶** (authorise when asked). It creates the tabs
+   (Leads, Club signups, Subscribers), a random `SECRET` in Script properties (also printed in the execution
+   log) and the nightly clean-up. Optional script property: `RETENTION_MONTHS` (default 12).
+   (The old `NOTIFY_EMAIL` property is no longer used: see "Staff emails".)
 4. **Deploy → New deployment → Web app**. Execute as **Me**, Who has access **Anyone** → Deploy → authorise →
    copy the **Web app URL**.
-5. In the editor choose `installTriggers` and press **Run ▶** once (nightly clean-up of old rows).
 6. Add the two secrets to the site (Production only):
    ```
    npx wrangler pages secret put SHEETS_WEBHOOK_URL --project-name acton-tbilisi-website

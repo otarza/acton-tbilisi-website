@@ -8,12 +8,11 @@
  * SETUP (10 minutes, free, no billing account) — full steps: docs/BACKEND.md
  *  1. Create a Google Sheet (e.g. "Acton website – forms") in the school's Google account.
  *  2. Extensions → Apps Script. Replace the code with this file. Save.
- *  3. Project Settings → Script properties → add:
- *       SECRET           = a long random string (same value as SHEETS_WEBHOOK_SECRET in Cloudflare)
- *       RETENTION_MONTHS = (optional) months to keep requests in the Sheet, default 12
+ *  3. Choose `setup` and press Run ▶ (authorise when asked). It creates the tabs, a random SECRET
+ *     (Project Settings → Script properties; shown in the execution log) and the nightly clean-up.
+ *     Optional script property: RETENTION_MONTHS (months to keep requests, default 12).
  *  4. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy.
- *  5. Copy the Web app URL into Cloudflare as SHEETS_WEBHOOK_URL.
- *  6. Run `installTriggers` once from the editor (Run ▶) to turn on the nightly clean-up.
+ *  5. In Cloudflare: SHEETS_WEBHOOK_URL = the Web app URL, SHEETS_WEBHOOK_SECRET = the SECRET.
  *
  * Tabs are created on first use. Columns are matched by their header, so staff may add or move columns;
  * do not rename the existing headers.
@@ -130,7 +129,20 @@ function purgeOld() {
   });
 }
 
-/** Run once from the editor: turns on the nightly purgeOld. */
+/** Run once from the editor: creates the tabs, a random SECRET (if none yet) and the nightly clean-up. */
+function setup() {
+  tab('Leads', LEAD_HEADERS);
+  tab('Club signups', CLUB_HEADERS);
+  tab('Subscribers', SUB_HEADERS);
+  var first = SpreadsheetApp.getActive().getSheetByName('Sheet1') || SpreadsheetApp.getActive().getSheetByName('ფურცელი1');
+  if (first && first.getLastRow() === 0 && SpreadsheetApp.getActive().getSheets().length > 1) SpreadsheetApp.getActive().deleteSheet(first);
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('SECRET')) props.setProperty('SECRET', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''));
+  installTriggers();
+  Logger.log('SECRET (put it in Cloudflare as SHEETS_WEBHOOK_SECRET): ' + props.getProperty('SECRET'));
+}
+
+/** Turns on the nightly purgeOld (also run by setup). */
 function installTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'purgeOld') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('purgeOld').timeBased().everyDays(1).atHour(3).create();
