@@ -72,7 +72,7 @@ After adding a migration file in `migrations/`: `npm run db:migrate` (both remot
    (The old `NOTIFY_EMAIL` property is no longer used: see "Staff emails".)
 4. **Deploy → New deployment → Web app**. Execute as **Me**, Who has access **Anyone** → Deploy → authorise →
    copy the **Web app URL**.
-6. Add the two secrets to the site (Production only):
+5. Add the two secrets to the site (Production only):
    ```
    npx wrangler pages secret put SHEETS_WEBHOOK_URL --project-name acton-tbilisi-website
    npx wrangler pages secret put SHEETS_WEBHOOK_SECRET --project-name acton-tbilisi-website
