@@ -60,7 +60,7 @@ const uid = `lf-${source}`;
       btn.disabled = true; btn.textContent = btn.dataset.sending!;
       try {
         const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
-        const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, 'cf-turnstile-response': token, elapsedMs: Date.now() - started, page: location.pathname }) });
+        const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, 'cf-turnstile-response': token, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }) });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.innerHTML = `${msg('success')} <a href="${form.dataset.bookingUrl}" target="_blank" rel="noopener">${msg('calendly')}</a>`;

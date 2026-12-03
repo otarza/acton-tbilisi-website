@@ -18,6 +18,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !body.consent) return json({ ok: false, error: 'invalid' }, 422);
   if (!(await passesTurnstile(env, request, body['cf-turnstile-response']))) return json({ ok: false, error: 'captcha' }, 403);
   const page = clean(body.page, 120);
+  const lang = body.lang === 'en' ? 'en' : 'ka';
 
   if (!env.DB) {
     if (isProduction(env)) return json({ ok: false, error: 'not-configured' }, 503);
@@ -35,19 +36,27 @@ export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
   }
 
   const token = newToken();
-  await env.DB.prepare(
-    `INSERT INTO subscribers (email, status, token, page, consent_version, created_at, confirm_sent_at)
-     VALUES (?, 'pending', ?, ?, ?, ?, ?)
+  const upsert = (withLang: boolean) => env.DB!.prepare(
+    `INSERT INTO subscribers (email, status, token, page, consent_version, created_at, confirm_sent_at${withLang ? ', lang' : ''})
+     VALUES (?, 'pending', ?, ?, ?, ?, ?${withLang ? ', ?' : ''})
      ON CONFLICT(email) DO UPDATE SET status = 'pending', token = excluded.token, page = excluded.page,
        consent_version = excluded.consent_version, created_at = excluded.created_at, confirm_sent_at = excluded.confirm_sent_at,
-       confirmed_at = NULL, unsubscribed_at = NULL`,
-  ).bind(email, token, page, CONSENT.newsletter, now, now).run();
+       confirmed_at = NULL, unsubscribed_at = NULL${withLang ? ', lang = excluded.lang' : ''}`,
+  ).bind(...[email, token, page, CONSENT.newsletter, now, now, ...(withLang ? [lang] : [])]).run();
+  try {
+    await upsert(true);
+  } catch (err) {
+    // Database without the `lang` column yet (migrations/0004 not applied).
+    if (!/no column named lang|no such column: lang/i.test(String(err))) throw err;
+    await upsert(false);
+  }
 
   const origin = new URL(request.url).origin;
   waitUntil(callSheets(env, {
     type: 'confirm-email',
     email,
-    confirmUrl: `${origin}/api/confirm?token=${token}`,
+    confirmUrl: `${origin}/api/confirm?token=${token}${lang === 'en' ? '&lang=en' : ''}`,
+    lang, // the Apps Script sends the English confirmation email for 'en'
   }).then((r) => { if (!r.ok) console.error('[subscribe] confirmation email failed'); }));
   return json({ ok: true });
 };

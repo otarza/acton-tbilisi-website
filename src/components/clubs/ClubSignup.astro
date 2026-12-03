@@ -136,7 +136,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
         const res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs: staffClubs, elapsedMs: Date.now() - started, page: location.pathname }),
+          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs: staffClubs, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }),
         });
         if (!res.ok) throw new Error(String(res.status));
         const line = done.querySelector<HTMLElement>('[data-done-line]')!;

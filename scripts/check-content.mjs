@@ -45,6 +45,15 @@ for (const f of existsSync(PHOTOS_DIR) ? readdirSync(PHOTOS_DIR) : []) {
   if (/\.(jpe?g|png|webp|avif)$/i.test(f) && !register.some((p) => p.file === f)) errors.push(`src/assets/photos/${f} is not listed in src/content/photos.yaml`);
 }
 
+/** For a translation file, the Georgian file it translates; undefined for a Georgian (source) file. */
+function translationSource(file) {
+  const r = relative(CONTENT, file);
+  if (r === 'settings/en.yaml') return join(CONTENT, 'settings/ka.yaml');
+  if (r === 'photos/en.yaml') return join(CONTENT, 'photos.yaml');
+  const m = r.match(/^([^/]+)\/en\/(.+)$/);
+  return m ? join(CONTENT, m[1], 'ka', m[2]) : undefined;
+}
+
 /* ---- All content files ---- */
 const numbers = new Map();
 const CLUB_CATEGORIES = ['create', 'tech', 'bizsport']; // keep in sync with CLUB_CATEGORIES in src/content.config.ts
@@ -58,6 +67,14 @@ for (const file of walk(CONTENT)) {
   if (!/\.(md|ya?ml)$/.test(file) || file.endsWith('photos.yaml')) continue;
   const { data, text } = readData(file);
   if (!data) continue;
+
+  // translations (src/content/<folder>/en/…, settings/en.yaml, photos/en.yaml): only texts, checked against their
+  // Georgian file when the site builds. Here: every translation must have a Georgian original. See docs/I18N.md.
+  const tr = translationSource(file);
+  if (tr) {
+    if (!existsSync(tr)) errors.push(`${rel(file)}: there is no Georgian file ${rel(tr)} to translate (a translation must have the same file name as its Georgian original)`);
+    continue;
+  }
 
   // photo references anywhere in the data
   const refs = [...JSON.stringify(data).matchAll(/"(?:photo|cover)":"([^"]+)"/g)].map((m) => m[1]);

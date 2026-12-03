@@ -38,12 +38,13 @@ export const onRequestPost = async ({ request, env, waitUntil }: Ctx) => {
     school: isClub ? (body.school === 'other' ? 'other' : 'ours') : null,
     source: clean(body.source, 40) || null,
     page: clean(body.page, 120) || null,
+    lang: body.lang === 'en' ? 'en' : 'ka', // the page language (English pages are under /en)
   };
 
   if (!env.DB) {
     // No database bound (should not happen on Cloudflare: see wrangler.toml). Never fake success on the live site.
     if (isProduction(env)) { console.error('[lead] DB binding missing'); return json({ ok: false, error: 'not-configured' }, 503); }
-    const r = await callSheets(env, { type: submission.kind, name: safeCell(name), phone: safeCell(phone), childAge, clubs: clubs.join(', '), clubCount: clubs.length });
+    const r = await callSheets(env, { type: submission.kind, name: safeCell(name), phone: safeCell(phone), childAge, clubs: clubs.join(', '), clubCount: clubs.length, lang: submission.lang });
     return r.ok ? json({ ok: true, mock: r.mock }) : json({ ok: false, error: 'upstream' }, 502);
   }
 
