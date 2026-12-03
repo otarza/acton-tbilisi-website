@@ -9,4 +9,12 @@ activities:
 gains: ["Confidence", "Speaking", "Imagination", "A role in a team"]
 ---
 
-Learners make their own puppets, write a script, share out the roles and put on a show for their parents.
+You won't find a club like this anywhere else!
+
+For the little ones (5–8) we wanted to make something like a literature club, but what if not everyone can read yet?
+
+Then we remembered how much fun our learners had last year during the “Puppet Theatre” project, when they not only staged “The Flea and the Ant” but also made the puppets and the sets themselves.
+
+So why not make a club where learners read interesting fairy tales and stories together, then share out the roles, make the puppets, rehearse, stage the show, sell tickets, welcome the audience and draw the posters themselves? In short, we are making a real puppet theatre, run by children!
+
+A place for art, for making things by hand, for reading and for thinking!
