@@ -1,0 +1,19 @@
+---
+/**
+ * "Not translated yet" note. Renders only when `entry` is a Georgian entry shown on a page in another language
+ * (its translation file in src/content/<collection>/en/ does not exist yet). See docs/I18N.md.
+ *   <Untranslated entry={club} />            a short note above the text
+ *   <Untranslated entry={club} inline />     a small badge (cards, lists)
+ */
+import { isUntranslated } from '@/lib/content';
+import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+interface Props { entry: { id: string }; inline?: boolean }
+const { entry, inline = false } = Astro.props;
+const lang = langOf(Astro);
+const show = isUntranslated(entry, lang);
+const ui = t(lang);
+---
+{show && (inline
+  ? <span class="untranslated untranslated--inline">{ui.untranslatedShort}</span>
+  : <p class="untranslated" role="note">{ui.untranslated}</p>)}

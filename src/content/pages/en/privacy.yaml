@@ -1,0 +1,41 @@
+# PRIVACY PAGE COPY (English). Translation of pages/ka/privacy.yaml: texts only (see docs/I18N.md).
+seo:
+  title: "Photo and data policy · Acton Academy Saburtalo"
+  description: "How we use photos and what data we collect: only with a parent's written consent."
+
+hero:
+  label: "Photos and data"
+  title: "Your child's face is your decision"
+
+intro: "Every photo on our website and social media is real and is published only with a parent's written consent, in line with the Georgian Law on Personal Data Protection (No. 3144)."
+details:
+  - q: "What data we collect"
+    a: "Name, age, a parent's contact details, the health information we need for safety (allergies, medication), and the learning portfolio. Nothing else."
+  - q: "Who can see it"
+    a: "Only the learner's guide and the school administration. We do not pass it on to third parties and we do not sell it."
+  - q: "How long we keep it"
+    a: "While the child is at the school and for 1 year afterwards. We delete it as soon as you ask."
+  - q: "The site assistant and your questions"
+    a: "The site assistant only answers with questions and answers approved by the school, and does not store your name. You can write to a person at any time."
+  - q: "The website forms"
+    a: "In the meeting form we only ask for the parent's name, phone number and the child's age; for a club sign-up, also the chosen clubs and whether the child studies at our school or elsewhere. We never ask for the child's name. We also keep a record of your consent: which text you agreed to and when. The information is used only to get in touch with you."
+  - q: "Where it is stored and for how long"
+    a: "Form data is stored in the school's private database (Cloudflare, on servers in the European Union) and in the school's private Google spreadsheet, which only the administration can see. Administration staff get an email and a short message in the school's private group about each new request, so they can get back to you quickly. We delete meeting and club requests 12 months after we receive them. You can ask for earlier deletion at any time."
+  - q: "The weekly email"
+    a: "If you subscribe to the email, we keep only your email address. The subscription starts once you confirm it with the link we send to your email. We delete unconfirmed addresses after 7 days. Every email has an unsubscribe link; we delete unsubscribed addresses after 30 days."
+  - q: "Spam protection"
+    a: "The forms are protected from spam by Cloudflare Turnstile, which checks whether a person or a program is filling in the form. We do not store the data from this check. Voting on the weekly question and rating an article are anonymous: we only store the chosen answer."
+  - q: "Complaints and oversight"
+    a: "Data protection is supervised by the State Audit Office (since March 2026). Our contact: info@americanschool.ge."
+consentDemo:
+  title: "Sample consent form"
+  intro: "This is what you fill in at enrolment. You can change it at any time."
+  noneText: "Your child's photo will not be published anywhere. That is completely fine."
+  someText: "{n} of {total} switched on. You can change this at any time with a single email."
+  switches:
+    - label: "Photo on the school website"
+      hint: "Face visible, name never"
+    - label: "Photo on Facebook and Instagram"
+      hint: "Only on the school's official pages"
+    - label: "Group photo in the parents' chat"
+      hint: "A private group, only our families"

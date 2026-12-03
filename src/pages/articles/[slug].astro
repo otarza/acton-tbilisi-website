@@ -5,6 +5,7 @@
  * trial-week CTA, previous/next and 3 related articles.
  * `layout: editorial` in the article frontmatter = calm layout like /philosophy (components/editorial/).
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Photo from '@/components/ui/Photo.astro';
@@ -15,53 +16,51 @@ import ShareButtons from '@/components/articles/ShareButtons.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
 import EditorialBody from '@/components/editorial/EditorialBody.astro';
 import EditorialCta from '@/components/editorial/EditorialCta.astro';
-import { getPage, getPhoto, slugOf } from '@/lib/content';
-import { getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl, articleUrl, readMinutes, related, splitTitle, type Article } from '@/lib/articles';
-import { formatDateKa, genitiveFirstName } from '@/lib/georgian';
+import { getSettings, getPage, getPhoto, slugOf } from '@/lib/content';
+import { articlePaths, cardData, getAuthor, getTopics, authorColor, authorUrl, articleUrl, readMinutes, related, splitTitle, type Article } from '@/lib/articles';
+import { formatDate, authorFirstName } from '@/i18n/format';
+import { localizePath } from '@/i18n/routing';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
 
-export async function getStaticPaths() {
-  const all = await getArticles();
-  return all.map((article, i) => ({
-    params: { slug: slugOf(article.id) },
-    // previous = the older article, next = the newer one (wraps around so both always exist)
-    props: { article, all, older: all.length > 1 ? all[(i + 1) % all.length] : undefined, newer: all.length > 1 ? all[(i - 1 + all.length) % all.length] : undefined },
-  }));
-}
+// English twin: src/pages/en/articles/[slug].astro (same page, articlePaths('en')).
+export const getStaticPaths = () => articlePaths('ka');
+const lang = langOf(Astro);
+const school = (await getSettings(lang)).schoolNameShort;
 interface Props { article: Article; all: Article[]; older?: Article; newer?: Article }
 const { article, all, older, newer } = Astro.props;
 const d = article.data;
-const ui = t().articles;
-const p = await getPage('articlesPage');
+const ui = t(lang).articles;
+const p = await getPage('articlesPage', lang);
 const { Content, headings } = await render(article);
 const toc = headings.filter((h) => h.depth === 2);
-const author = await getAuthor(d.author);
-const color = await authorColor(d.author);
-const topics = (await getTopics()).filter((tp) => d.topics.includes(tp.key)).sort((a, b) => d.topics.indexOf(a.key) - d.topics.indexOf(b.key));
+const author = await getAuthor(d.author, lang);
+const color = await authorColor(d.author, lang);
+const topics = (await getTopics(lang)).filter((tp) => d.topics.includes(tp.key)).sort((a, b) => d.topics.indexOf(a.key) - d.topics.indexOf(b.key));
 const byAuthor = all.filter((a) => a.data.author === d.author).length;
-const relatedCards = await Promise.all(related(article, all).map((a) => cardData(a)));
-const cover = await getPhoto(d.cover);
+const relatedCards = await Promise.all(related(article, all).map((a) => cardData(a, lang)));
+const cover = await getPhoto(d.cover, lang);
 const [before, accent, after] = splitTitle(d.title, d.titleAccent);
-const url = new URL(articleUrl(article), Astro.site).toString();
+const url = new URL(localizePath(articleUrl(article), lang), Astro.site).toString();
 const minutes = readMinutes(article);
 const slug = slugOf(article.id);
 ---
 {d.layout === 'editorial' ? (
-<BaseLayout title={`${d.title} · ექტონის აკადემია`} description={d.description} ogPhoto={d.cover} type="article" calmTop>
+<BaseLayout title={`${d.title} · ${school}`} description={d.description} ogPhoto={d.cover} type="article" calmTop>
   <article class="wrap ed" data-placeholder={d.placeholder || undefined}>
     <EditorialHead label={d.eyebrow ?? topics[0].label} title={d.title}>
-      <p class="ed__meta"><a href={authorUrl(d.author)}>{author.data.name}</a> · {formatDateKa(d.date)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</p>
+      <p class="ed__meta"><a href={authorUrl(d.author)}>{author.data.name}</a> · {formatDate(d.date, lang)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</p>
     </EditorialHead>
     <figure class="ed__fig">
       <div class="ed__img"><Photo id={d.cover} loading="eager" sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1440]} /></div>
       {d.coverCaption && <figcaption class="ed__cap">{d.coverCaption}</figcaption>}
     </figure>
-    <EditorialBody><Content /></EditorialBody>
+    <EditorialBody><Untranslated entry={article} /><Content /></EditorialBody>
   </article>
   <EditorialCta title={d.cta?.title ?? `${p.cta.title} ${p.cta.accent}`} text={d.cta ? d.cta.text : p.cta.text} button={d.cta?.button ?? p.cta.button} href={d.cta?.href} />
 </BaseLayout>
 ) : (
-<BaseLayout title={`${d.title} · ექტონის აკადემია`} description={d.description} ogPhoto={d.cover} type="article">
+<BaseLayout title={`${d.title} · ${school}`} description={d.description} ogPhoto={d.cover} type="article">
   <div slot="hero" class="wrap ah" data-placeholder={d.placeholder || undefined}>
     <nav aria-label={ui.breadcrumb} class="ah__crumb"><a href="/articles">{p.hero.label}</a> <span aria-hidden="true">/</span> <a href={`/articles?topic=${topics[0].key}`}>{topics[0].label}</a></nav>
     <div class="row" style="--row-gap: 8px">{topics.map((tp) => <a href={`/articles?topic=${tp.key}`} class={`tag ${tp.tag}`}>{tp.label}</a>)}</div>
@@ -69,7 +68,7 @@ const slug = slugOf(article.id);
     <p class="lead ah__lead">{d.description}</p>
     <a href={authorUrl(d.author)} class="ah__by">
       <AuthorAvatar name={author.data.name} color="var(--color-white)" photo={author.data.photo} size={52} />
-      <span><b>{author.data.name}</b><br /><span class="ah__meta">{author.data.role.split(' · ')[0]} · {formatDateKa(d.date)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</span></span>
+      <span><b>{author.data.name}</b><br /><span class="ah__meta">{author.data.role.split(' · ')[0]} · {formatDate(d.date, lang)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</span></span>
     </a>
   </div>
 
@@ -109,7 +108,7 @@ const slug = slugOf(article.id);
           <ul>{d.summary.map((s) => <li>{s}</li>)}</ul>
         </div>
       )}
-      <div class="prose aprose"><Content /></div>
+      <div class="prose aprose"><Untranslated entry={article} /><Content /></div>
 
       <div class="afoot">
         <div class="row" style="--row-gap: 8px; align-items: center"><b class="afoot__l">{ui.topics}</b>{topics.map((tp) => <a href={`/articles?topic=${tp.key}`} class={`tag ${tp.tag}`}>{tp.label}</a>)}</div>
@@ -130,7 +129,7 @@ const slug = slugOf(article.id);
           <span class="authorcard__l">{ui.authorLabel}</span>
           <b class="display authorcard__n">{author.data.name}</b>
           <span class="authorcard__r">{author.data.role}</span>
-          <a href={authorUrl(d.author)} class="authorcard__more">{ui.allBy(genitiveFirstName(author.data.name), byAuthor)}</a>
+          <a href={authorUrl(d.author)} class="authorcard__more">{ui.allBy(authorFirstName(author.data.name, lang), byAuthor)}</a>
         </div>
       </div>
     </article>

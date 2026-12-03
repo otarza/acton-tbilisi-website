@@ -79,13 +79,17 @@ export const votesCacheKey = (request: Request, q: number) => new Request(new UR
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-/** A small standalone Georgian page for the newsletter confirm / unsubscribe links. `formHtml` is trusted markup. */
-export function messagePage(title: string, text: string, formHtml = '', status = 200): Response {
-  const html = `<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>${esc(title)} · ექტონის აკადემია</title>
+/** Language of a newsletter link: `?lang=en` is added to the links sent from the English site. */
+export const linkLang = (request: Request): 'ka' | 'en' => (new URL(request.url).searchParams.get('lang') === 'en' ? 'en' : 'ka');
+
+/** A small standalone page (Georgian, or English with lang 'en') for the newsletter confirm / unsubscribe links. `formHtml` is trusted markup. */
+export function messagePage(title: string, text: string, formHtml = '', status = 200, lang: 'ka' | 'en' = 'ka'): Response {
+  const en = lang === 'en';
+  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${esc(title)} · ${en ? 'Acton Academy' : 'ექტონის აკადემია'}</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Georgian",sans-serif;background:#F1F8FE;color:#0B1F4A;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
 main{background:#fff;border-radius:24px;padding:32px;max-width:440px;display:flex;flex-direction:column;gap:14px}h1{font-size:24px;margin:0}p{margin:0;line-height:1.55}
 a,button{color:#0B1F4A;font-weight:700}button{font:inherit;font-weight:700;background:#00C0FF;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}</style></head>
-<body><main><h1>${esc(title)}</h1><p>${esc(text)}</p>${formHtml}<p><a href="/">საიტზე დაბრუნება →</a></p></main></body></html>`;
+<body><main><h1>${esc(title)}</h1><p>${esc(text)}</p>${formHtml}<p><a href="${en ? '/en/' : '/'}">${en ? 'Back to the website →' : 'საიტზე დაბრუნება →'}</a></p></main></body></html>`;
   return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'no-store' } });
 }

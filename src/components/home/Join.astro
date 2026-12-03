@@ -2,7 +2,9 @@
 import { getPage } from '@/lib/content';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
 import LeadForm from '@/components/shared/LeadForm.astro';
-const { join } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { join } = await getPage('homePage', lang);
 const { num = '11' } = Astro.props as { num?: string };
 ---
 <section id="join" class="join-wrap">

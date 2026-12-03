@@ -6,7 +6,9 @@ import EditorialHead from '@/components/editorial/EditorialHead.astro';
 import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import PriceCalc from '@/components/price/PriceCalc.astro';
 import { getPage } from '@/lib/content';
-const p = await getPage('pricePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const p = await getPage('pricePage', lang);
 ---
 <BaseLayout title={p.seo.title} description={p.seo.description} calmTop>
   <article class="wrap ed">

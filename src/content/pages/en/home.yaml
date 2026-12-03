@@ -1,0 +1,216 @@
+# HOMEPAGE COPY (English). Translation of pages/ka/home.yaml: same structure, texts only.
+# Fields left out here (photos, links, hidden/placeholder flags, numbers, colours) come from the Georgian file.
+# Lists are matched to the Georgian ones item by item, in the same order. See docs/I18N.md.
+
+seo:
+  title: "Even the roots of learning can be sweet — Acton Academy"
+  description: "A learner-driven school in Saburtalo for learners aged 5 to 15+: 4 studios, a Georgian and English environment, and a programme recognised by the EQE."
+
+hero:
+  # A play on the Georgian proverb "the roots of learning are bitter, but its fruit is sweet".
+  title: "Even the roots of learning can be sweet"
+  lead:
+    - "We believe the most important skill is the skill of learning. Knowledge only has value if it helps us solve problems, and in this changing world the most important thing of all is to stay human."
+    - "That is why we, parents, created this school for our own children: so they learn how to learn, learn how to do, and discover the right values."
+  cta: "Contact us"
+
+marquee:
+  items:
+    - "Learning to learn"
+    - "Learning to do"
+    - "Learning to be human"
+    - "Robotics"
+    - "Children's market"
+    - "Business club"
+
+honest:
+  label: "Before you read anything"
+  quote: "Honestly: this is a hard school. Not because we give a lot of homework, but because here children take responsibility for their own learning."
+  quoteAuthor: "Otar Zakalashvili, founding parent"
+  values:
+    - "If we ask children questions they find interesting and turn everything into a game, learning becomes a real pleasure."
+    - "There will always be someone weaker than you. Harder than beating others is beating yourself, and being better today than you were yesterday."
+    - "A well-asked question often means more than the right answer, and mistakes are not a problem but a chance to learn."
+
+studios:
+  label: "Who we serve"
+  title: "How old is your child?"
+
+day:
+  label: "A real day"
+  title: "From morning circle to clubs"
+  schedule:
+    - title: "Arrival"
+    - title: "Morning circle"
+    - title: "Core skills:"
+      text: "maths, reading and writing at their own pace"
+    - title: "Lunch"
+    - title: "Play / yard"
+    - title: "Project"
+    - title: "Closing circle"
+    - title: "Tidy-up"
+    - title: "Home time"
+    - title: "Clubs"
+  rhythm:
+    - title: "Morning circle and core skills"
+      text: "The day starts with a Socratic question and planning goals; then learners work on maths, reading and writing at their own pace."
+    - title: "Midday: yard and rest"
+      text: "Lunch and free play in the yard, on the sports ground or on the rooftop."
+    - title: "Team project and tidy-up"
+      text: "The second half of the day is for hands-on projects (\"quests\"); at the end the learners sum up the day themselves and put the studio in order."
+  rhythmLink: "More about how we learn →"
+
+progress:
+  label: "How we know they are learning"
+  title: "Instead of grades,"
+  accent: "work"
+  titleAfter: "you can see every day"
+  sample:
+    name: "Nika, 9"
+    meta: "Explorers studio · session 2 / 6"
+    bars:
+      - label: "Maths: multiplication and division"
+        value: "Level 7 / 10"
+      - label: "Reading: 12 books this year"
+      - label: "Writing: the story \"The City of Ants\""
+        value: "Second draft"
+    goal: "\"Sell 10 bracelets at the market and set the price myself.\""
+  badges:
+    - label: "Reader II"
+    - label: "Mathematician"
+    - label: "Speaker"
+    - label: "Entrepreneur"
+  exhibitionText: "The children present their quest. Parents, you are invited."
+
+fit:
+  label: "Honestly, who it is for"
+  title: "Not for everyone. Maybe just right for you"
+  forYou:
+    - "You want your child to lead their own learning"
+    - "You believe mistakes are part of learning"
+    - "You want to be part of the school community"
+  notForYou:
+    - "Grades and rankings matter most to you"
+    - "You want the teacher to explain everything"
+    - "Your child's independence worries you"
+  quiz:
+    title: "Find out whether this school is right for you!"
+    intro: "Separate versions for parents and for learners. We don't store your answers."
+    verdictLabels:
+      yes: ["A good fit", "This is your place!"]
+      maybe: ["Maybe", "Maybe"]
+      no: ["Probably not", "Probably not"]
+    audiences:
+      - label: "For parents"
+        questions:
+          - q: "When your child makes a mistake, you…"
+            options:
+              - "let them find the way out themselves"
+              - "help, but don't do it for them"
+              - "correct it so it doesn't happen again"
+          - q: "How important are grades to you?"
+            options:
+              - "I don't need them, I'd rather see the work"
+              - "Nice to have, but not the main thing"
+              - "Very important"
+          - q: "In their free time, your child…"
+            options:
+              - "comes up with something to do on their own"
+              - "sometimes needs a nudge"
+              - "prefers someone to tell them"
+          - q: "Are you ready to be an active member of the school community?"
+            options:
+              - "Yes, I'd like that"
+              - "From time to time"
+              - "I don't have time for that"
+        verdicts:
+          yes: "You trust your child's independence and see mistakes as part of learning. That is exactly how our studio works."
+          maybe: "You like a lot of it, and some of it worries you. That's normal. The trial period is the best way to find out."
+          no: "Honestly: it looks like a more structured school would suit you better. If you are still curious, we'd be happy to talk."
+      - label: "For learners"
+        questions:
+          - q: "When something doesn't work out, you…"
+            options:
+              - "try a different way"
+              - "ask someone for help"
+              - "give up"
+          - q: "Which do you like more?"
+            options:
+              - "Coming up with my own project"
+              - "Playing with friends"
+              - "Being told what to do"
+          - q: "Who should write the rules?"
+            options:
+              - "Us, the learners, together"
+              - "Learners and grown-ups"
+              - "Only grown-ups"
+          - q: "What would you like to sell at the market?"
+            options:
+              - "Something I made myself"
+              - "I don't know yet"
+              - "The market doesn't interest me"
+        verdicts:
+          yes: "You love your own ideas and you're not afraid to try. Come and spend the trial period with us."
+          maybe: "You'll like some things, and some will be new. The trial period is the best way to find out."
+          no: "Maybe you'd prefer a different school right now, and that's fine. You can still come and visit us."
+
+videos:
+  label: "Video"
+  title: "See"
+  accent: "how they learn"
+  note: "With subtitles · loads when you press play"
+  items:
+    - title: "The Saturday market in 60 seconds"
+      subtitle: "Filmed on a phone, a real day"
+    - title: "Is it recognised? A founder answers"
+    - title: "The ant quest: children explain"
+    - title: "Parents: what changed in our family"
+
+testimonials:
+  label: "What parents say"
+  title: "Families"
+  accent: "who have changed"
+
+trust:
+  label: "Trust"
+  title: "Who stands"
+  accent: "behind this school"
+  cards:
+    - title: "International accreditation, 2025"
+      text: "300+ schools, 24 countries, 5 continents. About state recognition: see About us →"
+    - title: "6 guides, 30 founders"
+      text: "Our guides have completed Acton training and a criminal record check. Meet them →"
+    - title: "Safety"
+      text: "At most 10 children per guide, a secure yard, photos only with parental consent. Details →"
+
+price:
+  title: "Fees and the trial period"
+  text: "Core tuition is 1,000 ₾ a month (12 months including summer, about 50 ₾ per school day). Before you decide, your child gets a free trial period of up to 2 weeks."
+  link: "See the full fees and the daily cost calculator →"
+
+join:
+  label: "Three steps"
+  title: "The best question of all: how do we start?"
+  steps:
+    - title: "Meet the founders"
+      text: "About an hour to get to know each other and answer your questions."
+    - title: "Trial period"
+      text: "Up to 2 weeks as a guest in the studio; if your child doesn't stay, it's free."
+    - title: "Enrolment"
+      text: "After signing the agreement; you can leave at any time."
+  formTitle: "Request a meeting"
+
+faqPreview:
+  label: "Frequently asked questions"
+  allLink: "All questions"
+
+clubs:
+  kicker: "16:00–18:00 · after school"
+  title: "After-school clubs"
+  text: "5 running clubs (art, puppet theatre, robotics, business, table tennis) and 2 new ones (coding and AI, game lab). Two sessions a week, 150 ₾ a month, open to learners aged 5–17 from our school and from other schools."
+  link: "See the clubs and the schedule →"
+
+philosophy:
+  title: "What kind of world we are preparing learners for"
+  text: "Nobody knows which professions will be needed in fifteen years. So we teach the core subjects at each child's own pace and with modern tools, and we invest the main part of the day in what will stay valuable in any world: a sound moral foundation, a dignified childhood without pointless suffering, and discovering one's own talents."
+  link: "Learn more"

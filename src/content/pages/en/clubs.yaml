@@ -1,0 +1,124 @@
+# CLUBS PAGE COPY (English): /en/clubs and every /en/clubs/<club> page. Translation of pages/ka/clubs.yaml.
+# Numbers (price, ages, time), the phone and photos always come from the Georgian file (see docs/I18N.md).
+seo:
+  title: "After-school clubs · Acton Academy Saburtalo"
+  description: "After-school clubs for learners aged 5–17: art, puppet theatre, robotics, business, table tennis and more. Twice a week, 16:00–18:00, 150 ₾ a month, for learners from our school and other schools."
+
+facts:
+  agesText: "5–17 years"
+  frequency: "twice a week"
+  perMonth: "/ month"
+  audience: "Learners from our school and other schools (the price is the same for everyone)"
+
+categories:
+  create: "Making and stage"
+  tech: "Technology and games"
+  bizsport: "Business and sport"
+
+days:
+  - { short: "Mon", full: "Monday" }
+  - { short: "Tue", full: "Tuesday" }
+  - { short: "Wed", full: "Wednesday" }
+  - { short: "Thu", full: "Thursday" }
+  - { short: "Fri", full: "Friday" }
+
+hero:
+  kicker: "16:00–18:00 · after school"
+  title: "After-school clubs"
+  lead: "In the clubs, learners try out all sorts of things, from art and puppet theatre to business, robotics and table tennis. Learners from our school and from other schools are welcome, and the price is the same for everyone."
+  facts:
+    - { big: "5–17 years", text: "depending on the club · for learners from our school and other schools" }
+    - { big: "Twice a week", text: "on weekdays" }
+    - { big: "16:00–18:00", text: "after school" }
+    - { big: "150 ₾ / month", text: "one club · 300 ₾ for two clubs" }
+  cta: "Sign up for a club"
+
+steps:
+  - title: "Choose a club"
+    text: "One or several, depending on what your child is interested in"
+  - title: "Get in touch"
+    text: "Fill in the form or call us: +995 500 50 36 05"
+  - title: "First session"
+    text: "Your child meets the guide and the group, at 16:00"
+  - title: "150 ₾ a month"
+    text: "per club, two sessions a week (for every learner)"
+
+list:
+  title: "Choose a club"
+  viewCards: "Cards"
+  viewWeek: "Weekly schedule"
+  interest: "Interest"
+  day: "Free day"
+  all: "All"
+  anyDay: "Any"
+  daysPlaceholderNote: "Days to be confirmed"
+  weekNote: "Tap a club to add it to your sign-up list."
+  total: "Clubs: {n} · for learners aged 5–17"
+  found: "Clubs found: {n}"
+  clear: "Clear filters"
+  noResultsTitle: "No club of this kind meets on this day."
+  noResultsText: "Try another day or interest. Or call us and we'll find a good fit together."
+  noResultsButton: "See all clubs"
+  forming: "Group forming"
+  formingNote: "Days will be set as soon as the group is formed"
+  formingWeek: "Groups forming: {clubs}. Days will be set as soon as each group is formed; sign-up is already open."
+  add: "+ Add to sign-up"
+  added: "✓ Selected"
+  details: "Details →"
+
+join:
+  title: "Sign up for a club"
+  text: "Choose the clubs, leave your number and we will call you. We don't ask for your child's name here; we'll meet them in person."
+  chosen: "Clubs selected: {n}"
+  chooseHint: "Choose one or more clubs"
+  whichClubs: "Which club?"
+  school: "Where does your child study?"
+  schoolOurs: "At Acton Academy"
+  schoolOther: "At another school"
+  agePlaceholder: "Choose"
+  ageSuffix: "years old"
+  note: "We will use your number only for this sign-up."
+  success: "Thank you! We'll call you soon."
+  successChoice: "Your choice: {clubs}."
+  successNone: "We'll choose a club together on the call."
+  again: "Send another sign-up"
+  required: "Please fill in your name and phone number and tick the consent box."
+
+faq:
+  title: "Frequently asked"
+  accent: "questions"
+  pending:
+    - q: "Can my child come once first, to see what it's like?"
+      a: "[To be confirmed: the trial session rule]"
+
+club:
+  switcher: "Go to another club"
+  breadcrumb: "Clubs"
+  signUp: "Sign up for this club"
+  activities: { title: "What", accent: "learners", after: "do" }
+  timeline:
+    title: "One session,"
+    items:
+      - { title: "Gathering", text: "Learners meet up, have a short break and a snack" }
+      - { title: "The day's challenge", text: "The guide asks a question or sets a task. Learners plan how to tackle it" }
+      - { title: "Hands-on work", text: "Working in pairs or as a team" }
+      - { title: "Show and tell", text: "Everyone shows what they made and what they learned" }
+      - { title: "Parents arrive", text: "Pick-up until 18:00. Learners tell their parents what they did today" }
+  gains: { title: "What", accent: "learners", after: "take away" }
+  guide:
+    label: "Club guide"
+    emptyName: "[Guide's name]"
+    emptyBio: "[2–3 sentences: who they are, their experience in this field and why they love working with learners.]"
+  factsTitle: "In short"
+  factLabels:
+    ages: "Ages"
+    frequency: "How often"
+    time: "Time"
+    days: "Days"
+    group: "Group"
+    audience: "Who for"
+    price: "Price"
+  groupSize:
+    value: "[max. learners]"
+  question: "Have a question? We'll answer everything."
+  related: { title: "You might", accent: "also", after: "like", all: "All clubs →", see: "See →" }

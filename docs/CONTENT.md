@@ -1,6 +1,7 @@
 # Content model
 
-All content is in `src/content/<collection>/<locale>/`. Locale is `ka` (Georgian) for now.
+All content is in `src/content/<collection>/<locale>/`: `ka` (Georgian, the source) and `en` (English translation:
+same file names, texts only; everything else comes from the Georgian file). How translations work: docs/I18N.md.
 The schema (field names, types, allowed values) is in `src/content.config.ts`; the build fails with a clear
 message if a file doesn't match. Run `npm run check` to validate.
 

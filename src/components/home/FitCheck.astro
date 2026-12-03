@@ -4,8 +4,10 @@ import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import { t } from '@/i18n/ui';
-const { fit } = await getPage('homePage');
-const ui = t();
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { fit } = await getPage('homePage', lang);
+const ui = t(lang);
 const quizData = { audiences: fit.quiz.audiences, labels: fit.quiz.verdictLabels };
 const { num = '05' } = Astro.props as { num?: string };
 ---

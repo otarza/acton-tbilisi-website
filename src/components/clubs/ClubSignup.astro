@@ -7,16 +7,20 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { getSettings } from '@/lib/content';
-import { clubSlug, fill, type Club } from '@/lib/clubs';
+import { clubSlug, fill, getClubs, type Club } from '@/lib/clubs';
 import { t } from '@/i18n/ui';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Button from '@/components/ui/Button.astro';
 import Turnstile from '@/components/shared/Turnstile.astro';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { page: CollectionEntry<'clubsPage'>['data']; clubs: Club[] }
 const { page: p, clubs } = Astro.props;
 const j = p.join;
-const f = t().form;
-const s = await getSettings();
+const f = t(lang).form;
+const s = await getSettings(lang);
+// Staff read sign-ups in Georgian, so the form sends the Georgian club names whatever the page language.
+const staffNames = new Map((await getClubs('ka')).map((c) => [clubSlug(c), c.data.name]));
 const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) => p.facts.ageMin + i);
 ---
 <section id="join" class="bg-navy qmark-band csign">
@@ -44,7 +48,7 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
           <legend class="csign__label">{j.whichClubs}</legend>
           <div class="row" style="--row-gap: 8px">
             {clubs.map((c) => (
-              <label class="cbox"><input type="checkbox" name="clubs" value={clubSlug(c)} data-name={c.data.name} /><span>{c.data.name}</span></label>
+              <label class="cbox"><input type="checkbox" name="clubs" value={clubSlug(c)} data-name={c.data.name} data-staff-name={staffNames.get(clubSlug(c)) ?? c.data.name} /><span>{c.data.name}</span></label>
             ))}
           </div>
         </fieldset>
@@ -125,13 +129,14 @@ const ages = Array.from({ length: p.facts.ageMax - p.facts.ageMin + 1 }, (_, i) 
       const data = Object.fromEntries(fd) as Record<string, string>;
       if (!data.name?.trim() || !data.phone?.trim() || !data.consent) { status.innerHTML = msg('required'); return; }
       const clubs = chosen().map((b) => b.dataset.name!);
+      const staffClubs = chosen().map((b) => b.dataset.staffName!);
       btn.disabled = true; btn.textContent = btn.dataset.sending!;
       try {
         const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
         const res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs, elapsedMs: Date.now() - started, page: location.pathname }),
+          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, type: 'club', clubs: staffClubs, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }),
         });
         if (!res.ok) throw new Error(String(res.status));
         const line = done.querySelector<HTMLElement>('[data-done-line]')!;

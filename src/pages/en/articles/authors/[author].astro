@@ -1,0 +1,7 @@
+---
+// English version of /articles/authors/<author>. The page is src/pages/articles/authors/[author].astro; English bios: src/content/team/en/.
+import Page from '../../../articles/authors/[author].astro';
+import { authorPaths } from '@/lib/articles';
+export const getStaticPaths = () => authorPaths('en');
+---
+<Page {...(Astro.props as any)} />

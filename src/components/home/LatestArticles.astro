@@ -6,9 +6,11 @@ import ArticleCard from '@/components/articles/ArticleCard.astro';
 import { getPage } from '@/lib/content';
 import { getArticles, cardData } from '@/lib/articles';
 import { t } from '@/i18n/ui';
-const { home } = await getPage('articlesPage');
-const ui = t().articles;
-const latest = await Promise.all((await getArticles()).filter((a) => !a.data.draft).slice(0, 3).map((a) => cardData(a)));
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { home } = await getPage('articlesPage', lang);
+const ui = t(lang).articles;
+const latest = await Promise.all((await getArticles(lang)).filter((a) => !a.data.draft).slice(0, 3).map((a) => cardData(a, lang)));
 const { num = '08' } = Astro.props as { num?: string };
 ---
 {latest.length > 0 && (

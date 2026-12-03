@@ -3,38 +3,39 @@
  * AUTHOR PAGE: /articles/authors/<team file name>. Built for every team member who wrote at least one article.
  * Bio, role, facts and photo come from src/content/team/ka/<author>.md, so they are edited in one place.
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleCard from '@/components/articles/ArticleCard.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
-import { getPage } from '@/lib/content';
-import { getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl, readMinutes } from '@/lib/articles';
-import { genitiveFirstName } from '@/lib/georgian';
+import { getSettings, getPage } from '@/lib/content';
+import { authorPaths, getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl, readMinutes } from '@/lib/articles';
+import { authorFirstName } from '@/i18n/format';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
 
-export async function getStaticPaths() {
-  const all = await getArticles();
-  const slugs = [...new Set(all.map((a) => a.data.author))];
-  return slugs.map((author) => ({ params: { author }, props: { author, all } }));
-}
+// English twin: src/pages/en/articles/authors/[author].astro (same page, authorPaths('en')).
+export const getStaticPaths = () => authorPaths('ka');
+const lang = langOf(Astro);
+const school = (await getSettings(lang)).schoolNameShort;
 const { author: slug, all } = Astro.props as { author: string; all: Awaited<ReturnType<typeof getArticles>> };
-const ui = t().articles;
-const p = await getPage('articlesPage');
-const person = await getAuthor(slug);
+const ui = t(lang).articles;
+const p = await getPage('articlesPage', lang);
+const person = await getAuthor(slug, lang);
 const { Content: Bio } = await render(person);
-const color = await authorColor(slug);
+const color = await authorColor(slug, lang);
 const mine = all.filter((a) => a.data.author === slug);
-const cards = await Promise.all(mine.map((a) => cardData(a)));
+const cards = await Promise.all(mine.map((a) => cardData(a, lang)));
 const minutes = mine.reduce((s, a) => s + readMinutes(a), 0);
-const topics = (await getTopics()).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
+const topics = (await getTopics(lang)).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
 const otherSlugs = [...new Set(all.map((a) => a.data.author))].filter((s) => s !== slug);
 const others = await Promise.all(otherSlugs.map(async (s) => {
-  const o = await getAuthor(s);
-  return { slug: s, name: o.data.name, role: o.data.role.split(' · ')[0], photo: o.data.photo, color: await authorColor(s), count: all.filter((a) => a.data.author === s).length };
+  const o = await getAuthor(s, lang);
+  return { slug: s, name: o.data.name, role: o.data.role.split(' · ')[0], photo: o.data.photo, color: await authorColor(s, lang), count: all.filter((a) => a.data.author === s).length };
 }));
-const gen = genitiveFirstName(person.data.name);
+const gen = authorFirstName(person.data.name, lang);
 ---
-<BaseLayout title={`${person.data.name} · ${p.hero.label} · ექტონის აკადემია`} description={`${gen} ${ui.byAuthor}: ${mine.map((a) => a.data.title).slice(0, 3).join(' · ')}`}>
+<BaseLayout title={`${person.data.name} · ${p.hero.label} · ${school}`} description={`${gen} ${ui.byAuthor}: ${mine.map((a) => a.data.title).slice(0, 3).join(' · ')}`}>
   <div slot="hero" class="wrap auh" data-placeholder={person.data.placeholder || undefined}>
     <nav aria-label={ui.breadcrumb} class="auh__crumb"><a href="/articles">{p.hero.label}</a> <span aria-hidden="true">/</span> {ui.authors} <span aria-hidden="true">/</span> {person.data.name}</nav>
     <div class="auh__top">
@@ -42,7 +43,7 @@ const gen = genitiveFirstName(person.data.name);
       <div class="stack auh__txt" style="--stack-gap: 14px">
         <span class="tag tag--navy auh__role">{person.data.role}</span>
         <h1 class="display auh__h">{person.data.name}</h1>
-        <div class="auh__bio"><Bio /></div>
+        <div class="auh__bio"><Untranslated entry={person} /><Bio /></div>
         {person.data.facts.length > 0 && <div class="row" style="--row-gap: 8px">{person.data.facts.map((f) => <span class="auh__fact">{f}</span>)}</div>}
       </div>
     </div>

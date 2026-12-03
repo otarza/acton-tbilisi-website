@@ -13,6 +13,12 @@ export async function getClubs(lang: Lang = defaultLang): Promise<Club[]> {
   return (await getLocalized('clubs', lang)).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'ka'));
 }
 
+/** Routes for /clubs/<slug> in one language (used by the Georgian page and its English twin). */
+export async function clubPaths(lang: Lang) {
+  const all = await getClubs(lang);
+  return all.map((club) => ({ params: { slug: clubSlug(club) }, props: { club, all } }));
+}
+
 export const clubSlug = (c: Club) => slugOf(c.id);
 export const clubUrl = (c: Club) => `/clubs/${clubSlug(c)}`;
 

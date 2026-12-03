@@ -10,17 +10,27 @@ import '@/styles/global.css';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import MobileActionBar from '@/components/layout/MobileActionBar.astro';
-import { getSettings, getPhoto } from '@/lib/content';
+import { getSettings, getPhoto, isPageUntranslated } from '@/lib/content';
 import { getImage } from 'astro:assets';
-import { t } from '@/i18n/ui';
+import { t, languages, defaultLang } from '@/i18n/ui';
+import { langOf, localizePath, stripLang } from '@/i18n/routing';
+const lang = langOf(Astro);
 
 interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: header + hero together fill the screen (homepage) */ fullTop?: boolean }
-const s = await getSettings();
+const s = await getSettings(lang);
 const { title = s.seo.title, description = s.seo.description, ogPhoto = 'studio-girl', noindex = false, type = 'website', bigQmark = false, calmTop = false, fullTop = false } = Astro.props;
-const ui = t();
+const ui = t(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: (await getPhoto(ogPhoto)).src, width: 1200, format: 'jpg' });
+const og = await getImage({ src: (await getPhoto(ogPhoto, lang)).src, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+
+// Languages: every page has a Georgian original (/about) and an English twin (/en/about). Search engines get both as
+// alternates (hreflang); Georgian is also the x-default. The 404 page has no twin to point to.
+const basePath = stripLang(Astro.url.pathname);
+const alternates = /^\/404\/?$/.test(basePath) ? [] : languages.map((l) => ({ lang: l, href: new URL(localizePath(basePath, l), Astro.site).toString() }));
+const OG_LOCALE = { ka: 'ka_GE', en: 'en_US' } as const;
+// English page whose page text (pages/en/<page>.yaml) does not exist yet: a note says the Georgian original is shown.
+const pageUntranslated = await isPageUntranslated(basePath, lang);
 
 // Dashed "ნიმუში" outlines around placeholder content: on in dev and on Cloudflare preview
 // deployments (any branch except main), off on the live site.
@@ -33,19 +43,22 @@ const jsonLd = {
   name: s.schoolNameShort,
   telephone: s.phone,
   email: s.email,
-  url: Astro.site?.toString(),
+  url: new URL(localizePath('/', lang), Astro.site).toString(),
+  inLanguage: lang,
   sameAs: [s.facebookUrl, s.instagramUrl],
   address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
 };
 ---
 <!doctype html>
-<html lang="ka">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === defaultLang)!.href} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
@@ -55,7 +68,8 @@ const jsonLd = {
     <meta name="theme-color" content="#00C0FF" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {languages.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:site_name" content={s.schoolNameShort} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -74,6 +88,7 @@ const jsonLd = {
       </div>
     </div>
     <main id="main">
+      {pageUntranslated && <p class="wrap untranslated-page" role="note">{ui.untranslatedPage}</p>}
       <slot />
     </main>
     <Footer />

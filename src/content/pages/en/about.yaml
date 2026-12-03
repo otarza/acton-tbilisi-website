@@ -1,0 +1,76 @@
+# ABOUT PAGE COPY (English). Translation of pages/ka/about.yaml: texts only (see docs/I18N.md).
+# The founders list stays in the Georgian file; `founders.glossary` translates names and roles.
+seo:
+  title: "About us · Acton Academy Saburtalo"
+  description: "Who we are: the school's founders, parents and administration, and the school's story."
+
+hero:
+  label: "About us"
+  title: "A school"
+  accent: "created by parents"
+  after: "for their own children"
+  lead: "In 2025, parents and like-minded people created a school in Tbilisi where a question matters more than an answer learned by heart."
+  stats:
+    - big: "30"
+      text: "founders, 13 of them parents at the school"
+    - big: "300+"
+      text: "schools in the international Acton network"
+    - big: "4 studios"
+      text: "from age 5 to 15+, continuous learning"
+  intro: "We created the school first of all for our own children: an environment where learners are treated with respect, choices have consequences, and independence comes through experience. Looking for such an environment led us to the international Acton Academy model."
+  links:
+    - label: "Why we started the school →"
+    - label: "The story of Acton Academy: from 2009 to today →"
+    - label: "A day at school (08:45–15:30) →"
+  photo:
+    caption: "Our school building in Saburtalo."
+
+story:
+  label: "Our story"
+  title: "How it began"
+  items:
+    - title: "First encounter"
+      text: "We first heard about Acton Academy in Georgia; Kakha Bendukidze, the greatest reformer of our recent history, supported the idea of creating a school like this. At the time we were not ready, and we founded a traditional school instead: the Newton Free School."
+    - title: "The decision"
+      text: "After our experience running a traditional school, we decided not to follow the familiar path again and started working with Acton Academy."
+    - title: "Founding the school and joining the network"
+      text: "Founders who believed in the idea, parents among them, opened a school in Tbilisi that became a member of the global Acton community."
+    - title: "State recognition"
+      text: "The Ministry of Education recognised that the Acton Academy programme meets the national learning goals, and the school became a full member of the Georgian education system."
+
+team:
+  label: "Team"
+  title: "The people you entrust your child to"
+  bioNote: "Sample text · each person will confirm their final bio"
+  groups:
+    guide:
+      label: "Guides"
+      intro: "In our school there are guides instead of teachers. A guide's job is to make learning feel like a game, to help learners find answers themselves through Socratic questions, and gradually to hand their own responsibilities over to the learners."
+    admin:
+      label: "Administration"
+
+founders:
+  label: "Founders"
+  title: "The school's founders"
+  intro: "Almost half of the founders are parents at our school."
+  parentLabel: "Parent"
+  memoryLabel: "In loving memory"
+  # Georgian text → English, for the names and roles in pages/ka/about.yaml → founders.people.
+  # Names that are not listed are transliterated automatically (e.g. "Avtandil Shavishvili").
+  glossary:
+    "ბიზნესმენი": "Businessman"
+    "ბიზნესმენი, პოლიტიკოსი": "Businessman, politician"
+    "ბიზნესმენი, მეღვინე": "Businessman, winemaker"
+    "პროდიუსერი": "Producer"
+    "IT სპეციალისტი": "IT specialist"
+    "HR მენეჯერი": "HR manager"
+    "მასწავლებელი": "Teacher"
+    "არქიტექტორი": "Architect"
+    "ექიმი": "Doctor"
+    "ფინანსისტი": "Finance professional"
+    "პოლიტიკოსი": "Politician"
+
+cta:
+  title: "Meet the team in person"
+  accent: "About an hour, no obligation."
+  button: "Contact us"

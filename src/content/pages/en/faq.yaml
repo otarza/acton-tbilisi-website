@@ -1,0 +1,22 @@
+# FAQ PAGE COPY (English). Translation of pages/ka/faq.yaml. The questions themselves: src/content/faq/en/.
+seo:
+  title: "Frequently asked questions · Acton Academy Saburtalo"
+  description: "Frequently asked questions: status and certificate, learning, upbringing, assessment, the daily routine, admissions and fees."
+
+hero:
+  label: "Questions"
+  title: "Frequently asked questions"
+  lead: "Can't find the answer? Ask the assistant or write to us."
+
+categories:
+  status: "Status and certificate"
+  learning: "How we learn"
+  progress: "Upbringing, assessment and safety"
+  daily: "Daily routine and everyday life"
+  enrollment: "Admissions and fees"
+  clubs: "Clubs"
+
+cta:
+  title: "Still have questions?"
+  text: "At the meeting we will talk about your child, explain how we work and answer every question you still have. The meeting with the founders takes about an hour and doesn't commit you to anything."
+  button: "Contact us"

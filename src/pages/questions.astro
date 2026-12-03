@@ -8,12 +8,14 @@ import PageHero from '@/components/shared/PageHero.astro';
 import CtaBand from '@/components/shared/CtaBand.astro';
 import { getLocalized, getPage } from '@/lib/content';
 import { QUESTION_TOPICS } from '@/content.config';
-import { formatDateKa } from '@/lib/georgian';
+import { formatDate } from '@/i18n/format';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 
-const p = await getPage('questionsPage');
-const ui = t();
-const questions = (await getLocalized('questions')).sort((a, b) => b.data.number - a.data.number);
+const p = await getPage('questionsPage', lang);
+const ui = t(lang);
+const questions = (await getLocalized('questions', lang)).sort((a, b) => b.data.number - a.data.number);
 const [current, ...archive] = questions;
 const topicTag = { fairness: 'tag--red', science: 'tag--teal', money: 'tag--gold', people: 'tag--blue' } as const;
 const n = String(archive.length);
@@ -46,7 +48,7 @@ const n = String(archive.length);
               <span class="display week__q">{w.data.question}</span>
               <span class="small accent week__more">{ui.archive.seeConclusion}</span>
             </summary>
-            {w.data.conclusion && <div class="week__c"><b class="xs accent">{ui.archive.conclusion}</b><p>„{w.data.conclusion}“</p><span class="xs muted">{w.data.studios} · {formatDateKa(w.data.week)}</span></div>}
+            {w.data.conclusion && <div class="week__c"><b class="xs accent">{ui.archive.conclusion}</b><p>„{w.data.conclusion}“</p><span class="xs muted">{w.data.studios} · {formatDate(w.data.week, lang)}</span></div>}
           </details>
         ))}
       </div>

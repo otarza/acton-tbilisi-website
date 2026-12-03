@@ -1,14 +1,17 @@
 ---
 /** Parent quotes: src/content/testimonials/<lang>/*.md (body = quote).
  *  Only quotes with `approved: true` (the parent approved the exact wording) are shown; with none, the section is hidden. */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { t } from '@/i18n/ui';
-const { testimonials: h } = await getPage('homePage');
-const items = (await getLocalized('testimonials')).filter((x) => x.data.approved).sort((a, b) => a.data.order - b.data.order);
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { testimonials: h } = await getPage('homePage', lang);
+const items = (await getLocalized('testimonials', lang)).filter((x) => x.data.approved).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(items.map(async (x) => ({ ...x, Content: (await render(x)).Content })));
-const ui = t();
+const ui = t(lang);
 const { num = '07' } = Astro.props as { num?: string };
 ---
 {items.length > 0 && (
@@ -26,7 +29,7 @@ const { num = '07' } = Astro.props as { num?: string };
       {rendered.map((x, i) => (
         <blockquote class="quote pop" hidden={i !== 0} data-quote={i} data-placeholder={x.data.placeholder || undefined}>
           <span class="display quote__mark" aria-hidden="true">„</span>
-          <div class="display quote__text"><x.Content /></div>
+          <Untranslated entry={x} inline /><div class="display quote__text"><x.Content /></div>
           <footer class="quote__by"><span class="av">{x.data.name.charAt(0)}</span><span><b>{x.data.name}</b><br />{x.data.role}</span></footer>
         </blockquote>
       ))}

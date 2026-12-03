@@ -1,19 +1,22 @@
 ---
 /** "How old is your child?" → shows the matching studio. Studios: src/content/studios/<lang>/*.md */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import PhotoCarousel from '@/components/ui/PhotoCarousel.astro';
 import { t } from '@/i18n/ui';
-const { studios: h } = await getPage('homePage');
-const studios = (await getLocalized('studios')).sort((a, b) => a.data.order - b.data.order);
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { studios: h } = await getPage('homePage', lang);
+const studios = (await getLocalized('studios', lang)).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(studios.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
 const minAge = Math.min(...studios.map((s) => s.data.ageMin));
 const maxAge = Math.max(...studios.map((s) => s.data.ageMax));
 const ages = Array.from({ length: maxAge - minAge + 1 }, (_, i) => minAge + i);
 const DEFAULT = 9;
 const openTop = studios.some((s) => s.data.openEnded && s.data.ageMax === maxAge);
-const ui = t();
+const ui = t(lang);
 const { num = '02' } = Astro.props as { num?: string };
 ---
 <section id="studios" class="bg-sky sec">
@@ -28,12 +31,12 @@ const { num = '02' } = Astro.props as { num?: string };
         <article class="card studio pop" data-min={s.data.ageMin} data-max={s.data.ageMax} hidden={!on} data-placeholder={s.data.placeholder || undefined}>
           <div class="studio__img"><PhotoCarousel photos={s.data.photos} label={s.data.name} /></div>
           <div class="studio__body stack" style="--stack-gap: 12px">
-            <span class={`tag tag--${s.data.color}`}>{s.data.openEnded ? `${s.data.ageMin}+` : `${s.data.ageMin}–${s.data.ageMax}`} წელი</span>
+            <span class={`tag tag--${s.data.color}`}>{s.data.openEnded ? `${s.data.ageMin}+` : `${s.data.ageMin}–${s.data.ageMax}`} {ui.years}</span>
             <h3 class="display studio__name">{s.data.name}</h3>
             <ul class="grid-auto studio__points" style="--min: 160px; --grid-gap: 10px">
               {s.data.points.map((p) => <li>{p}</li>)}
             </ul>
-            {s.body?.trim() && <div class="studio__text"><s.Content /></div>}
+            {s.body?.trim() && <div class="studio__text"><Untranslated entry={s} inline /><s.Content /></div>}
           </div>
         </article>
       );

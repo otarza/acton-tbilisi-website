@@ -1,21 +1,24 @@
 ---
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
 import Button from '@/components/ui/Button.astro';
 import Assistant from '@/components/shared/Assistant.astro';
 import { t } from '@/i18n/ui';
-const { faqPreview } = await getPage('homePage');
-const all = await getLocalized('faq');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { faqPreview } = await getPage('homePage', lang);
+const all = await getLocalized('faq', lang);
 const shownEntries = all.filter((f) => f.data.showOnHome).sort((a, b) => a.data.order - b.data.order);
 const shown = await Promise.all(shownEntries.map(async (f) => ({ ...f, Content: (await render(f)).Content })));
-const ui = t();
+const ui = t(lang);
 ---
 <section class="wrap faqp">
   <div style="flex: 1 1 520px">
     <SectionLabel num="?" text={faqPreview.label} />
     <div class="acc acc--smooth" style="margin-top: 16px" data-home-faq>
-      {shown.map((f) => <details name="home-faq" data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div class="acc__body"><div class="faqp__a"><f.Content /></div></div></details>)}
+      {shown.map((f) => <details name="home-faq" data-placeholder={f.data.placeholder || undefined}><summary>{f.data.question}</summary><div class="acc__body"><div class="faqp__a"><Untranslated entry={f} /><f.Content /></div></div></details>)}
     </div>
     <Button href="/faq" variant="soft" class="faqp__all">{ui.faq.allQuestions(all.length)}</Button>
   </div>

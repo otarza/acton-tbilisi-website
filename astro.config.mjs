@@ -9,11 +9,18 @@ export default defineConfig({
   site: SITE,
   output: 'static', // plain HTML files; the only server code lives in /functions (Cloudflare Pages Functions)
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !page.includes('/design-system') })],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/design-system'),
+      // Each URL lists its other-language twin (hreflang), like the <link rel="alternate"> tags in BaseLayout.
+      i18n: { defaultLocale: 'ka', locales: { ka: 'ka', en: 'en' } },
+    }),
+  ],
   i18n: {
-    // Georgian only for now. To add English: add 'en' here, create src/content/**/en/ folders
-    // and src/i18n/en.ts, then add pages under src/pages/en/. See docs/I18N.md.
-    locales: ['ka'],
+    // Georgian is the default and source language, at the plain URLs (/about). English is under /en (/en/about).
+    // English pages are thin twins in src/pages/en/; English text lives in src/content/**/en/ and src/i18n/en.ts.
+    // See docs/I18N.md.
+    locales: ['ka', 'en'],
     defaultLocale: 'ka',
     routing: { prefixDefaultLocale: false },
   },

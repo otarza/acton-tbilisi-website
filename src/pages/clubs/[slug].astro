@@ -4,6 +4,7 @@
  * Club switcher, hero (photo or coloured icon tile), activities, a typical session, takeaways, guide,
  * sticky facts card with the price, related clubs. Shared facts + copy: src/content/pages/ka/clubs.yaml.
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
@@ -11,19 +12,19 @@ import Photo from '@/components/ui/Photo.astro';
 import Button from '@/components/ui/Button.astro';
 import ClubIcon from '@/components/clubs/ClubIcon.astro';
 import { getPage } from '@/lib/content';
-import { getClubs, clubSlug, clubUrl, clubVars, relatedClubs, type Club } from '@/lib/clubs';
+import { clubPaths, clubSlug, clubUrl, clubVars, relatedClubs, type Club } from '@/lib/clubs';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
 
-export async function getStaticPaths() {
-  const all = await getClubs();
-  return all.map((club) => ({ params: { slug: clubSlug(club) }, props: { club, all } }));
-}
+// English twin: src/pages/en/clubs/[slug].astro (same page, clubPaths('en')).
+export const getStaticPaths = () => clubPaths('ka');
+const lang = langOf(Astro);
 interface Props { club: Club; all: Club[] }
 const { club, all } = Astro.props;
 const c = club.data;
-const p = await getPage('clubsPage');
+const p = await getPage('clubsPage', lang);
 const k = p.club;
-const ui = t().clubs;
+const ui = t(lang).clubs;
 const { Content } = await render(club);
 const signUp = `/clubs?club=${clubSlug(club)}#join`;
 const dayLine = c.status === 'forming' ? `${p.list.forming} · ${p.list.formingNote}` : c.days.map((i) => p.days[i].full).join(', ');
@@ -31,7 +32,7 @@ const timeLine = p.facts.timeNote ? `${p.facts.time} (${p.facts.timeNote})` : p.
 const pad = (n: number) => String(n).padStart(2, '0');
 const related = relatedClubs(club, all);
 ---
-<BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.ages} წელი, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
+<BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.ages} ${t(lang).years}, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
   <Fragment slot="hero">
     <div class="wrap">
       <nav class="csw" aria-label={k.switcher}>
@@ -49,7 +50,7 @@ const related = relatedClubs(club, all);
         <h1 class="display chero__h1">{c.name}</h1>
         <div class="stack" style="--stack-gap: 18px">
           <p class="chero__tag" data-placeholder={c.draftDetails || c.placeholder || undefined}><span>{c.tagline}</span></p>
-          <div class="lead chero__desc" data-placeholder={c.placeholder || undefined}><Content /></div>
+          <div class="lead chero__desc" data-placeholder={c.placeholder || undefined}><Untranslated entry={club} /><Content /></div>
         </div>
         <div class="row" style="--row-gap: 12px; padding-top: 6px"><Button href={signUp}>{k.signUp}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
       </div>
@@ -100,7 +101,7 @@ const related = relatedClubs(club, all);
       <div class="cfacts">
         <b class="display h3 cfacts__title">{k.factsTitle}</b>
         <dl>
-          <div><dt>{k.factLabels.ages}</dt><dd>{c.ages} წელი</dd></div>
+          <div><dt>{k.factLabels.ages}</dt><dd>{c.ages} {t(lang).years}</dd></div>
           <div><dt>{k.factLabels.frequency}</dt><dd>{p.facts.frequency}</dd></div>
           <div><dt>{k.factLabels.time}</dt><dd>{timeLine}</dd></div>
           <div><dt>{k.factLabels.days}</dt><dd>{dayLine}</dd></div>

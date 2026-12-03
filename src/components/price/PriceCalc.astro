@@ -2,7 +2,9 @@
 /** Per-school-day price calculator ("შეადარეთ ერთი დღის ფასით"). Data: pages/<lang>/price.yaml → calc.
  *  Our per-day figure is computed (yearly fee ÷ school days); ticked add-ons are added to OUR yearly cost. */
 import { getPage } from '@/lib/content';
-const { calc: c } = await getPage('pricePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { calc: c } = await getPage('pricePage', lang);
 const ourPerDay = Math.round(c.ourYear / c.ourDays);
 const uid = 'price-calc';
 ---

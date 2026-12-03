@@ -6,8 +6,10 @@
  */
 import { getLocalized } from '@/lib/content';
 import { t } from '@/i18n/ui';
-const ui = t();
-const all = (await getLocalized('questions')).sort((a, b) => b.data.number - a.data.number);
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const ui = t(lang);
+const all = (await getLocalized('questions', lang)).sort((a, b) => b.data.number - a.data.number);
 const q = all[0];
 const prevCount = all.length - 1;
 const d = q?.data;

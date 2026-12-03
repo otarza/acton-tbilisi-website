@@ -1,7 +1,7 @@
 # AGENTS.md — instructions for AI coding agents
 
 This is the website of **Acton Academy Tbilisi (Saburtalo)**, a learner-driven school for children aged 5–14.
-The site is in **Georgian only** (structure is ready for more languages). It is built with **Astro** (static HTML),
+The site is in **Georgian** (the source, at `/`) and **English** (a translation, at `/en/`, see docs/I18N.md). It is built with **Astro** (static HTML),
 content lives in **Markdown/YAML files**, it is hosted on **Cloudflare Pages**, and forms are saved in **Cloudflare D1**
 and copied to a **Google Sheet** for staff (docs/BACKEND.md).
 
@@ -50,7 +50,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
 ## Golden rules
 
 1. **Content goes in `src/content/`, never hard-coded in components.** If text is visible on the site, it should be
-   in a `.md` or `.yaml` file. Interface words (button labels, aria text) live in `src/i18n/ui.ts`.
+   in a `.md` or `.yaml` file. Interface words (button labels, aria text) live in `src/i18n/ui.ts` (English: `src/i18n/en.ts`).
 2. **Never invent facts about the school.** Prices, dates, accreditation, names, quotes, safety claims: only write
    what the person gave you. If you must leave a gap, set `placeholder: true` on that block and say so.
 3. **Children's privacy.** Every photo must be listed in `src/content/photos.yaml` with alt text and a `consent`
@@ -65,6 +65,11 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
 6. **Use design tokens** from `src/styles/tokens.css`. No new hex colours, fonts or font sizes in components.
 7. **Always quote text in YAML** (`title: "…"`). Georgian sentences contain `:` and `,` which break unquoted YAML.
 8. **Run the checks before you finish** (see below). Don't commit if they fail.
+9. **Two languages, Georgian first.** Facts (prices, dates, photos, links, days) live only in the Georgian file;
+   English files in `en/` folders hold only translated texts (docs/I18N.md). When you add or change Georgian text,
+   offer to update the English file in the same proposal (natural English, names kept as names); if the person
+   says no, that's fine: the English page keeps the old text or shows the Georgian with a "not translated" note.
+   `npm run translations` lists what is missing or behind. Never block a Georgian change on a translation.
 
 ## Commands
 
@@ -77,6 +82,7 @@ to **website builder** mode: **[docs/assistant/BUILDER.md](docs/assistant/BUILDE
 | `npm run build` | Production build into `dist/` |
 | `npm run check` | Type check (`astro check`) + content checks. **Must pass.** |
 | `npm run placeholders` | List every file that still has invented/unconfirmed content |
+| `npm run translations` | What is not translated into English yet, or changed in Georgian after its translation |
 | `npm run new:article -- slug "სათაური" author` | New article (draft); author = file name in `src/content/team/ka/` |
 | `npm run new:question -- "კითხვა?"` | New question of the week (auto-numbered) |
 | `npm run new:faq -- slug "კითხვა?" category` | New FAQ entry |
@@ -113,7 +119,9 @@ src/lib/articles.ts          article helpers: reading time, author lookup, relat
 src/lib/accordion.ts         animated FAQ accordion, one question open at a time (/faq and the homepage)
 src/lib/clubs.ts             club helpers: sorted list, URLs, colour vars, related clubs
 src/styles/tokens.css        design tokens (colours, type, spacing)
-src/i18n/ui.ts               interface strings
+src/i18n/ui.ts, en.ts        interface strings (Georgian, English); routing.ts = /en links, langOf(Astro)
+src/pages/en/                English twins of every page (render the Georgian page component with English content)
+src/content/**/en/           English translations (texts only), settings/en.yaml, photos/en.yaml (alt texts)
 functions/api/               Cloudflare Pages Functions: lead, vote, votes, subscribe/confirm/unsubscribe (newsletter), feedback
 functions/_lib/              shared: store.ts (D1 + Sheet copy), notify.ts (Telegram), turnstile.ts, sheets.ts
 migrations/                  D1 database tables (apply: npm run db:migrate)
@@ -148,6 +156,9 @@ docs/                        assistant/PLAYBOOK, SETUP.ka, PARTNER-ACCESS, CONTE
   (extend the schema in `src/content.config.ts`), add it to the list in `src/pages/index.astro`, document it.
 - **Add a new page** → `src/pages/<slug>.astro` using `BaseLayout` + `PageHero`; put its copy in
   `src/content/pages/ka/<slug>.yaml` with a new collection in `content.config.ts`; add it to `nav` in settings.
+  Add its English twin `src/pages/en/<slug>.astro` (copy an existing one) and `pages/en/<slug>.yaml` (docs/I18N.md).
+- **Translate into English / update a translation** → same file name in the `en/` folder next to the Georgian file,
+  only the text fields, lists with the same number of items (docs/I18N.md). Check `/en/...` and `npm run translations`.
 - **Change styling** → tokens first (`tokens.css`), then the component's `<style>`. Check `/design-system`.
 
 ## Conventions

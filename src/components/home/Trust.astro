@@ -1,7 +1,9 @@
 ---
 import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-const { trust } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { trust } = await getPage('homePage', lang);
 const { num = '09' } = Astro.props as { num?: string };
 ---
 <section class="bg-sky sec">

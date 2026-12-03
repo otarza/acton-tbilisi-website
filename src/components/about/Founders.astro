@@ -3,13 +3,20 @@
  * FOUNDERS block on the About page. People only, no shares.
  * List: pages/<lang>/about.yaml → founders.people (shown in Georgian alphabetical order).
  * A founder's photo: add it to photos.yaml, then `photo: <id>` on that person; until then the initial is shown.
+ * English: the list itself is only in Georgian. Names and roles are translated through `founders.glossary` in
+ * pages/en/about.yaml (Georgian text → English); a name missing there is transliterated, a role missing there stays Georgian.
  */
+import { transliterate } from '@/i18n/transliterate';
 import { getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
-const { founders: f } = await getPage('aboutPage');
-const collator = new Intl.Collator('ka');
-const people = [...f.people].sort((a, b) => collator.compare(a.name, b.name));
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { founders: f } = await getPage('aboutPage', lang);
+const g = f.glossary;
+const people = f.people
+  .map((p) => (lang === 'ka' ? p : { ...p, name: g[p.name] ?? transliterate(p.name), role: p.role && (g[p.role] ?? p.role) }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
 const parents = people.filter((p) => p.isParent).length;
 const intro = f.intro.replace('{n}', String(people.length)).replace('{p}', String(parents));
 const colors = ['var(--tag-blue-bg)', 'var(--tag-teal-bg)', 'var(--tag-gold-bg)', 'var(--tag-green-bg)', 'var(--tag-red-bg)'];

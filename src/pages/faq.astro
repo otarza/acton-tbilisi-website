@@ -3,6 +3,7 @@
  * FAQ PAGE (ხშირად დასმული კითხვები).
  * Questions: src/content/faq/ka/*.md   ·   Copy: pages/ka/faq.yaml   ·   Weekly-question archive: /questions
  */
+import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
@@ -11,10 +12,12 @@ import Assistant from '@/components/shared/Assistant.astro';
 import { getLocalized, getPage, slugOf } from '@/lib/content';
 import { FAQ_CATEGORIES } from '@/content.config';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 
-const p = await getPage('faqPage');
-const ui = t();
-const faqEntries = (await getLocalized('faq')).sort((a, b) => FAQ_CATEGORIES.indexOf(a.data.category) - FAQ_CATEGORIES.indexOf(b.data.category) || a.data.order - b.data.order);
+const p = await getPage('faqPage', lang);
+const ui = t(lang);
+const faqEntries = (await getLocalized('faq', lang)).sort((a, b) => FAQ_CATEGORIES.indexOf(a.data.category) - FAQ_CATEGORIES.indexOf(b.data.category) || a.data.order - b.data.order);
 const faqs = await Promise.all(faqEntries.map(async (f) => ({ ...f, slug: slugOf(f.id), Content: (await render(f)).Content })));
 const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c));
 ---
@@ -34,7 +37,7 @@ const cats = FAQ_CATEGORIES.filter((c) => faqs.some((f) => f.data.category === c
       {faqs.map((f) => (
         <details name="faq" id={f.slug} data-category={f.data.category} data-placeholder={f.data.placeholder || undefined}>
           <summary><span><span class="ftag">{p.categories[f.data.category]}</span><br />{f.data.question}</span></summary>
-          <div class="acc__body"><div class="faq__a"><f.Content /></div></div>
+          <div class="acc__body"><div class="faq__a"><Untranslated entry={f} /><f.Content /></div></div>
         </details>
       ))}
     </div>

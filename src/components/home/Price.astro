@@ -2,7 +2,9 @@
 /** Short price block on the homepage; the full page is /price (pages/<lang>/price.yaml).
  *  Text: pages/ka/home.yaml → price. Keeps id="price" so old /#price links still land here. */
 import { getPage } from '@/lib/content';
-const { price: p } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { price: p } = await getPage('homePage', lang);
 ---
 <section id="price" class="wrap sec">
   <div class="stack hp" style="--stack-gap: 16px">

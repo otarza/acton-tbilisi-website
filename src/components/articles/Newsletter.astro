@@ -5,9 +5,11 @@
  */
 import { t } from '@/i18n/ui';
 import Turnstile from '@/components/shared/Turnstile.astro';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { title: string; accent: string; text: string; success: string; placeholder?: boolean }
 const { title, accent, text, success, placeholder } = Astro.props;
-const ui = t().articles;
+const ui = t(lang).articles;
 ---
 <section class="wrap nl-wrap" data-placeholder={placeholder || undefined}>
   <div class="nl bg-navy qmark-band">
@@ -43,7 +45,7 @@ const ui = t().articles;
       try {
         const token = await ((window as any).actonTurnstileToken?.(form) ?? Promise.resolve(''));
         const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, email, elapsedMs: Date.now() - started, page: location.pathname }) });
+          body: JSON.stringify({ ...data, 'cf-turnstile-response': token, email, elapsedMs: Date.now() - started, page: location.pathname, lang: document.documentElement.lang }) });
         if (!res.ok) throw new Error();
         form.innerHTML = `<p class="nl__ok"></p>`; form.querySelector('.nl__ok')!.textContent = form.dataset.success!;
       } catch {

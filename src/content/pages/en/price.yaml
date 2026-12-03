@@ -1,0 +1,71 @@
+# ADMISSIONS & FEES PAGE (English). Translation of pages/ka/price.yaml: texts only.
+# The calculator's numbers (ourYear, ourDays, otherDaysDefault, addon amounts) always come from the Georgian file.
+seo:
+  title: "Admissions and fees — Acton Academy Saburtalo"
+  description: "Fees of 1,000 ₾ a month (12 months, including summer), a cost-per-day calculator, optional services, payment terms and the 4 steps to admission."
+hero:
+  label: "Admissions and fees"
+  title: "One number. The real cost"
+  lead: "The school runs all year round, so the fee is counted over 12 months, including summer. Before you decide, your child gets a trial period of up to 2 weeks."
+fee:
+  amount: "1,000 ₾"
+  period: "/ month"
+  year: "12,000 ₾ a year (12 months, including summer)"
+  day: "≈ 50 ₾ per school day (≈ 238–240 school days a year)"
+  includes:
+    - "Core day: 09:00–15:30 (6.5 hours)"
+    - "Year-round schedule: a two-week break at Christmas/New Year and at Easter; 26 May and 4 July are days off"
+    - "The core fee covers tuition only"
+  link:
+    label: "See the daily schedule →"
+calc:
+  title: "Compare by the cost of one day"
+  intro: "Schools teach a different number of days, so the monthly fee is no good for comparison. The fair measure is the yearly fee divided by the number of school days."
+  otherFee: "The other school's yearly fee (₾)"
+  otherDays: "School days a year"
+  otherDaysHint: "Georgian schools have at most 180 school days a year: from 15 September to 15 June, minus holidays and days off."
+  addonsTitle: "The other school's fee includes:"
+  addons:
+    - label: "Meals (optional with us, 200 ₾ a month)"
+    - label: "Transport (as needed with us, 210 ₾ a month)"
+  resultOther: "Other school"
+  resultOurs: "Acton Academy"
+  moreDays: "With us, a learner studies ≈ {n} more days a year."
+  empty: "Enter the yearly fee to see the cost of one day."
+  note: "Tick what the other school's fee includes, such as meals or transport: to keep the comparison fair, we add their cost to our price."
+extras:
+  title: "Optional services"
+  items:
+    - title: "Clubs (16:00–18:00)"
+      text: "150 ₾ / month (one club, 2 sessions a week) · 300 ₾ / month (two clubs), optional. The price is the same for every learner, from our school or from other schools."
+    - title: "Meals (lunchbox)"
+      text: "200 ₾ / month, optional; most learners bring food from home."
+    - title: "Transport"
+      text: "210 ₾ / month, provided by a separate company (Temka, Didi Dighomi, Dighomi, Saburtalo; other districts depend on there being enough interest)."
+    - title: "Sibling discount"
+      text: "−15% for the second and each further child from the same family (applies to tuition, not to clubs)."
+terms:
+  title: "Payment, the trial period and leaving"
+  items:
+    - title: "Trial period"
+      text: "Up to 2 weeks. If your child doesn't stay, this period is free. If they stay, the fee counts from their first day at school."
+    - title: "Payment schedule"
+      text: "There is no deposit to reserve a place and no other compulsory fee. The standard schedule is two payments a year (by 15 December and by 15 May), but an individual schedule is possible by agreement."
+    - title: "Leaving the school"
+      text: "You can end the agreement at any time without giving a reason. The fee is counted up to and including the end date confirmed in writing, and any prepaid balance is refunded proportionally within 10 working days."
+steps:
+  title: "4 steps to admission"
+  intro: "Admission is open all year round:"
+  items:
+    - title: "Call us or sign up on the website"
+      text: "We will get in touch"
+    - title: "Meet the founders"
+      text: "About 1 hour, no obligation (we don't hold visits during school hours)"
+    - title: "Trial period"
+      text: "Up to 2 weeks"
+    - title: "Enrolment"
+      text: "After signing the agreement"
+cta:
+  title: "Request a meeting"
+  text: "At the meeting we will talk about your child, share the terms and answer all your questions. The meeting with the founders takes about an hour and doesn't commit you to anything."
+  button: "Contact us"

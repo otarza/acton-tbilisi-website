@@ -10,8 +10,10 @@ import EditorialBody from '@/components/editorial/EditorialBody.astro';
 import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import { render } from 'astro:content';
 import { getEditorial } from '@/lib/content';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 
-const entry = await getEditorial('philosophy');
+const entry = await getEditorial('philosophy', lang);
 const p = entry.data;
 const { Content } = await render(entry);
 ---

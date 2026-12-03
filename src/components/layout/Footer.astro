@@ -1,8 +1,10 @@
 ---
 import { getSettings } from '@/lib/content';
 import { t } from '@/i18n/ui';
-const s = await getSettings();
-const ui = t();
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const s = await getSettings(lang);
+const ui = t(lang);
 ---
 <footer class="ftr bg-navy">
   <div class="wrap ftr__inner">

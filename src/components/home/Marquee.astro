@@ -1,7 +1,9 @@
 ---
 import { getPage } from '@/lib/content';
 import { toMtavruli } from '@/lib/georgian';
-const { marquee } = await getPage('homePage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const { marquee } = await getPage('homePage', lang);
 const items = marquee.items.map(toMtavruli);
 ---
 <div class="mq" aria-label={marquee.items.join(', ')} role="img">

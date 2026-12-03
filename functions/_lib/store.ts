@@ -27,6 +27,8 @@ export interface Submission {
   school: 'ours' | 'other' | null;
   source: string | null;
   page: string | null;
+  /** Page language: 'ka' or 'en' (null for rows from before the English site). */
+  lang: 'ka' | 'en' | null;
   consent_version: string;
   consented_at: string;
   sheet_synced_at: string | null;
@@ -38,7 +40,7 @@ export interface Submission {
   purge_after: string;
 }
 
-export type NewSubmission = Pick<Submission, 'kind' | 'parent_name' | 'phone' | 'child_age' | 'preferred_time' | 'clubs' | 'school' | 'source' | 'page'>;
+export type NewSubmission = Pick<Submission, 'kind' | 'parent_name' | 'phone' | 'child_age' | 'preferred_time' | 'clubs' | 'school' | 'source' | 'page' | 'lang'>;
 
 export async function insertSubmission(env: Env, s: NewSubmission): Promise<Submission> {
   const received = nowIso();
@@ -56,11 +58,17 @@ export async function insertSubmission(env: Env, s: NewSubmission): Promise<Subm
     last_error: null,
     purge_after: addMonths(received, RETENTION_MONTHS),
   };
-  await env.DB!.prepare(
-    `INSERT INTO submissions (id, kind, received_at, parent_name, phone, child_age, preferred_time, clubs, school, source, page,
-       consent_version, consented_at, purge_after) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).bind(row.id, row.kind, row.received_at, row.parent_name, row.phone, row.child_age, row.preferred_time, row.clubs, row.school,
-    row.source, row.page, row.consent_version, row.consented_at, row.purge_after).run();
+  const values = [row.id, row.kind, row.received_at, row.parent_name, row.phone, row.child_age, row.preferred_time, row.clubs, row.school,
+    row.source, row.page, row.consent_version, row.consented_at, row.purge_after];
+  const columns = 'id, kind, received_at, parent_name, phone, child_age, preferred_time, clubs, school, source, page, consent_version, consented_at, purge_after';
+  try {
+    await env.DB!.prepare(`INSERT INTO submissions (${columns}, lang) VALUES (${values.map(() => '?').join(', ')}, ?)`).bind(...values, row.lang).run();
+  } catch (err) {
+    // Database without the `lang` column yet (migrations/0004 not applied): save the request anyway.
+    if (!/no column named lang|no such column: lang/i.test(String(err))) throw err;
+    console.warn('[store] submissions.lang missing: run npm run db:migrate');
+    await env.DB!.prepare(`INSERT INTO submissions (${columns}) VALUES (${values.map(() => '?').join(', ')})`).bind(...values).run();
+  }
   return row;
 }
 
@@ -68,7 +76,7 @@ const clubList = (s: Submission): string[] => { try { return JSON.parse(s.clubs 
 
 /** The row the Apps Script writes into the "Leads" or "Club signups" tab. */
 function sheetPayload(s: Submission): Record<string, unknown> {
-  const base = { id: s.id, received: s.received_at, name: safeCell(s.parent_name), phone: safeCell(s.phone), childAge: s.child_age ?? '', page: s.page ?? '' };
+  const base = { id: s.id, received: s.received_at, name: safeCell(s.parent_name), phone: safeCell(s.phone), childAge: s.child_age ?? '', page: s.page ?? '', lang: s.lang ?? 'ka' };
   if (s.kind === 'club') {
     const clubs = clubList(s);
     return { ...base, type: 'club', school: s.school ?? 'ours', clubs: safeCell(clubs.join(', ')), clubCount: clubs.length, source: s.source ?? '' };
@@ -87,6 +95,9 @@ export function telPhone(raw: string): string {
   return raw.trim().startsWith('+') ? `+${d}` : raw.trim();
 }
 
+/** Staff alerts stay in Georgian; this line says the parent used the English site (so may prefer English). */
+const ENGLISH_PAGE = '🇬🇧 შევსებულია საიტის ინგლისურ ვერსიაზე';
+
 /** Short Georgian alert: first name and a tap-to-call phone number; the rest is in the Sheet. */
 export function alertText(env: Env, s: Submission): string {
   const first = s.parent_name.split(/\s+/)[0];
@@ -99,6 +110,7 @@ export function alertText(env: Env, s: Submission): string {
   } else if (s.preferred_time) {
     lines.push(`სასურველი დრო: ${s.preferred_time}`);
   }
+  if (s.lang === 'en') lines.push(ENGLISH_PAGE);
   lines.push(`ID: ${s.id}`);
   return lines.join('\n');
 }
@@ -113,6 +125,7 @@ export function emailText(s: Submission): { subject: string; body: string } {
   } else {
     lines.push(`სასურველი დრო: ${s.preferred_time || '—'}`);
   }
+  if (s.lang === 'en') lines.push(ENGLISH_PAGE);
   lines.push(`ფორმა: ${s.source ?? '—'} (${s.page ?? ''})`, `მიღებულია: ${s.received_at.slice(0, 16).replace('T', ' ')} UTC`, `ID: ${s.id}`);
   // The Apps Script adds the Sheet's link.
   return { subject, body: lines.join('\n') };

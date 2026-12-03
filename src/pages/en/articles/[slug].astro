@@ -1,0 +1,7 @@
+---
+// English version of /articles/<slug>. The page is src/pages/articles/[slug].astro; English articles: src/content/articles/en/.
+import Page from '../../articles/[slug].astro';
+import { articlePaths } from '@/lib/articles';
+export const getStaticPaths = () => articlePaths('en');
+---
+<Page {...(Astro.props as any)} />

@@ -44,7 +44,12 @@ Plan and research: https://claude.ai/artifact/QBc2EEWcYbUmqVMgUaZWfS (private, a
   (5–17), our school / other school. **No child name.** Consent checkbox required.
 - Both store the consent version and time (`consent_texts` table has the exact wording). **If you change the
   consent sentence in `src/i18n/ui.ts`, add a new version** in a new migration and update `CONSENT` in
-  `functions/_lib/store.ts`.
+  `functions/_lib/store.ts`. The English sentence (`src/i18n/en.ts`) is a translation of the same version
+  (`consent_texts.text_en`): change both languages together.
+- **Language:** every request and subscriber records the page language (`lang`: `ka` / `en`, migration
+  `0004_language.sql`). Staff alerts stay in Georgian and add "🇬🇧 შევსებულია საიტის ინგლისურ ვერსიაზე" for
+  English pages; the Sheet gets a "Language" column (Apps Script version with `languageName`); English
+  subscribers get the English confirmation email. Until 0004 is applied, forms still save (without `lang`).
 - **Weekly email** (`/api/subscribe`, hidden on the site until the school sends it): email only, consent checkbox,
   double opt-in. Every weekly email must include the subscriber's **Unsubscribe link** (a column in the Sheet).
 - **Votes and "was this helpful"**: question/article and the answer only. Anonymous.

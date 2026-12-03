@@ -13,18 +13,20 @@ import Newsletter from '@/components/articles/Newsletter.astro';
 import { getPage } from '@/lib/content';
 import { getArticles, cardData, getTopics, authorColor, getAuthor } from '@/lib/articles';
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 
-const p = await getPage('articlesPage');
-const ui = t().articles;
-const articles = await getArticles();
-const cards = await Promise.all(articles.map((a) => cardData(a)));
-const topics = (await getTopics()).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
+const p = await getPage('articlesPage', lang);
+const ui = t(lang).articles;
+const articles = await getArticles(lang);
+const cards = await Promise.all(articles.map((a) => cardData(a, lang)));
+const topics = (await getTopics(lang)).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
 /** Few articles → a simple, calm 2-column list; filters return automatically when there are more. */
 const browse = cards.length > p.list.filtersFrom;
 const authorSlugs = [...new Set(cards.map((c) => c.authorSlug))];
 const authors = await Promise.all(authorSlugs.map(async (slug) => {
-  const a = await getAuthor(slug);
-  return { slug, name: a.data.name, short: a.data.name.split(' ')[0], color: await authorColor(slug), photo: a.data.photo, count: cards.filter((c) => c.authorSlug === slug).length };
+  const a = await getAuthor(slug, lang);
+  return { slug, name: a.data.name, short: a.data.name.split(' ')[0], color: await authorColor(slug, lang), photo: a.data.photo, count: cards.filter((c) => c.authorSlug === slug).length };
 }));
 const [newest, ...rest] = cards;
 const PAGE = 6;

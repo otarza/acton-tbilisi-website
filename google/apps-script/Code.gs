@@ -19,8 +19,11 @@
  * After changing this file: Deploy → Manage deployments → edit → Version: New version → Deploy (the URL stays the same).
  */
 
-var LEAD_HEADERS = ['Received', 'Parent name', 'Phone', 'Child age', 'Preferred time', 'Form', 'Page', 'Status', 'Notes', 'ID'];
-var CLUB_HEADERS = ['Received', 'Parent name', 'Phone', 'Child age', 'School', 'Clubs', 'Club count', 'Page', 'Status', 'Notes', 'ID'];
+var LEAD_HEADERS = ['Received', 'Parent name', 'Phone', 'Child age', 'Preferred time', 'Form', 'Page', 'Status', 'Notes', 'ID', 'Language'];
+var CLUB_HEADERS = ['Received', 'Parent name', 'Phone', 'Child age', 'School', 'Clubs', 'Club count', 'Page', 'Status', 'Notes', 'ID', 'Language'];
+
+/** Which version of the site the form was filled in on (the website sends 'ka' or 'en'). */
+function languageName(lang) { return lang === 'en' ? 'English' : 'ქართული'; }
 var SUB_HEADERS = ['Received', 'Email', 'Page', 'Status', 'Unsubscribe link'];
 
 function doPost(e) {
@@ -54,7 +57,7 @@ function addLead(d) {
   if (dup) return { ok: true, duplicate: true, url: rowUrl(sh, dup) };
   appendByHeader(sh, {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
-    'Preferred time': d.preferredTime, 'Form': d.source, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
+    'Preferred time': d.preferredTime, 'Form': d.source, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || '', 'Language': languageName(d.lang)
   });
   return { ok: true, url: rowUrl(sh, sh.getLastRow()) };
 }
@@ -66,7 +69,7 @@ function addClubSignup(d) {
   var school = d.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია';
   appendByHeader(sh, {
     'Received': d.received ? new Date(d.received) : new Date(), 'Parent name': d.name, 'Phone': d.phone, 'Child age': d.childAge,
-    'School': school, 'Clubs': d.clubs, 'Club count': d.clubCount, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || ''
+    'School': school, 'Clubs': d.clubs, 'Club count': d.clubCount, 'Page': d.page, 'Status': 'new', 'Notes': '', 'ID': d.id || '', 'Language': languageName(d.lang)
   });
   return { ok: true, url: rowUrl(sh, sh.getLastRow()) };
 }
@@ -104,6 +107,17 @@ function unsubscribe(d) {
 /** Double opt-in: the website asks us to send the confirmation link (MailApp, from the school's account). */
 function sendConfirmEmail(d) {
   if (!d.email || !d.confirmUrl) return { ok: false, error: 'invalid' };
+  if (d.lang === 'en') {
+    MailApp.sendEmail({
+      to: d.email,
+      subject: 'Confirm your subscription · Acton Academy',
+      body: 'Hello!\n\nSomeone (hopefully you) signed this address up for the Acton Academy weekly email.\n' +
+        'To confirm, open this link:\n' + d.confirmUrl + '\n\n' +
+        "If it wasn't you, just delete this email: the address will be removed automatically within 7 days.\n\nActon Academy · Saburtalo",
+      name: 'Acton Academy'
+    });
+    return { ok: true };
+  }
   MailApp.sendEmail({
     to: d.email,
     subject: 'დაადასტურეთ გამოწერა · ექტონის აკადემია',

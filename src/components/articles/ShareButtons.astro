@@ -1,9 +1,11 @@
 ---
 /** Share this page: Facebook, WhatsApp, copy link. No tracking scripts, plain links. */
 import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
 interface Props { url: string; title: string; class?: string }
 const { url, title, class: cls } = Astro.props;
-const ui = t().articles;
+const ui = t(lang).articles;
 const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
 const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
 ---

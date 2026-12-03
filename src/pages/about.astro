@@ -8,7 +8,9 @@ import TeamExplorer from '@/components/about/TeamExplorer.astro';
 import Founders from '@/components/about/Founders.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { getPage } from '@/lib/content';
-const p = await getPage('aboutPage');
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const p = await getPage('aboutPage', lang);
 const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).join(' ');
 ---
 <BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto="ant-quest" calmTop>
