@@ -16,7 +16,7 @@ instagramUrl: https://www.instagram.com/american.school.tbilisi/
 # Spam check on the forms (Cloudflare Turnstile site key, public). Empty = off. See docs/BACKEND.md.
 turnstileSiteKey: "0x4AAAAAAGdzFRYzAVN5Didb"
 # Google Analytics 4 measurement ID (public). Loaded only on actonsaburtalo.edu.ge. Empty = off. See docs/ANALYTICS.md.
-gaMeasurementId: ""   # TODO: set once the GA4 web stream exists
+gaMeasurementId: "G-M4BPR1GE1V"
 
 nextExhibition:
   date: 2026-12-12
