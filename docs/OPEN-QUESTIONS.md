@@ -33,7 +33,7 @@ Confirmed by Otar: the 10 clubs, ages 5–17, children from other schools welcom
 16:00–18:00, 150 GEL per club per month, phone 500 50 36 05.
 Still placeholder (`placeholder: true`, shown as ნიმუში on previews):
 - which weekdays each club meets (`days` in `src/content/clubs/ka/*.md`)
-- each club's tagline, description, activities and takeaways (drafted for the design)
+- each club's activities and takeaways (drafted for the design); descriptions confirmed 2026-12-03
 - the typical session timeline (`pages/ka/clubs.yaml → club.timeline`)
 - each club's guide (name + short bio)
 - group size (max children per club)

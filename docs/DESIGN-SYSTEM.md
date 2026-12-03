@@ -44,6 +44,8 @@ backgrounds `.bg-cyan .bg-sky .bg-navy` (+ `.qmark-band`, `.qmark`); type `.disp
 `.fchip` (filter chip with a count), `.seg` (segmented sort control), `.meta` (small grey date/author line);
 `.acc` accordion around `<details>` (`.acc--smooth` + `src/lib/accordion.ts` = animated, one question open at a time); `.prose` for Markdown.
 
+Dropdowns: wrap every `<select>` in `<div class="select-wrap">` (global.css) for the shared look: arrow, and on desktop the open list as tiles. `--pick-cols` sets the number of columns (default 3).
+
 ## Components
 | Folder | Components |
 | --- | --- |

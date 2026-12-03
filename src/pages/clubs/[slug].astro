@@ -49,7 +49,6 @@ const related = relatedClubs(club, all);
         <span class="chero__ico"><ClubIcon d={c.icon} size={42} /></span>
         <h1 class="display chero__h1">{c.name}</h1>
         <div class="stack" style="--stack-gap: 18px">
-          <p class="chero__tag" data-placeholder={c.draftDetails || c.placeholder || undefined}><span>{c.tagline}</span></p>
           <div class="lead chero__desc" data-placeholder={c.placeholder || undefined}><Untranslated entry={club} /><Content /></div>
         </div>
         <div class="row" style="--row-gap: 12px; padding-top: 6px"><Button href={signUp}>{k.signUp}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
@@ -129,7 +128,7 @@ const related = relatedClubs(club, all);
           <li><a href={clubUrl(x)} class="crel__card" style={clubVars(x)}>
             <span class="crel__ico"><ClubIcon d={x.data.icon} /></span>
             <b class="display crel__name">{x.data.name}</b>
-            <span>{x.data.tagline}</span>
+            <span>{x.data.summary}</span>
             <span class="crel__see">{k.related.see}</span>
           </a></li>
         ))}
@@ -146,15 +145,18 @@ const related = relatedClubs(club, all);
   .csw__chip[aria-current="page"], .bg-cyan .csw .csw__chip[aria-current="page"] { background: var(--color-navy); color: var(--color-white); }
   .csw__dot { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--club-bg); color: var(--club-fg); }
 
-  .chero { padding-top: 24px; padding-bottom: 80px; align-items: center; }
+  /* Top-aligned: the full club text is long, the poster stays next to the title. */
+  .chero { padding-top: 24px; padding-bottom: 80px; align-items: flex-start; }
   .chero__text { flex: 1 1 520px; min-width: 0; }
   .crumb { font-size: var(--text-sm); font-weight: 700; color: var(--color-navy); }
   .chero__ico { width: 76px; height: 76px; border-radius: 20px; background: var(--color-white); color: var(--club-fg); display: flex; align-items: center; justify-content: center; }
-  .chero__h1 { margin: 0; font-size: clamp(40px, 5.4vw, 78px); line-height: var(--leading-tight); }
-  .chero__tag { margin: 0; font-size: 24px; font-weight: 800; color: var(--color-navy); }
-  .chero__tag span { background: var(--color-white); padding: 0 .15em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Same size as the footer headline. */
+  .chero__h1 { margin: 0; font-size: clamp(36px, 6vw, 44px); line-height: var(--leading-tight); }
   .chero__desc :global(p) { margin: 0; }
-  .chero__cover { flex: 1 1 420px; height: 420px; border-radius: var(--radius-big); overflow: hidden; border: 5px solid var(--color-white); box-shadow: 0 18px 44px rgba(11, 31, 74, .2); position: relative; box-sizing: border-box; }
+  /* The full club text has several paragraphs: keep them apart. */
+  .chero__desc :global(p + p) { margin-top: .75em; }
+  /* Square: the club poster is shown whole. */
+  .chero__cover { flex: 0 1 460px; aspect-ratio: 1 / 1; border-radius: var(--radius-big); overflow: hidden; border: 5px solid var(--color-white); box-shadow: 0 18px 44px rgba(11, 31, 74, .2); position: relative; box-sizing: border-box; }
   .chero__cover--icon { background: var(--club-bg); color: var(--club-fg); }
   .chero__soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: var(--text-sm); text-align: center; padding: 16px; }
 
@@ -173,7 +175,7 @@ const related = relatedClubs(club, all);
   .cgains li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-weight: 800; font-size: 16px; }
   .cgains svg { color: var(--color-hl); }
   .cguide { display: flex; gap: 20px; align-items: center; background: var(--color-bg-sky); padding: 24px; border-radius: 22px; flex-wrap: wrap; }
-  .cguide__av { width: 84px; height: 84px; border-radius: 50%; background: var(--color-hl); color: var(--color-navy); font-weight: var(--weight-display); font-size: 32px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .cguide__av { width: 84px; height: 84px; border-radius: 50%; background: var(--color-hl); color: var(--color-white); font-weight: var(--weight-display); font-size: 32px; display: flex; align-items: center; justify-content: center; flex: none; }
 
   .cside { flex: 0 1 360px; position: sticky; top: 24px; min-width: 0; }
   .cfacts { border: 3px solid var(--color-navy); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; gap: 4px; }
@@ -200,8 +202,7 @@ const related = relatedClubs(club, all);
 
   @media (max-width: 860px) {
     .chero { padding-top: 8px; padding-bottom: 40px; gap: 24px; }
-    .chero__tag { font-size: 20px; }
-    .chero__cover { height: 260px; flex-basis: 100%; }
+    .chero__cover { flex-basis: 100%; max-width: 460px; }
     .cbody { padding-top: 48px; padding-bottom: 56px; }
     .cmain { --stack-gap: 48px !important; }
     .cside { position: static; flex-basis: 100%; }

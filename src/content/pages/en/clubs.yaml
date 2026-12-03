@@ -73,11 +73,11 @@ join:
   chooseHint: "Choose one or more clubs"
   whichClubs: "Which club?"
   school: "Where does your child study?"
-  schoolOurs: "At Acton Academy"
+  schoolOurs: "At Acton"
   schoolOther: "At another school"
   agePlaceholder: "Choose"
   ageSuffix: "years old"
-  note: "We will use your number only for this sign-up."
+  note: ""
   success: "Thank you! We'll call you soon."
   successChoice: "Your choice: {clubs}."
   successNone: "We'll choose a club together on the call."
@@ -87,9 +87,7 @@ join:
 faq:
   title: "Frequently asked"
   accent: "questions"
-  pending:
-    - q: "Can my child come once first, to see what it's like?"
-      a: "[To be confirmed: the trial session rule]"
+  pending: []
 
 club:
   switcher: "Go to another club"
@@ -119,6 +117,6 @@ club:
     audience: "Who for"
     price: "Price"
   groupSize:
-    value: "[max. learners]"
+    value: "Up to 15 learners"
   question: "Have a question? We'll answer everything."
   related: { title: "You might", accent: "also", after: "like", all: "All clubs →", see: "See →" }

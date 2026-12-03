@@ -348,3 +348,65 @@
   consent: signed
   source: "Sent by Vakho, 2026-12-02"
   note: full frame, brightened; the children are enrolled learners (confirmed by Vakho 2026-12-02), contract consent
+
+# Club posters (one per club, from the school, 2026-12-03): designed title tiles, no people.
+- id: club-poster-socrates
+  file: club-poster-socrates.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: სოკრატეს კლუბი"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-game-lab
+  file: club-poster-game-lab.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: თამაშების ლაბორატორია"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-puppet-theatre
+  file: club-poster-puppet-theatre.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: თოჯინების თეატრის კლუბი"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-table-tennis
+  file: club-poster-table-tennis.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: მაგიდის ჩოგბურთის კლუბი"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-art
+  file: club-poster-art.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: ხელოვნებების და კრეატიულობის კლუბი!"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-literature
+  file: club-poster-literature.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: ლიტერატურის კლუბი!"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-ai-coding
+  file: club-poster-ai-coding.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: პროგრამირების და AI კლუბი"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-hiking
+  file: club-poster-hiking.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: ლაშქრობის კლუბი!"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-business
+  file: club-poster-business.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: ბიზნესის კლუბი!"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
+- id: club-poster-robotics
+  file: club-poster-robotics.webp
+  alt: "ექტონის აკადემიის ლოგო და წარწერა: რობოტიკის კლუბი"
+  consent: none-needed
+  source: "Sent by the school, 2026-12-03"
+  note: graphic poster with the club name, no people
