@@ -7,7 +7,11 @@
   automatically by `scripts/assistant/flow.mjs`) and opens a pull request here. It goes live only after a
   collaborator reviews and merges it.
 
-Partners follow [SETUP.ka.md](SETUP.ka.md); this page is the owner's side.
+Partners follow [SETUP.ka.md](SETUP.ka.md), either in the browser (Claude Code on the web: nothing installed,
+changes checked on preview links) or on their own computer (local dev server). This page is the owner's side.
+
+**Cloud sessions need the Claude GitHub app on this repository** (claude.ai/code → Connect GitHub; the owner
+installs the app for `otarza/acton-tbilisi-website`). Collaborators then push branches here; others work on their fork.
 
 ## Adding or removing a collaborator
 Settings → Collaborators → add with the **Write** role, and add their login to `.github/CODEOWNERS` in the same

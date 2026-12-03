@@ -12,7 +12,8 @@ export const UPSTREAM = process.env.ACTON_UPSTREAM || 'otarza/acton-tbilisi-webs
 const ROOT = new URL('../..', import.meta.url).pathname;
 const run = (c) => execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
 const tryRun = (c) => { try { return run(c); } catch { return null; } };
-const slugOf = (url) => (url || '').replace(/\.git$/, '').match(/github\.com[:/]([^/]+\/[^/]+)$/)?.[1] || null;
+// github.com URLs, and the git proxies of cloud sandboxes (…/git/owner/repo): the last two path parts.
+const slugOf = (url) => (url || '').replace(/\.git$/, '').replace(/\/+$/, '').match(/([^/:]+\/[^/:]+)$/)?.[1] || null;
 
 /** Name of the git remote that points at the school's repository (adds "upstream" if the folder was cloned from a fork). */
 export function upstreamRemote() {

@@ -8,6 +8,7 @@
  *   node scripts/assistant/flow.mjs changes                     what is changed but not yet sent
  *   node scripts/assistant/flow.mjs publish "Title" [--body-file f.md]
  *                                                              check, save, send for review (opens/updates a PR)
+ *   node scripts/assistant/flow.mjs preview [--no-wait]         the preview link of this change (waits for the build)
  *   node scripts/assistant/flow.mjs proposals                   my open proposals + their review/preview state
  *   node scripts/assistant/flow.mjs set-aside                   undo unsent changes, but keep a copy (git stash)
  *   node scripts/assistant/flow.mjs bring-back                  restore the last set-aside copy
@@ -16,14 +17,15 @@
  *                                                              (read-only; the merge itself is `gh pr merge <n> --merge`)
  */
 import { execSync, spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { UPSTREAM, upstreamRemote, pushTarget, canPushUpstream } from './repo.mjs';
+import { detectMode, githubApi, branchPreviewUrl } from './mode.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const [cmd, ...rest] = process.argv.slice(2);
 const run = (c, opts = {}) => execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], ...opts }).toString().trim();
 const tryRun = (c) => { try { return run(c); } catch { return null; } };
-const say = (...l) => console.log(l.join('\n'));
+const say = (...l) => console.log(l.filter((x) => x !== '').join('\n'));
 const fail = (msg) => { console.error(`✖ ${msg}`); process.exit(1); };
 const q = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
 
@@ -79,10 +81,15 @@ function checks() {
 
 function publish(title, bodyFile) {
   if (!title) fail('Usage: publish "Short title of the change" [--body-file path]');
-  if (tryRun('gh auth status') === null) fail('Not signed in to GitHub. Run: gh auth login --web --git-protocol https');
+  const cloud = detectMode().mode === 'cloud';
+  const ghReady = tryRun('gh auth status') !== null;
+  if (!ghReady && !cloud) fail('Not signed in to GitHub. Run: gh auth login --web --git-protocol https');
   if (branch() === 'main') begin(title);
   const b = branch();
-  checks();
+  if (existsSync(`${ROOT}/node_modules/astro`)) checks();
+  else if (cloud) say('Checks skipped here (no npm ci in this sandbox); CI checks the proposal. Run `npm ci` once for faster feedback.');
+  else fail('Dependencies missing: run `npm install` first.');
+  if (!ghReady) return publishWithoutGh(title, b);
   if (dirty().length) {
     run('git add -A');
     run(`git commit -q -m ${q(title)}`);
@@ -98,6 +105,65 @@ function publish(title, bodyFile) {
   const footer = `\n\n---\n✅ \`npm run check\` და \`npm run build\` გაიარა.\nგამოქვეყნება: თანამშრომელი (collaborator) დააჭერს **Merge**-ს.\n`;
   const url = run(`gh pr create --repo ${UPSTREAM} --base main --head ${q(target.head(b))} --title ${q(title)} --body ${q(body + footer)}`);
   say(`Sent for review: ${url}`);
+}
+
+/** Cloud sandboxes without the GitHub CLI: push with the sandbox's own git access; the agent opens the PR. */
+function publishWithoutGh(title, b) {
+  if (dirty().length) {
+    run('git add -A');
+    run(`git commit -q -m ${q(title)}`);
+  }
+  const remote = up();
+  const r = spawnSync('git', ['push', '-q', '-u', remote, b], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) {
+    fail(`Could not push to ${UPSTREAM} (no write access from here?). Non-collaborators: fork the repository on GitHub, ` +
+      `open the fork in this agent, and publish again.\n${r.stderr}`);
+  }
+  say(`Saved and pushed: ${b}`,
+    `Now open the proposal with your own pull-request tool (base: main, head: ${b}, title: "${title}", Georgian body),`,
+    `or give the person this link: https://github.com/${UPSTREAM}/compare/main...${encodeURIComponent(b)}?expand=1`,
+    `Preview (ready in about 1-2 minutes): ${branchPreviewUrl(b)}  (run: flow.mjs preview)`);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Wait for the Cloudflare preview of the current commit and print its links. */
+async function preview(wait) {
+  const b = branch();
+  if (b === 'main') fail('This is the live version. Start or open a change first.');
+  const sha = run('git rev-parse HEAD');
+  if (tryRun(`git branch -r --contains ${sha}`) === '') say('Note: the latest edits are not sent yet; the preview shows the last sent version.');
+  const branchUrl = branchPreviewUrl(b);
+  const deadline = Date.now() + (wait ? 8 * 60_000 : 0);
+  let pr = null;
+  for (;;) {
+    // 1) Branch in the school's repository: Cloudflare builds it and reports a check on the commit.
+    const runs = await githubApi(`repos/${UPSTREAM}/commits/${sha}/check-runs?check_name=${encodeURIComponent('Cloudflare Pages')}`);
+    const cf = runs?.check_runs?.[0];
+    if (cf?.status === 'completed') {
+      if (cf.conclusion !== 'success') fail(`The preview build failed: ${cf.details_url}`);
+      const id = (cf.details_url || '').match(/\/([0-9a-f]{8})[0-9a-f-]*$/)?.[1];
+      const exact = id ? `https://${id}.acton-tbilisi-website.pages.dev` : '';
+      const onGitHub = !!tryRun(`git branch -r --list ${q(`*/${b}`)}`);
+      return say(onGitHub ? `Preview ready: ${branchUrl}  (always shows the latest sent version of this change)` : `Preview ready: ${exact}`,
+        onGitHub && exact ? `This exact version: ${exact}` : '');
+    }
+    // 2) Fork: the fork-preview workflow comments a pr-<n> link on the proposal once it is uploaded.
+    pr ||= (await githubApi(`repos/${UPSTREAM}/commits/${sha}/pulls`))?.[0]
+      || (await githubApi(`repos/${UPSTREAM}/pulls?state=open&per_page=100`))?.find((p) => p.head?.sha === sha);
+    if (pr) {
+      const comments = (await githubApi(`repos/${UPSTREAM}/issues/${pr.number}/comments?per_page=100`)) || [];
+      const mine = comments.find((c) => c.body?.startsWith('<!-- fork-preview -->') && c.body.includes(sha.slice(0, 7)));
+      const url = mine?.body.match(/https:\/\/pr-\d+\.[a-z0-9-]+\.pages\.dev/)?.[0];
+      if (url) return say(`Preview ready: ${url}`);
+    }
+    if (Date.now() > deadline) {
+      return say(cf ? `Preview is still building. It will be at: ${branchUrl}`
+        : pr ? `Preview not ready yet for proposal #${pr.number}. A first-time contributor's preview waits until a collaborator clicks "Approve and run" on the proposal.`
+          : `No preview yet. Send the change first (publish). Branches in the school's repository appear at ${branchUrl}.`);
+    }
+    await sleep(15_000);
+  }
 }
 
 function proposals() {
@@ -155,11 +221,12 @@ function done() {
   say('Back on the latest live version. Ready for the next change.');
 }
 
+const noWait = rest.includes('--no-wait');
 const bodyIdx = rest.indexOf('--body-file');
 const bodyFile = bodyIdx >= 0 ? rest.splice(bodyIdx, 2)[1] : undefined;
 try {
-  ({ begin: () => begin(rest[0]), changes, publish: () => publish(rest.join(' ').trim(), bodyFile), proposals,
-     'set-aside': setAside, 'bring-back': bringBack, done, review: () => review(rest[0]) }[cmd] || (() => fail(`Unknown command "${cmd}". See the top of scripts/assistant/flow.mjs`)))();
+  await ({ begin: () => begin(rest[0]), changes, publish: () => publish(rest.join(' ').trim(), bodyFile), proposals,
+     'set-aside': setAside, 'bring-back': bringBack, done, review: () => review(rest[0]), preview: () => preview(!noWait) }[cmd] || (() => fail(`Unknown command "${cmd}". See the top of scripts/assistant/flow.mjs`)))();
 } catch (e) {
   fail(`${e.message.split('\n')[0]}\n${e.stderr?.toString() || ''}`.trim());
 }
