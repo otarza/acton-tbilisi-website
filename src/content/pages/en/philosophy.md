@@ -2,7 +2,7 @@
 # EDUCATIONAL PHILOSOPHY PAGE (English, /en/philosophy). Translation of pages/ka/philosophy.md (text by Vakho).
 # The body is the page text; `##` headings are the sections. Keep the <div class="pillars"> block as it is.
 seo:
-  title: "Educational philosophy — Acton Academy Saburtalo"
+  title: "Educational philosophy · Acton Academy — Saburtalo"
   description: "What kind of world we are preparing learners for: an academic foundation with modern tools, a sound moral foundation, a dignified childhood and discovering one's own talents."
 label: "Educational philosophy"
 title: "What kind of world we are preparing learners for"

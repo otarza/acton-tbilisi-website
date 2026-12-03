@@ -16,7 +16,7 @@ const { hero } = await getPage('homePage', lang);
       <Button href="#join" size="lg">{hero.cta}</Button>
     </div>
   </div>
-  <div class="hero__img"><Photo id={hero.photo} loading="eager" sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1400]} /></div>
+  <div class="hero__img"><Photo id={hero.photo} priority sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1400]} /></div>
 </section>
 <style>
   .hero { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }

@@ -49,6 +49,10 @@ const settings = defineCollection({
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     }),
     seo: z.object({ title: z.string(), description: z.string() }),
+    /** Opening hours for search engines (Google's school listing). Days: mon, tue, wed, thu, fri, sat, sun. */
+    openingHours: z
+      .object({ days: z.array(z.enum(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'])).min(1), opens: z.string(), closes: z.string() })
+      .optional(),
   }),
 });
 
@@ -509,6 +513,9 @@ const photos = defineCollection({
     consent: z.enum(['signed', 'pending', 'none-needed']),
     source: z.string().optional(),
     note: z.string().optional(),
+    /** Where the 1200×630 share-preview crop sits: top, centre, bottom, or attention (the busiest part).
+     *  Default: top for portrait photos (faces), attention for landscape ones. */
+    ogPosition: z.enum(['top', 'centre', 'bottom', 'attention']).optional(),
   }),
 });
 

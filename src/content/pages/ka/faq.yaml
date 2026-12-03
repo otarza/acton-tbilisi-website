@@ -1,7 +1,7 @@
 # FAQ PAGE COPY (Georgian). The questions themselves live in src/content/faq/ka/.
 # The weekly-question archive has its own page: pages/ka/questions.yaml (/questions).
 seo:
-  title: "ხშირად დასმული კითხვები · ექტონის აკადემია საბურთალო"
+  title: "ხშირად დასმული კითხვები · ექტონის აკადემია — საბურთალო"
   description: "ხშირად დასმული კითხვები: სტატუსი და ატესტატი, სწავლება, აღზრდა, შეფასება, დღის რეჟიმი, მიღება და საფასური."
 
 # Calm editorial top (Vakho, 2026-11-29). The lead is shown after the automatic count ("24 პასუხი, 6 თემა.").

@@ -1,7 +1,7 @@
 # WEEKLY QUESTION ARCHIVE PAGE (/questions). The questions themselves live in src/content/questions/ka/
 # (highest number = this week's question, shown on the homepage).
 seo:
-  title: "კვირის კითხვები · ექტონის აკადემია საბურთალო"
+  title: "კვირის კითხვები · ექტონის აკადემია — საბურთალო"
   description: "ყოველ ორშაბათს დილის წრეზე ერთ კითხვას ვსვამთ, პარასკევს ბავშვები თავად წერენ დასკვნას. აქ ყველა კითხვა და დასკვნა ინახება."
 
 hero:

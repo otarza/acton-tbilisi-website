@@ -1,7 +1,7 @@
 # ARTICLES PAGE COPY (/articles, article pages, author pages, homepage section).
 # The articles themselves are files in src/content/articles/ka/.
 seo:
-  title: "სტატიები · ექტონის აკადემია, საბურთალო"
+  title: "სტატიები · ექტონის აკადემია — საბურთალო"
   description: "ჩვენი სკოლის ისტორია, მიდგომა და დაკვირვებები სტუდიის ყოველდღიურობიდან."
 
 # Calm editorial top (Vakho, 2026-11-29).

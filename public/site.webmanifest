@@ -1,6 +1,10 @@
 {
+  "id": "/",
   "name": "ექტონის აკადემია — საბურთალო",
   "short_name": "ექტონის აკადემია",
+  "lang": "ka",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +17,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#00C0FF",
   "background_color": "#ffffff",
   "display": "standalone"
 }

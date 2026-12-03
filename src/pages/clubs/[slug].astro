@@ -11,7 +11,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Photo from '@/components/ui/Photo.astro';
 import Button from '@/components/ui/Button.astro';
 import ClubIcon from '@/components/clubs/ClubIcon.astro';
-import { getPage } from '@/lib/content';
+import { getPage, getSettings, hasTranslation } from '@/lib/content';
 import { clubPaths, clubSlug, clubUrl, clubVars, relatedClubs, type Club } from '@/lib/clubs';
 import { t } from '@/i18n/ui';
 import { langOf } from '@/i18n/routing';
@@ -31,8 +31,17 @@ const dayLine = c.status === 'forming' ? `${p.list.forming} · ${p.list.formingN
 const timeLine = p.facts.timeNote ? `${p.facts.time} (${p.facts.timeNote})` : p.facts.time;
 const pad = (n: number) => String(n).padStart(2, '0');
 const related = relatedClubs(club, all);
+const s = await getSettings(lang);
+// Search engines: short title (club · clubs page · school), the facts plus the address, and a breadcrumb trail.
+const seo = {
+  title: `${c.name} · ${p.hero.title} · ${s.schoolName}`,
+  description: `${p.hero.title}: ${c.name}, ${c.ages} ${t(lang).years}, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}. ${s.address}.`,
+  ogPhoto: c.photo ?? p.hero.photos[0],
+  translated: await hasTranslation('clubs', clubSlug(club), 'en'),
+  crumbs: [{ name: p.hero.title, path: '/clubs' }, { name: c.name, path: clubUrl(club) }],
+};
 ---
-<BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.ages} ${t(lang).years}, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
+<BaseLayout {...seo}>
   <Fragment slot="hero">
     <div class="wrap">
       <nav class="csw" aria-label={k.switcher}>
@@ -54,7 +63,7 @@ const related = relatedClubs(club, all);
         <div class="row" style="--row-gap: 12px; padding-top: 6px"><Button href={signUp}>{k.signUp}</Button><Button href={p.facts.phoneHref} variant="light">{p.facts.phone}</Button></div>
       </div>
       <div class:list={['chero__cover', { 'chero__cover--icon': !c.photo }]}>
-        {c.photo ? <Photo id={c.photo} loading="eager" widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" /> : <div class="chero__soon"><ClubIcon d={c.icon} size={140} stroke={1.4} /></div>}
+        {c.photo ? <Photo id={c.photo} priority widths={[400, 800]} sizes="(max-width: 860px) 100vw, 560px" /> : <div class="chero__soon"><ClubIcon d={c.icon} size={140} stroke={1.4} /></div>}
       </div>
     </section>
   </Fragment>

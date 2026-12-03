@@ -1,7 +1,7 @@
 # CLUBS PAGE COPY (English): /en/clubs and every /en/clubs/<club> page. Translation of pages/ka/clubs.yaml.
 # Numbers (price, ages, time), the phone and photos always come from the Georgian file (see docs/I18N.md).
 seo:
-  title: "After-school clubs · Acton Academy Saburtalo"
+  title: "After-school clubs · Acton Academy — Saburtalo"
   description: "After-school clubs for learners aged 5–17: art, puppet theatre, robotics, business, table tennis and more. Twice a week, 16:00–18:00, 150 ₾ a month, for learners from our school and other schools."
 
 facts:

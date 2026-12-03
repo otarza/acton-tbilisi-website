@@ -25,7 +25,8 @@ otherwise break YAML (`title: "ფასი: 1000 ₾"`).
 School name, `logoSubtitle`, `phone`/`phoneHref`, `email`, `address`, links (`bookingUrl` =
 Calendly, `messengerUrl`, `whatsappUrl`, `facebookUrl`, `instagramUrl`), `turnstileSiteKey` (public key of the
 forms' spam check, empty = off, see docs/BACKEND.md),
-`nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`.
+`nextExhibition` (`date`, `title` → countdowns on the homepage), `nav` (menu items), `footer`, `seo`,
+`openingHours` (`days`: mon…sun, `opens`, `closes`; only for search engines' school listing, not shown on the page).
 
 ### `pages/ka/home.yaml` — homepage, in page order
 `seo`, `hero` (`lead` = list of paragraphs), `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
@@ -151,9 +152,11 @@ Page copy (hero, topic labels and colours, newsletter, trial-week CTA, homepage 
   alt: "ბავშვები შაბათის ბაზრობაზე…" # Georgian description, no child names
   consent: signed                  # signed | pending | none-needed (enrolled families: signed via the enrolment contract)
   source: "Facebook, 2026"
+  ogPosition: centre               # optional: crop of the 1200×630 share preview (top | centre | bottom | attention)
 ```
 Every file in `src/assets/photos/` must be listed (the check fails otherwise). Images are resized and converted
-to WebP automatically at build time.
+to WebP automatically at build time. A page's share preview (Facebook, Telegram, WhatsApp…) is its photo cropped to
+1200×630: portrait photos from the top, landscape ones around the busiest part. If faces get cut, set `ogPosition`.
 
 ## Interface strings
 Button labels, form messages, aria labels: `src/i18n/ui.ts`.

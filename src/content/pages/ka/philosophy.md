@@ -3,7 +3,7 @@
 # The body below is the page text; `##` headings are the sections. The CTA at the end comes from `cta`.
 # The list and the <div class="pillars"> block are shown as calm cards with a thin left line.
 seo:
-  title: "საგანმანათლებლო ფილოსოფია — ექტონის აკადემია საბურთალო"
+  title: "საგანმანათლებლო ფილოსოფია · ექტონის აკადემია — საბურთალო"
   description: "როგორი სამყაროსთვის ვამზადებთ მოსწავლეს: აკადემიური საფუძველი თანამედროვე ინსტრუმენტებით, სწორი მორალური საფუძველი, ღირსეული ბავშვობა და საკუთარი ნიჭის გამოვლენა."
 label: "საგანმანათლებლო ფილოსოფია"
 title: "როგორი სამყაროსთვის ვამზადებთ მოსწავლეს"

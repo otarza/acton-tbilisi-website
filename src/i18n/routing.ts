@@ -42,14 +42,26 @@ export function localizePath(path: string, lang: Lang): string {
 }
 
 /**
- * Rewrite internal links in a finished English page: <a href="/faq"> → <a href="/en/faq">. Runs in src/middleware.ts,
- * so links written in content files ("/philosophy", "/#join") and components work in every language without changes.
- * Links that carry an `hreflang` attribute (the language switcher) are left as they are.
+ * A site page link with the trailing slash the live site uses: "/about" → "/about/", "/clubs?club=art#join" →
+ * "/clubs/?club=art#join". Without it every click costs a redirect (the host answers 308 to the slash form).
+ * Leaves other links (assets, API, other sites, "#…") alone.
+ */
+export function withSlash(path: string): string {
+  if (isNotAPage(path)) return path;
+  const i = path.search(/[?#]/);
+  const pathname = i === -1 ? path : path.slice(0, i);
+  return pathname.endsWith('/') ? path : `${pathname}/${i === -1 ? '' : path.slice(i)}`;
+}
+
+/**
+ * Rewrite internal links in a finished page: on English pages <a href="/faq"> → <a href="/en/faq/">, on Georgian pages
+ * <a href="/faq"> → <a href="/faq/">. Runs in src/middleware.ts, so links written in content files ("/philosophy",
+ * "/#join") and components work in every language without changes. Links that carry an `hreflang` attribute (the
+ * language switcher) keep their language and only get the trailing slash.
  */
 export function localizeLinks(html: string, lang: Lang): string {
-  if (lang === defaultLang) return html;
   return html.replace(/<(a|form)\b[^>]*>/g, (tag) => {
-    if (/\shreflang=/.test(tag)) return tag;
-    return tag.replace(/(\s(?:href|action)=")([^"]*)"/, (_, attr, href) => `${attr}${localizePath(href, lang)}"`);
+    const keepLang = /\shreflang=/.test(tag);
+    return tag.replace(/(\s(?:href|action)=")([^"]*)"/, (_, attr, href) => `${attr}${withSlash(keepLang ? href : localizePath(href, lang))}"`);
   });
 }
