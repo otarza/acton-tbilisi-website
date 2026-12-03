@@ -175,6 +175,8 @@ const aboutPage = defineCollection({
       parentLabel: z.string(),
       memoryLabel: z.string(),
       people: z.array(z.object({ name: z.string(), isParent: z.boolean().default(false), inMemory: z.boolean().default(false), photo: photoId.optional(), /** Profession or activity, one short line under the name. */ role: z.string().optional() })),
+      /** Translations only (pages/en/about.yaml): Georgian name or role → English. Names not listed are transliterated. */
+      glossary: z.record(z.string(), z.string()).default({}),
     }),
     cta: z.object({ title: z.string(), accent: z.string(), button: z.string() }),
   }),

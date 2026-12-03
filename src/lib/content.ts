@@ -23,8 +23,9 @@ const FOLDER: Record<Translatable, string> = {
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && !(v instanceof Date);
 
 /**
- * Translation over source. Objects: field by field. Lists of objects (schedule, steps…): item by item, as many items
- * as Georgian has (a new Georgian item shows in Georgian until it is translated). Lists of plain values (keywords,
+ * Translation over source. Objects: field by field. Lists of objects (schedule, steps…): item by item, but only while
+ * both lists have the same length; once Georgian gains or loses an item the whole list shows in Georgian until the
+ * translation is updated (so a time or photo never ends up next to the wrong text). Lists of plain values (keywords,
  * gains): the translation's list as written.
  */
 export function mergeTranslation(source: unknown, tr: unknown): unknown {
@@ -35,7 +36,7 @@ export function mergeTranslation(source: unknown, tr: unknown): unknown {
     return out;
   }
   if (Array.isArray(source) && Array.isArray(tr) && source.some(isPlainObject)) {
-    return source.map((item, i) => (i < tr.length ? mergeTranslation(item, tr[i]) : item));
+    return source.length === tr.length ? source.map((item, i) => mergeTranslation(item, tr[i])) : source;
   }
   return tr;
 }

@@ -1,0 +1,26 @@
+# WEEKLY QUESTION ARCHIVE PAGE (English). Translation of pages/ka/questions.yaml (see docs/I18N.md).
+seo:
+  title: "Questions of the week · Acton Academy Saburtalo"
+  description: "Every Monday at morning circle we ask one question, and on Friday the children write their own conclusion. All the questions and conclusions are kept here."
+
+hero:
+  label: "Questions of the week"
+  title: "{n} weeks, {n} questions."   # {n} = number of archived questions, filled in automatically
+  accent: "The children's conclusions"
+  lead: "Every Monday at morning circle we ask one question. On Friday the children write down what they concluded. It is all kept here."
+
+empty:
+  title: "Questions of the week"
+  accent: "coming soon"
+  lead: "Every Monday at morning circle we ask one question, and on Friday the children write their own conclusion. The first question will appear here soon."
+
+topics:
+  fairness: "Fairness"
+  science: "Science"
+  money: "Money and business"
+  people: "Me and others"
+
+cta:
+  title: "Would you like to see how"
+  accent: "our school works?"
+  button: "Contact us"
