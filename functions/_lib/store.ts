@@ -1,0 +1,111 @@
+/**
+ * Form submissions: saved in D1 first, then copied to the Google Sheet and announced on Telegram.
+ * Used by functions/api/lead.ts (right after a submission) and by workers/jobs (retries).
+ */
+import { addMonths, callSheets, newId, nowIso, safeCell, sheetsConfigured } from './sheets';
+import { sendTelegram, telegramConfigured } from './notify';
+import type { Env } from './types';
+
+/** Consent wording versions; the texts are in migrations/0001_forms.sql (table consent_texts). */
+export const CONSENT = { contact: 'contact-2026-11', newsletter: 'newsletter-2026-12' } as const;
+
+/** Months a meeting request or club sign-up is kept before the jobs Worker deletes it. */
+export const RETENTION_MONTHS = 12;
+
+/** After this many failed copies the jobs Worker stops retrying and alerts staff once. */
+export const MAX_ATTEMPTS = 5;
+
+export interface Submission {
+  id: string;
+  kind: 'lead' | 'club';
+  received_at: string;
+  parent_name: string;
+  phone: string;
+  child_age: number | null;
+  preferred_time: string | null;
+  clubs: string | null; // JSON array
+  school: 'ours' | 'other' | null;
+  source: string | null;
+  page: string | null;
+  consent_version: string;
+  consented_at: string;
+  sheet_synced_at: string | null;
+  notified_at: string | null;
+  attempts: number;
+  last_error: string | null;
+  purge_after: string;
+}
+
+export type NewSubmission = Pick<Submission, 'kind' | 'parent_name' | 'phone' | 'child_age' | 'preferred_time' | 'clubs' | 'school' | 'source' | 'page'>;
+
+export async function insertSubmission(env: Env, s: NewSubmission): Promise<Submission> {
+  const received = nowIso();
+  const row: Submission = {
+    ...s,
+    id: newId(),
+    received_at: received,
+    consent_version: CONSENT.contact,
+    consented_at: received,
+    sheet_synced_at: null,
+    notified_at: null,
+    attempts: 0,
+    last_error: null,
+    purge_after: addMonths(received, RETENTION_MONTHS),
+  };
+  await env.DB!.prepare(
+    `INSERT INTO submissions (id, kind, received_at, parent_name, phone, child_age, preferred_time, clubs, school, source, page,
+       consent_version, consented_at, purge_after) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).bind(row.id, row.kind, row.received_at, row.parent_name, row.phone, row.child_age, row.preferred_time, row.clubs, row.school,
+    row.source, row.page, row.consent_version, row.consented_at, row.purge_after).run();
+  return row;
+}
+
+const clubList = (s: Submission): string[] => { try { return JSON.parse(s.clubs ?? '[]'); } catch { return []; } };
+
+/** The row the Apps Script writes into the "Leads" or "Club signups" tab. */
+function sheetPayload(s: Submission): Record<string, unknown> {
+  const base = { id: s.id, received: s.received_at, name: safeCell(s.parent_name), phone: safeCell(s.phone), childAge: s.child_age ?? '', page: s.page ?? '' };
+  if (s.kind === 'club') {
+    const clubs = clubList(s);
+    return { ...base, type: 'club', school: s.school ?? 'ours', clubs: safeCell(clubs.join(', ')), clubCount: clubs.length, source: s.source ?? '' };
+  }
+  return { ...base, type: 'lead', preferredTime: safeCell(s.preferred_time ?? ''), source: s.source ?? '' };
+}
+
+/** Short Georgian alert. First name only; the phone number only when TELEGRAM_INCLUDE_PHONE = "1". */
+export function alertText(env: Env, s: Submission): string {
+  const first = s.parent_name.split(/\s+/)[0];
+  const lines = [s.kind === 'club' ? '🧩 კლუბში ჩაწერა საიტიდან' : '📅 შეხვედრის მოთხოვნა საიტიდან', `მშობელი: ${first}`];
+  if (env.TELEGRAM_INCLUDE_PHONE === '1') lines.push(`ტელეფონი: ${s.phone}`);
+  lines.push(`ბავშვის ასაკი: ${s.child_age ?? '—'}`);
+  if (s.kind === 'club') {
+    lines.push(`სკოლა: ${s.school === 'other' ? 'სხვა სკოლა' : 'ექტონის აკადემია'}`);
+    lines.push(`კლუბები: ${clubList(s).join(', ') || '— (ზარისას შევარჩევთ)'}`);
+  } else if (s.preferred_time) {
+    lines.push(`სასურველი დრო: ${s.preferred_time}`);
+  }
+  if (env.SHEET_URL) lines.push(`ცხრილი: ${env.SHEET_URL}`);
+  lines.push(`ID: ${s.id}`);
+  return lines.join('\n');
+}
+
+/**
+ * Copy one submission to the Sheet and announce it, skipping whatever is already done or not configured.
+ * Records the result in D1 so the jobs Worker can retry later.
+ */
+export async function syncSubmission(env: Env, s: Submission): Promise<void> {
+  const errors: string[] = [];
+  let sheet = s.sheet_synced_at;
+  let notified = s.notified_at;
+  if (!sheet && sheetsConfigured(env)) {
+    const r = await callSheets(env, sheetPayload(s));
+    if (r.ok) sheet = nowIso(); else errors.push('sheet');
+  }
+  if (!notified && telegramConfigured(env)) {
+    if (await sendTelegram(env, alertText(env, s))) notified = nowIso(); else errors.push('telegram');
+  }
+  const tried = (!s.sheet_synced_at && sheetsConfigured(env)) || (!s.notified_at && telegramConfigured(env));
+  if (!tried) return;
+  await env.DB!.prepare('UPDATE submissions SET sheet_synced_at = ?, notified_at = ?, attempts = attempts + 1, last_error = ? WHERE id = ?')
+    .bind(sheet, notified, errors.length ? errors.join(',') : null, s.id).run();
+}

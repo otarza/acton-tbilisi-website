@@ -1,3 +1,8 @@
 # Copy to .dev.vars for local testing with `npm run dev:full`. Never commit .dev.vars.
-SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec
-SHEETS_WEBHOOK_SECRET=change-me-long-random-string
+# Without any of these the forms still work locally: rows go into a local copy of the database (.wrangler/).
+# SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec
+# SHEETS_WEBHOOK_SECRET=change-me-long-random-string
+# TELEGRAM_BOT_TOKEN=123456:ABC...
+# TELEGRAM_CHAT_ID=-1001234567890
+# Cloudflare's always-pass test secret (the dev build uses the matching test site key):
+# TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Website of Acton Academy Tbilisi (Saburtalo). Astro + Markdown content, Cloudflare Pages, Google Sheets forms.",
+  "description": "Website of Acton Academy Tbilisi (Saburtalo). Astro + Markdown content, Cloudflare Pages, D1 + Google Sheets forms.",
   "engines": {
     "node": ">=22.12"
   },
@@ -12,13 +12,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "dev:full": "astro build && wrangler pages dev dist",
-    "check": "astro check && node scripts/check-content.mjs",
+    "dev:full": "astro build && wrangler d1 migrations apply acton-forms-preview --local && wrangler pages dev dist",
+    "check": "astro check && npm run check:functions && node scripts/check-content.mjs",
     "check:content": "node scripts/check-content.mjs",
     "placeholders": "node scripts/check-content.mjs --placeholders",
     "new:article": "node scripts/new.mjs article",
     "new:question": "node scripts/new.mjs question",
-    "new:faq": "node scripts/new.mjs faq"
+    "new:faq": "node scripts/new.mjs faq",
+    "check:functions": "tsc -p functions/tsconfig.json && tsc -p workers/jobs/tsconfig.json",
+    "db:migrate": "wrangler d1 migrations apply acton-forms --remote --env production && wrangler d1 migrations apply acton-forms-preview --remote",
+    "db:migrate:local": "wrangler d1 migrations apply acton-forms-preview --local",
+    "deploy:jobs": "cd workers/jobs && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
