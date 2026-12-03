@@ -9,4 +9,8 @@ activities:
 gains: ["Algorithmic thinking", "Digital safety", "Finishing a project", "Critical judgement"]
 ---
 
-From first programs to small games. And how to use AI wisely, critically and safely.
+AI, Arduino, Raspberry Pi: what can children create with their help?
+
+In the AI and Coding club, teens will learn to use them and build their own projects and prototypes. With this knowledge they will also work on solving real problems.
+
+If your child is interested in technology, we look forward to seeing them at Acton Academy!

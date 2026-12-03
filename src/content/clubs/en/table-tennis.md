@@ -9,4 +9,4 @@ activities:
 gains: ["Reactions", "Focus", "Fair play", "Physical activity"]
 ---
 
-Training, technique and friendly tournaments. Learners build focus and quick reactions, and learn to lose with dignity.
+Lasha Kheladze, a professional table tennis player and coach, has joined our school, so we decided to offer his knowledge and experience to your children.

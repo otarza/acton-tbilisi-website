@@ -56,7 +56,7 @@ founders:
   parentLabel: "Parent"
   memoryLabel: "In loving memory"
   # Georgian text → English, for the names and roles in pages/ka/about.yaml → founders.people.
-  # Names that are not listed are transliterated automatically (e.g. "Avtandil Shavishvili").
+  # Names that are not listed are transliterated automatically (e.g. "Avtandil Shavishvili"). Checked against the Georgian 2026-12-03.
   glossary:
     "ბიზნესმენი": "Businessman"
     "ბიზნესმენი, პოლიტიკოსი": "Businessman, politician"

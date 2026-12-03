@@ -9,4 +9,8 @@ activities:
 gains: ["Strategy", "Coping with losing", "Making rules", "Creativity"]
 ---
 
-Learners play board games, work out why one is more interesting than another, and invent their own game.
+Imagine how exciting it would be if children could invent their own games, make up the rules and refine them.
+
+That's why we are making a Game Lab, where children turn their own ideas into real board and playground games.
+
+If your child loves playing and coming up with new ideas, we look forward to seeing them at Acton Academy!
