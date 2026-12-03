@@ -31,8 +31,6 @@ export interface Env {
    * this public repository). Sent through the Apps Script (MailApp), so the Sheet bridge must be set up.
    */
   STAFF_EMAILS?: string;
-  /** "1" = include the phone number in Telegram alerts (off by default: the number stays in the Sheet). */
-  TELEGRAM_INCLUDE_PHONE?: string;
 }
 
 export type Ctx = { request: Request; env: Env; waitUntil: (p: Promise<unknown>) => void };
