@@ -43,5 +43,6 @@ const key = import.meta.env.DEV ? '1x00000000000000000000AA' : s.turnstileSiteKe
   </script>
 </>}
 <style>
-  .ts:empty { display: none; }
+  /* Never display:none (not even while empty): Turnstile does not run in a hidden container. */
+  .ts { display: block; }
 </style>
