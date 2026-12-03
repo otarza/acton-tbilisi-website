@@ -63,6 +63,7 @@ is**, reply in this order:
 > 10. **საიტის გაუმჯობესება**: ახალი სექცია, ახალი გვერდი, უკეთესი განლაგება, პატარა ფუნქცია
 >
 > დამიწერეთ ჩვეულებრივად, რა გნებავთ. ვერაფერს გააფუჭებთ: ყველაფერი ჯერ განსახილველად იგზავნება.
+> მზა ბრძანებებიც არის: დაწერეთ `/დახმარება`.
 
 If `ACTON_ASSISTANT=off` is set, the person is a developer: skip the greeting and work normally.
 
@@ -151,7 +152,8 @@ begin  →  edit files  →  show on their computer  →  publish (send for revi
 6. **After approval**, or when starting something new and the previous proposal is merged, run
    `node scripts/assistant/flow.mjs done`.
 
-Check status any time: `node scripts/assistant/flow.mjs proposals`. Translate: OPEN = „განხილვას ელოდება“,
+Check status any time: `node scripts/assistant/flow.mjs proposals` (`--all`: everyone's open proposals).
+Bring a computer or a change up to date with the live site: `node scripts/assistant/flow.mjs sync`. Translate: OPEN = „განხილვას ელოდება“,
 APPROVED = „დამტკიცდა, გამოქვეყნებას ელოდება“, CHANGES_REQUESTED = „შენიშვნა აქვს“ (read the comments with
 `gh pr view <n> --comments` and offer to fix), MERGED = „საიტზეა“, checks FAILURE = something broke: fix it.
 
@@ -163,10 +165,10 @@ Every recipe: begin → edit → `npm run check` → show → offer to send.
 | --- | --- |
 | „ფასი 1100 ლარი გახდა“, „ტელეფონი შეცვალე“, „ეს წინადადება გადააკეთე“ | Search `src/content/` for the old text (`grep -rn`). Change **every** place the same fact appears. If it confirms a placeholder, remove `placeholder: true` and update `docs/OPEN-QUESTIONS.md`. |
 | „ღია კარის დღე 5 დეკემბერს“, „გამოფენის თარიღი“ | `src/content/settings/ka.yaml` → `nextExhibition`. (The top announcement bar was removed from the site.) |
-| „ახალი სტატია…“ + text, notes, Facebook post | Follow `.claude/commands/new-article.md`. Ask who the author is (list team names in Georgian). Ask for a photo. Keep `draft: true` until they say „გამოვაქვეყნოთ“; drafts are not shown, so to preview, temporarily show it with `draft: false` and say so. |
+| „ახალი სტატია…“ + text, notes, Facebook post | Follow `docs/assistant/commands/new-article.md`. Ask who the author is (list team names in Georgian). Ask for a photo. Keep `draft: true` until they say „გამოვაქვეყნოთ“; drafts are not shown, so to preview, temporarily show it with `draft: false` and say so. |
 | „ფოტო დავამატე“, a dragged file path, files in `_new-photos/` | Look at the photo. Ask: who is in it (enrolled children → `signed`; visitors/siblings/trial week → ask about written consent → `pending` if unsure). Write Georgian alt text describing the scene, **no names**. Run `node scripts/assistant/add-photo.mjs <file> <id> "<alt>" <consent>` (it shrinks the photo and removes location data). Ask where to use it. Delete nothing from `_new-photos/` without asking. If they pasted an image directly into the chat and you have no file path, ask them to drop the file into the `_new-photos` folder (open it with `open _new-photos`). |
-| „ამ კვირის კითხვა: …“ / „პარასკევის დასკვნა: …“ | `.claude/commands/weekly-question.md`. Keep the children's words exactly. |
-| „FAQ-ში დაამატე…“, „ასისტენტი ვერ პასუხობს X-ზე“ | `.claude/commands/add-faq.md`. Good `keywords:` matter. |
+| „ამ კვირის კითხვა: …“ / „პარასკევის დასკვნა: …“ | `docs/assistant/commands/weekly-question.md`. Keep the children's words exactly. |
+| „FAQ-ში დაამატე…“, „ასისტენტი ვერ პასუხობს X-ზე“ | `docs/assistant/commands/add-faq.md`. Good `keywords:` matter. |
 | „გუნდში ახალი წევრია“, „ბიო შეცვალე“ | `src/content/team/ka/` (copy a file). Ask for role and a bio approved by that person. Photo via the photo recipe. |
 | „მშობლის შეფასება დავამატოთ“ | `src/content/testimonials/ka/`. Only with the parent's OK → `approved: true`. Ask. |
 | „რა არის დასაზუსტებელი?“ | `npm run placeholders` + `docs/OPEN-QUESTIONS.md` → a short Georgian checklist grouped by page. Offer to fix one together. |

@@ -15,6 +15,11 @@
  *   node scripts/assistant/flow.mjs done                        after approval: back to the live version, up to date
  *   node scripts/assistant/flow.mjs review <number>             collaborators only: is this proposal ready to go live?
  *                                                              (read-only; the merge itself is `gh pr merge <n> --merge`)
+ *   node scripts/assistant/flow.mjs proposals --all             everyone's open proposals (what waits for a collaborator)
+ *   node scripts/assistant/flow.mjs sync                        bring this computer (and the current change) up to date
+ *   node scripts/assistant/flow.mjs forms [--counts]            does the live site's form server answer? (read-only)
+ *   node scripts/assistant/flow.mjs bug "Title" [--body-file f.md]
+ *                                                              report a problem to the developers (GitHub issue)
  */
 import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
@@ -166,15 +171,16 @@ async function preview(wait) {
   }
 }
 
-function proposals() {
-  const raw = tryRun(`gh pr list --repo ${UPSTREAM} --author "@me" --state all --limit 10 --json number,title,url,state,reviewDecision,headRefName,statusCheckRollup,comments`);
+function proposals(all) {
+  const who = all ? '--state open --limit 30' : '--author "@me" --state all --limit 10';
+  const raw = tryRun(`gh pr list --repo ${UPSTREAM} ${who} --json number,title,url,state,reviewDecision,headRefName,statusCheckRollup,comments,author`);
   if (raw === null) fail('Could not read proposals (signed in to GitHub?)');
   const prs = JSON.parse(raw);
-  if (!prs.length) return say('No proposals yet.');
+  if (!prs.length) return say(all ? 'No open proposals.' : 'No proposals yet.');
   for (const p of prs) {
     const checksState = (p.statusCheckRollup || []).map((c) => c.conclusion || c.state).join(',') || 'none';
     const preview = (JSON.stringify(p.comments || []).match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev/) || [])[0] || '';
-    say(`#${p.number} [${p.state}${p.reviewDecision ? ' / ' + p.reviewDecision : ''}] ${p.title}`,
+    say(`#${p.number} [${p.state}${p.reviewDecision ? ' / ' + p.reviewDecision : ''}] ${p.title}${all ? `  (by ${p.author?.login})` : ''}`,
       `   ${p.url}  checks: ${checksState}${preview ? `  preview: ${preview}` : ''}`);
   }
 }
@@ -221,11 +227,79 @@ function done() {
   say('Back on the latest live version. Ready for the next change.');
 }
 
+/** Bring the live copy, or the change in progress, up to date with the live site. Never loses work. */
+function sync() {
+  run(`git fetch -q ${up()} main`);
+  const b = branch();
+  const behind = Number(tryRun(`git rev-list --count HEAD..${up()}/main`) || 0);
+  if (b === 'main') {
+    if (!behind) return say('Already up to date with the live site.');
+    const r = spawnSync('git', ['merge', '-q', '--ff-only', `${up()}/main`], { cwd: ROOT, encoding: 'utf8' });
+    if (r.status !== 0) fail('Could not update: edits made on this copy are in the way. Start a change for them (begin) or set them aside, then sync again.');
+    return say(`Updated to the latest live version (${behind} new changes).`, dirty().length ? `Unsent edits kept: ${dirty().length} files.` : '');
+  }
+  const ahead = tryRun(`git log --oneline ${up()}/main..HEAD`);
+  if (!ahead && !dirty().length) { say(`Everything in ${b} is already live.`); return done(); }
+  if (!behind) return say(`Change ${b} is already up to date with the live site.`);
+  if (dirty().length) {
+    return say(`The live site has ${behind} newer changes. This change has unsaved edits (${dirty().length} files), so it was not updated.`,
+      'That is fine: sending it (publish) still works. To update anyway, publish first, then sync.');
+  }
+  const r = spawnSync('git', ['merge', '-q', '--no-edit', `${up()}/main`], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) {
+    spawnSync('git', ['merge', '--abort'], { cwd: ROOT });
+    fail('The live site changed the same lines as this change. Nothing was lost and nothing was updated. Ask Otar to combine them.');
+  }
+  say(`Change ${b} now includes the ${behind} newest live changes. Send it again (publish) to update the proposal.`);
+}
+
+/** Read-only health check of the forms backend: the live API answers and reads the database. */
+async function forms() {
+  const site = (process.env.SITE_URL || 'https://actonsaburtalo.edu.ge').replace(/\/$/, '');
+  const get = async (path) => {
+    try {
+      const r = await fetch(`${site}${path}`, { signal: AbortSignal.timeout(10_000) });
+      return { status: r.status, body: await r.text() };
+    } catch (e) { return { status: 0, body: e.message }; }
+  };
+  const home = await get('/');
+  say(home.status === 200 ? `Live site: OK (${site})` : `Live site: PROBLEM (status ${home.status || 'no answer'})`);
+  const votes = await get('/api/votes?q=1');
+  let ok = false;
+  try { ok = votes.status === 200 && Array.isArray(JSON.parse(votes.body).counts); } catch {}
+  say(ok ? 'Form server and database: OK (they answer)' : `Form server: PROBLEM (status ${votes.status || 'no answer'}: ${votes.body.slice(0, 120)})`);
+  if (!rest.includes('--counts')) {
+    return say('Request counts (no names or phones): run again with --counts if you are signed in to the school\'s Cloudflare account.',
+      'Staff see every request in the Google Sheet and on Telegram.');
+  }
+  // Counts only, never names or phone numbers. Needs `npx wrangler login` to the school's Cloudflare account.
+  const sql = "SELECT kind, COUNT(*) AS last_7_days, SUM(CASE WHEN (sheet_synced_at IS NULL OR notified_at IS NULL) AND received_at < datetime('now','-15 minutes') THEN 1 ELSE 0 END) AS stuck FROM submissions WHERE received_at > datetime('now','-7 days') GROUP BY kind";
+  const out = tryRun(`npx --no-install wrangler d1 execute acton-forms --remote --env production --json --command ${q(sql)}`);
+  if (!out) return say('Request counts: could not read the database (not signed in to Cloudflare?).');
+  try {
+    const rows = JSON.parse(out)[0]?.results || [];
+    say('Requests in the last 7 days:', ...(rows.length ? rows.map((r) => `  ${r.kind}: ${r.last_7_days}${r.stuck ? `, NOT delivered to Sheet/Telegram yet: ${r.stuck}` : ''}`) : ['  none']));
+  } catch { say('Request counts: unexpected answer from the database.'); }
+}
+
+/** Report a problem to the developers as a GitHub issue (or print a pre-filled link when gh is not available). */
+function bug(title, bodyFile) {
+  if (!title) fail('Usage: bug "Short title" [--body-file path]');
+  const body = (bodyFile ? readFileSync(bodyFile, 'utf8') : title) + `\n\n---\nReported with the site assistant (branch: ${tryRun('git rev-parse --abbrev-ref HEAD') || '?'}).\n`;
+  if (tryRun('gh auth status') !== null) {
+    const url = run(`gh issue create --repo ${UPSTREAM} --title ${q(title)} --body ${q(body)}`);
+    return say(`Reported: ${url}`);
+  }
+  say('Not signed in to GitHub here. Give the person this link; they press "Submit new issue":',
+    `https://github.com/${UPSTREAM}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`);
+}
+
 const noWait = rest.includes('--no-wait');
 const bodyIdx = rest.indexOf('--body-file');
 const bodyFile = bodyIdx >= 0 ? rest.splice(bodyIdx, 2)[1] : undefined;
 try {
-  await ({ begin: () => begin(rest[0]), changes, publish: () => publish(rest.join(' ').trim(), bodyFile), proposals,
+  await ({ begin: () => begin(rest[0]), changes, publish: () => publish(rest.join(' ').trim(), bodyFile),
+     proposals: () => proposals(rest.includes('--all')), sync, forms, bug: () => bug(rest.join(' ').trim(), bodyFile),
      'set-aside': setAside, 'bring-back': bringBack, done, review: () => review(rest[0]), preview: () => preview(!noWait) }[cmd] || (() => fail(`Unknown command "${cmd}". See the top of scripts/assistant/flow.mjs`)))();
 } catch (e) {
   fail(`${e.message.split('\n')[0]}\n${e.stderr?.toString() || ''}`.trim());
