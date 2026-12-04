@@ -78,6 +78,7 @@ founders:
       inMemory: true
     - name: "ავთანდილ შავიშვილი"
       role: "ბიზნესმენი"
+      photo: "founder-avtandil-shavishvili"
     - name: "დავით ფანჯაკიძე"
       role: "ბიზნესმენი, პოლიტიკოსი"
       photo: "founder-davit-panjakidze"
