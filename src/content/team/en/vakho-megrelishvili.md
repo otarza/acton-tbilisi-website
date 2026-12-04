@@ -1,5 +1,5 @@
 ---
-# English translation of team/ka/vakho-megrelishvili.md (texts only).
+# English translation of team/ka/vakho-megrelishvili.md (texts only). The photo comes from the Georgian file.
 name: "Vakho Megrelishvili"
 role: "Founder"
 ---
