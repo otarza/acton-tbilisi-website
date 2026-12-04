@@ -57,7 +57,7 @@ The same design is used by /about (top + fact cards + `hero.intro`/`hero.links`)
 (optional `eyebrow` label and own `cta`: `title`, `text`, `button`, `href`), e.g. `network-history` and `why-we-started`.
 Footer: `settings → footer` (`headline`, optional `headlineAccent`, `about` lines, `links`, e.g. the history article).
 
-Frontmatter: `seo`, `label`, `title`, `cta` (`title`, `text`, `button`, `href`). Body = the page text (`##` = sections); the bullet list and a `<div class="pillars">…</div>` block (blank lines inside) are shown as calm cards. The page uses `BaseLayout calmTop` (white top, no cyan band). The homepage block linking here is `home.yaml → philosophy` (`title`, `text`, `link`).
+Frontmatter: `seo`, `label`, `title`, `cta` (`title`, `text`, `button`, `href`). Body = the page text (`##` = sections); the bullet list and a `<div class="pillars">…</div>` block (blank lines inside) are shown as calm cards. The page uses `BaseLayout calmTop` (white top, no cyan band). The homepage block linking here is `home.yaml → philosophy` (`title`, `text`, `link`, `photos` = carousel under the text, any number of photo ids).
 
 ### `pages/ka/questions.yaml` — weekly-question archive page (/questions)
 `seo`, `hero` (`title` may contain `{n}` = number of archived questions), `topics` (id → name), `cta`.

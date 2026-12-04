@@ -1,0 +1,103 @@
+---
+/**
+ * Wide photo carousel: two 3:2 photos side by side with the edges of the neighbouring photos showing left and right;
+ * one photo on phones. See-through arrow buttons sit on the photos and the strip loops endlessly.
+ * Without JS it is a plain swipeable strip. Photo ids come from photos.yaml.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import { t } from '@/i18n/ui';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+interface Props { photos: string[]; label: string }
+const { photos, label } = Astro.props;
+const ui = t(lang);
+const many = photos.length > 2;
+---
+<div class:list={['peek', { 'peek--static': !many }]} role="group" aria-label={ui.photosOf(label)} data-peek-carousel>
+  <div class="peek__track" data-track>
+    {photos.map((id) => <div class="peek__slide"><Photo id={id} widths={[600, 900, 1200]} sizes="(max-width: 860px) 100vw, 560px" /></div>)}
+  </div>
+  {many && (
+    <>
+      <button type="button" class="peek__btn peek__btn--prev" aria-label={ui.prevPhoto} data-prev hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="peek__btn peek__btn--next" aria-label={ui.nextPhoto} data-next hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <span class="sr-only" aria-live="polite" data-status></span>
+    </>
+  )}
+</div>
+<script>
+  // Endless loop: the real photos sit between two hidden copies of themselves. After each move the strip jumps
+  // (without animation) back to the same photo in the middle set, so there is always a photo on both sides.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-peek-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    if (!prev || !next || !status) continue;
+    const real = [...track.children] as HTMLElement[];
+    const n = real.length;
+    const copy = () => real.map((el) => {
+      const c = el.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true');
+      c.inert = true;
+      return c;
+    });
+    track.prepend(...copy());
+    track.append(...copy());
+    const slides = [...track.children] as HTMLElement[];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    // The track's side padding equals the peek, so slide i lines up with the peek edge at this scroll position.
+    const leftOf = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const nearest = () => {
+      let best = 0, dist = Infinity;
+      slides.forEach((_, i) => { const d = Math.abs(leftOf(i) - track.scrollLeft); if (d < dist) { dist = d; best = i; } });
+      return best;
+    };
+    let current = n;
+    const jump = (i: number) => { current = i; track.scrollTo({ left: leftOf(i), behavior: 'instant' }); };
+    const settleInMiddle = () => {
+      const i = nearest();
+      jump(i < n ? i + n : i >= 2 * n ? i - n : i);
+      status.textContent = `${(current % n) + 1} / ${n}`;
+    };
+    const go = (step: number) => {
+      if (current < n || current >= 2 * n) jump(((current % n) + n) % n + n);
+      current += step;
+      track.scrollTo({ left: leftOf(current), behavior: calm.matches ? 'instant' : 'smooth' });
+    };
+    jump(n);
+    prev.hidden = next.hidden = false;
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let settle = 0;
+    track.addEventListener('scroll', () => { clearTimeout(settle); settle = window.setTimeout(settleInMiddle, 150); }, { passive: true });
+    new ResizeObserver(() => jump(current)).observe(track);
+  }
+</script>
+<style>
+  /* --peek = how much of the neighbouring photos shows on each side. Phones: one photo, no edges. */
+  .peek { --peek: 7%; --gap: 20px; position: relative; }
+  .peek__track {
+    display: flex; gap: var(--gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--peek);
+    padding-inline: var(--peek); overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .peek__track::-webkit-scrollbar { display: none; }
+  .peek__slide { flex: 0 0 calc((100% - 2 * var(--peek) - var(--gap)) / 2); aspect-ratio: 3 / 2; border-radius: var(--radius-card); overflow: hidden; scroll-snap-align: start; }
+  .peek__slide :global(.photo), .peek__slide :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .peek--static .peek__track { padding-inline: 0; scroll-padding-inline: 0; }
+  .peek--static .peek__slide { flex-basis: calc((100% - var(--gap)) / 2); }
+  .peek__btn { position: absolute; top: 50%; transform: translateY(-50%); width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-white) 70%, transparent); color: var(--color-navy); cursor: pointer; touch-action: pan-y; }
+  .peek__btn[hidden] { display: none; }
+  .peek__btn:hover, .peek__btn:focus-visible { background: color-mix(in srgb, var(--color-white) 90%, transparent); }
+  /* On the visible photos, just inside their outer edges. */
+  .peek__btn--prev { left: calc(var(--peek) + 12px); }
+  .peek__btn--next { right: calc(var(--peek) + 12px); }
+  @media (max-width: 860px) {
+    .peek { --peek: 0px; --gap: 12px; }
+    .peek__slide, .peek--static .peek__slide { flex-basis: 100%; }
+  }
+</style>
