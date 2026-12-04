@@ -472,3 +472,9 @@
   alt: "აკვარელის ილუსტრაცია: სპარკ სტუდიის მოსწავლეები კარნავალის კოსტიუმებში სტუდიაში, მათ უკან კოსტიუმში გამოწყობილი დამფუძნებელი"
   consent: signed  # enrolled learners (Spark studio); illustration made from a school photo
   source: "Sent by Vakho 2026-12-04 (sparks_and_me.jpg, Meta AI watercolor of a school photo), cover of why-we-started"
+- id: tatuka-elo-cover
+  file: tatuka-elo-cover.jpg
+  alt: "თათუკა ნარტყოშვილი და მისი ქალიშვილი დივანზე ჩახუტებულები იღიმიან"
+  consent: signed  # the girl is an enrolled learner (school contract); the adult is the author, who sent the photo
+  source: "Sent for Tatuka Nartkoshvili's article, 2026-12-04"
+  note: cover of articles/tatuka-school-for-parents
