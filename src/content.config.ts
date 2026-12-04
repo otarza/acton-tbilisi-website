@@ -512,6 +512,8 @@ const photos = defineCollection({
     consent: z.enum(['signed', 'pending', 'none-needed']),
     source: z.string().optional(),
     note: z.string().optional(),
+    /** Optional crop focus wherever the photo is cropped to fit (CSS object-position), e.g. "0% 0%" keeps the top-left corner. */
+    position: z.string().optional(),
   }),
 });
 

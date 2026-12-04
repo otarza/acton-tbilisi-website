@@ -478,3 +478,39 @@
   consent: signed  # the girl is an enrolled learner (school contract); the adult is the author, who sent the photo
   source: "Sent for Tatuka Nartkoshvili's article, 2026-12-04"
   note: cover of articles/tatuka-school-for-parents
+- id: elementary-art-wall
+  file: elementary-art-wall.jpg
+  alt: "მოსწავლეები სტუდიის კედელზე საკუთარ ნახატებს კიდებენ, ერთი სკამზე დგას, მეორეს ჩაქუჩი უჭირავს"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-poster
+  file: elementary-poster.jpg
+  alt: "ორი მოსწავლე მაგიდასთან ფერადი ფლომასტერებით პლაკატს ხატავს"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-focus
+  file: elementary-focus.jpg
+  alt: "მოსწავლე ლურჯ ზედაში მაგიდასთან ხელსაქმით არის დაკავებული და გვერდზე იყურება"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-magnifier
+  file: elementary-magnifier.jpg
+  alt: "მოსწავლე ლუპით თითის ანაბეჭდებს ათვალიერებს"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-microscope
+  file: elementary-microscope.jpg
+  alt: "მოსწავლე მიკროსკოპში იყურება, გვერდით მეორე მოსწავლე ფურცელზე წერს"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-goals-poster
+  file: elementary-goals-poster.jpg
+  alt: "მოსწავლეების მიერ ხელით დაწერილი ფერადი პლაკატი მიზნების შესახებ, სამი დონე ვარსკვლავებით"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"
+- id: elementary-drawing
+  file: elementary-drawing.jpg
+  position: "0% 0%"   # keep the top-left inscription („შეცდომები კარგია“) in view in every crop
+  alt: "მოსწავლეების ერთობლივი ფერადი ნახატი წარწერით „შეცდომები კარგია“: გულები, ყვავილები და ადამიანების ფიგურები"
+  consent: signed
+  source: "Sent for the Elementary Studio carousel, 2026-12-04"

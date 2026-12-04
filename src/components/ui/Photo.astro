@@ -9,7 +9,7 @@ const { id, class: cls, widths = [400, 800, 1200], sizes = '(max-width: 860px) 1
 const photo = await getPhoto(id, lang);
 const usable = widths.filter((w) => w <= photo.src.width);
 ---
-<Image src={photo.src} alt={alt ?? photo.alt} class:list={['photo', cls]} widths={usable.length ? usable : [photo.src.width]} sizes={sizes} loading={loading} />
+<Image src={photo.src} alt={alt ?? photo.alt} class:list={['photo', cls]} widths={usable.length ? usable : [photo.src.width]} sizes={sizes} loading={loading} style={photo.position ? `object-position: ${photo.position}` : undefined} />
 <style>
   .photo { width: 100%; height: 100%; object-fit: cover; }
 </style>
