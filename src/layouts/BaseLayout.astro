@@ -55,6 +55,16 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Facebook adds ?fbclid=… to every link it opens. We don't use it (no Facebook Pixel; GA4 sees Facebook from the
+        referrer), so it is removed from the address bar before analytics reads the page address. Other parameters stay. */}
+    <script is:inline>
+      (function () {
+        var u = new URL(location.href);
+        if (!u.searchParams.has('fbclid')) return;
+        u.searchParams.delete('fbclid');
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
