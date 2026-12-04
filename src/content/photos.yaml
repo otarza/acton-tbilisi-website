@@ -462,3 +462,8 @@
   consent: none-needed
   source: "Sent by Vakho, 2026-12-04"
   note: adult founder, own photo supplied for the founders block
+- id: fair-hotdogs
+  file: fair-hotdogs.jpg
+  alt: "ბავშვების ბიზნეს ბაზრობა სკოლის ეზოში: მოსწავლე ნარინჯისფერ წინსაფარში ჰოთ-დოგს ამზადებს, მყიდველი დახლთან ელოდება"
+  consent: signed  # enrolled learners at the school fair (same event as fair-window)
+  source: "Sent by Vakho 2026-12-04, homepage hero (replaces fair-window)"
