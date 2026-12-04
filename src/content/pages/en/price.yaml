@@ -1,7 +1,7 @@
 # ADMISSIONS & FEES PAGE (English). Translation of pages/ka/price.yaml: texts only.
 # The calculator's numbers (ourYear, ourDays, otherDaysDefault, addon amounts) always come from the Georgian file.
 seo:
-  title: "Admissions and fees — Acton Academy Saburtalo"
+  title: "Admissions and fees · Acton Academy — Saburtalo"
   description: "Fees of 1,000 ₾ a month (12 months, including summer), a cost-per-day calculator, optional services, payment terms and the 4 steps to admission."
 hero:
   label: "Admissions and fees"

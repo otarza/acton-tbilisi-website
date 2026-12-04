@@ -53,4 +53,11 @@ footer:
 
 seo:
   title: ექტონის აკადემია — საბურთალო
-  description: მოსწავლეზე ორიენტირებული სკოლა 5–14 წლის ბავშვებისთვის თბილისში. ქართული და ინგლისური, IALDS-ის აკრედიტაცია.
+  # Ages are "about 5–14" on purpose: some 4- and 16-year-olds join too. IALDS accreditation and EQE recognition are both true (Otar, 2026-12-03).
+  description: "მოსწავლის მიერ მართული სკოლა დაახლოებით 5–14 წლის ბავშვებისთვის საბურთალოზე, თბილისში. ქართული და ინგლისური გარემო, IALDS-ის აკრედიტაცია და EQE-ს აღიარება."
+
+# Opening hours for search engines (Google's school listing), not shown on the page. Confirmed by Otar 2026-12-03.
+openingHours:
+  days: [mon, tue, wed, thu, fri]
+  opens: "09:00"
+  closes: "18:00"

@@ -80,6 +80,7 @@
   consent: none-needed
   source: "actonacademy.org/actons-story/ (Acton Academy), provided by Vakho 2026-11-24"
   note: "published by Acton Academy on its own story page; persons shown are the founders and their now-adult children; photo credit given in the article caption"
+  ogPosition: centre   # the share-preview crop keeps all five faces
 - id: fair-focus
   file: fair-focus.webp
   alt: "მოსწავლე ბავშვების ბაზრობისთვის შეკვეთას ამზადებს და პროდუქტს ქაღალდის პაკეტებში ალაგებს"

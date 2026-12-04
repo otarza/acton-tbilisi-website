@@ -14,41 +14,108 @@ import Analytics from '@/components/layout/Analytics.astro';
 import { getSettings, getPhoto, isPageUntranslated } from '@/lib/content';
 import { getImage } from 'astro:assets';
 import { t, languages, defaultLang } from '@/i18n/ui';
-import { langOf, localizePath, stripLang } from '@/i18n/routing';
+import { langOf, localizePath, stripLang, withSlash } from '@/i18n/routing';
+import logo from '@/assets/brand/logo-light.png';
+// The main Georgian font weight, preloaded so text paints sooner (same file the CSS loads, so the hash matches).
+import fontUrl from '@fontsource/noto-sans-georgian/files/noto-sans-georgian-georgian-400-normal.woff2?url';
 const lang = langOf(Astro);
 
-interface Props { title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article'; /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: header + hero together fill the screen (homepage) */ fullTop?: boolean }
+interface Props {
+  title?: string; description?: string; ogPhoto?: string; noindex?: boolean; type?: 'website' | 'article';
+  /** false = this page has no real twin in the other language (its text is not translated yet): no hreflang pair,
+   *  and the copy in the non-default language is kept out of search engines. */
+  translated?: boolean;
+  /** Article pages: publish date and author, for article:* tags and BlogPosting data. */
+  article?: { headline: string; published: Date; modified?: Date; author: { name: string; path: string } };
+  /** Breadcrumb trail after the home page, e.g. [{ name: 'Clubs', path: '/clubs' }, { name: 'Robotics', path: '/clubs/robotics' }]. */
+  crumbs?: { name: string; path: string }[];
+  /** homepage uses the larger "?" shape */ bigQmark?: boolean; /** white page top, no cyan band or "?" (editorial pages) */ calmTop?: boolean; /** desktop: header + hero together fill the screen (homepage) */ fullTop?: boolean;
+}
 const s = await getSettings(lang);
-const { title = s.seo.title, description = s.seo.description, ogPhoto = 'studio-girl', noindex = false, type = 'website', bigQmark = false, calmTop = false, fullTop = false } = Astro.props;
+const { title = s.seo.title, description = s.seo.description, ogPhoto = 'school-building', noindex: noindexProp = false, type = 'website', translated = true, article, crumbs = [], bigQmark = false, calmTop = false, fullTop = false } = Astro.props;
 const ui = t(lang);
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: (await getPhoto(ogPhoto, lang)).src, width: 1200, format: 'jpg' });
-const ogUrl = new URL(og.src, Astro.site);
-
-// Languages: every page has a Georgian original (/about) and an English twin (/en/about). Search engines get both as
-// alternates (hreflang); Georgian is also the x-default. The 404 page has no twin to point to.
+const abs = (path: string) => new URL(path, Astro.site).toString();
+// Absolute URL of a site page in this language, in the trailing-slash form the site answers with.
+const pageUrl = (path: string) => abs(withSlash(localizePath(path, lang)));
+const canonical = abs(Astro.url.pathname);
 const basePath = stripLang(Astro.url.pathname);
-const alternates = /^\/404\/?$/.test(basePath) ? [] : languages.map((l) => ({ lang: l, href: new URL(localizePath(basePath, l), Astro.site).toString() }));
-const OG_LOCALE = { ka: 'ka_GE', en: 'en_US' } as const;
+const is404 = /^\/404\/?$/.test(basePath);
+
 // English page whose page text (pages/en/<page>.yaml) does not exist yet: a note says the Georgian original is shown.
 const pageUntranslated = await isPageUntranslated(basePath, lang);
+// Whether the English twin is a real translation (checked from either language), so hreflang only pairs real twins.
+const hasTwin = translated && !(await isPageUntranslated(basePath, 'en'));
+// A non-default-language copy of an untranslated page is a duplicate of the Georgian page: keep it out of search.
+const noindex = noindexProp || (lang !== defaultLang && !hasTwin);
+
+// Languages: every page has a Georgian original (/about) and an English twin (/en/about). Search engines get both as
+// alternates (hreflang); Georgian is also the x-default. Not for the 404 page, noindexed pages or untranslated twins.
+const alternates = is404 || noindex || !hasTwin ? [] : languages.map((l) => ({ lang: l, href: abs(localizePath(basePath, l)) }));
+const OG_LOCALE = { ka: 'ka_GE', en: 'en_US' } as const;
+
+// Share image: always 1200×630 (the 1.91:1 shape Facebook, LinkedIn, Telegram and WhatsApp use), cropped around the
+// most interesting part of the photo (portrait photos: from the top, where the faces usually are; `ogPosition` in photos.yaml overrides). A smaller photo gives the largest 1.91:1 crop it has, never upscaled.
+const ogSrc = await getPhoto(ogPhoto, lang);
+const ogW = Math.min(1200, ogSrc.src.width, Math.floor((ogSrc.src.height * 1200) / 630));
+const ogH = Math.round((ogW * 630) / 1200);
+const og = await getImage({ src: ogSrc.src, width: ogW, height: ogH, fit: 'cover', position: ogSrc.ogPosition ?? (ogSrc.src.height > ogSrc.src.width ? 'top' : 'attention'), format: 'jpg', quality: 80 });
+const ogUrl = abs(og.src);
 
 // Dashed "ნიმუში" outlines around placeholder content: on in dev and on Cloudflare preview
 // deployments (any branch except main), off on the live site.
 const branch = process.env.CF_PAGES_BRANCH;
 const showPlaceholders = process.env.SHOW_PLACEHOLDERS === 'true' || (branch ? branch !== 'main' : import.meta.env.DEV);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+// Structured data (schema.org JSON-LD). The school is one entity with a fixed @id, referenced by articles and pages.
+const home = pageUrl('/');
+const schoolId = abs('/#school');
+const otherNames = await Promise.all(languages.filter((l) => l !== lang).map(async (l) => (await getSettings(l)).schoolNameShort));
+const logoImg = await getImage({ src: logo, format: 'png' });
+const schoolPhoto = await getImage({ src: (await getPhoto('school-building', lang)).src, width: 1200, format: 'jpg', quality: 80 });
+const DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' } as const;
+const school = {
   '@type': 'School',
+  '@id': schoolId,
   name: s.schoolNameShort,
+  alternateName: otherNames,
+  url: abs('/'),
+  logo: abs(logoImg.src),
+  image: abs(schoolPhoto.src),
   telephone: s.phone,
   email: s.email,
-  url: new URL(localizePath('/', lang), Astro.site).toString(),
-  inLanguage: lang,
+  address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: lang === 'ka' ? 'თბილისი' : 'Tbilisi', addressCountry: 'GE' },
+  ...(s.openingHours && {
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: s.openingHours.days.map((d) => DAYS[d]), opens: s.openingHours.opens, closes: s.openingHours.closes }],
+  }),
   sameAs: [s.facebookUrl, s.instagramUrl],
-  address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
+  memberOf: { '@type': 'Organization', name: 'Acton Academy', url: 'https://actonacademy.org' },
 };
+const graph: Record<string, unknown>[] = [school];
+if (basePath === '/') {
+  graph.push({ '@type': 'WebSite', '@id': abs('/#website'), url: home, name: s.schoolNameShort, alternateName: otherNames, inLanguage: lang, publisher: { '@id': schoolId } });
+}
+if (crumbs.length) {
+  const trail = [{ name: s.schoolNameShort, path: '/' }, ...crumbs];
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: pageUrl(c.path) })),
+  });
+}
+if (article) {
+  graph.push({
+    '@type': 'BlogPosting',
+    headline: article.headline,
+    description,
+    image: ogUrl,
+    datePublished: article.published.toISOString(),
+    dateModified: (article.modified ?? article.published).toISOString(),
+    inLanguage: lang,
+    mainEntityOfPage: canonical,
+    author: { '@type': 'Person', name: article.author.name, url: pageUrl(article.author.path) },
+    publisher: { '@id': schoolId },
+  });
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 <!doctype html>
 <html lang={lang}>
@@ -57,9 +124,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!is404 && <link rel="canonical" href={canonical} />}
     {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === defaultLang)!.href} />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
@@ -68,15 +136,27 @@ const jsonLd = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#00C0FF" />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content={type} />
-    <meta property="og:locale" content={OG_LOCALE[lang]} />
-    {languages.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
-    <meta property="og:site_name" content={s.schoolNameShort} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {!is404 && (
+      <>
+        <meta property="og:type" content={type} />
+        <meta property="og:locale" content={OG_LOCALE[lang]} />
+        {alternates.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={OG_LOCALE[a.lang]} />)}
+        <meta property="og:site_name" content={s.schoolNameShort} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content={String(ogW)} />
+        <meta property="og:image:height" content={String(ogH)} />
+        <meta property="og:image:alt" content={ogSrc.alt} />
+        {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+        {article && <meta property="article:modified_time" content={(article.modified ?? article.published).toISOString()} />}
+        {article && <meta property="article:author" content={pageUrl(article.author.path)} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image:alt" content={ogSrc.alt} />
+      </>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <Analytics />
   </head>

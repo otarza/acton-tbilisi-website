@@ -4,12 +4,14 @@ import { Image } from 'astro:assets';
 import { getPhoto } from '@/lib/content';
 import { langOf } from '@/i18n/routing';
 const lang = langOf(Astro);
-interface Props { id: string; class?: string; widths?: number[]; sizes?: string; loading?: 'lazy' | 'eager'; alt?: string }
-const { id, class: cls, widths = [400, 800, 1200], sizes = '(max-width: 860px) 100vw, 50vw', loading = 'lazy', alt } = Astro.props;
+interface Props { id: string; class?: string; widths?: number[]; sizes?: string; loading?: 'lazy' | 'eager'; alt?: string;
+  /** The page's main image (largest thing on first screen): loads first, with high priority. */
+  priority?: boolean }
+const { id, class: cls, widths = [400, 800, 1200], sizes = '(max-width: 860px) 100vw, 50vw', loading = 'lazy', alt, priority = false } = Astro.props;
 const photo = await getPhoto(id, lang);
 const usable = widths.filter((w) => w <= photo.src.width);
 ---
-<Image src={photo.src} alt={alt ?? photo.alt} class:list={['photo', cls]} widths={usable.length ? usable : [photo.src.width]} sizes={sizes} loading={loading} />
+<Image src={photo.src} alt={alt ?? photo.alt} class:list={['photo', cls]} widths={usable.length ? usable : [photo.src.width]} sizes={sizes} loading={priority ? 'eager' : loading} fetchpriority={priority ? 'high' : undefined} />
 <style>
   .photo { width: 100%; height: 100%; object-fit: cover; }
 </style>

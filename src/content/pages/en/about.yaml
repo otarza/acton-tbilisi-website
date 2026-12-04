@@ -1,7 +1,7 @@
 # ABOUT PAGE COPY (English). Translation of pages/ka/about.yaml: texts only (see docs/I18N.md).
 # The founders list stays in the Georgian file; `founders.glossary` translates names and roles.
 seo:
-  title: "About us · Acton Academy Saburtalo"
+  title: "About us · Acton Academy — Saburtalo"
   description: "Who we are: the school's founders, parents and administration, and the school's story."
 
 hero:

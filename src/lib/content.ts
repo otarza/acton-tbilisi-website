@@ -132,7 +132,7 @@ export async function getPhoto(id: string, lang: Lang = defaultLang) {
   if (!entry) throw new Error(`Photo "${id}" is not listed in src/content/photos.yaml`);
   const mod = files[`/src/assets/photos/${entry.data.file}`];
   if (!mod) throw new Error(`Photo file src/assets/photos/${entry.data.file} not found (photo id "${id}")`);
-  return { src: mod.default, alt: await photoAlt(id, entry.data.alt, lang), consent: entry.data.consent };
+  return { src: mod.default, alt: await photoAlt(id, entry.data.alt, lang), consent: entry.data.consent, ogPosition: entry.data.ogPosition };
 }
 
 /** Alt text in `lang`: src/content/photos/<lang>.yaml (id → text); portraits ("პორტრეტი: <name>") are translated here. */
@@ -142,4 +142,10 @@ async function photoAlt(id: string, alt: string, lang: Lang): Promise<string> {
   if (typeof map[id] === 'string') return map[id] as string;
   const portrait = alt.match(/^პორტრეტი:\s*(.+)$/);
   return portrait ? `Portrait: ${transliterate(portrait[1])}` : alt;
+}
+
+/** True when `slug` in `collection` has its own translation file in `lang` (Georgian always counts as translated). */
+export async function hasTranslation(collection: Translatable, slug: string, lang: Lang): Promise<boolean> {
+  if (lang === defaultLang) return true;
+  return (await translationsById()).has(`${FOLDER[collection]}/${lang}/${slug}`);
 }

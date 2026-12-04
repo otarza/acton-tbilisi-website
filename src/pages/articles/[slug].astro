@@ -16,7 +16,7 @@ import ShareButtons from '@/components/articles/ShareButtons.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
 import EditorialBody from '@/components/editorial/EditorialBody.astro';
 import EditorialCta from '@/components/editorial/EditorialCta.astro';
-import { getSettings, getPage, getPhoto, slugOf } from '@/lib/content';
+import { getSettings, getPage, getPhoto, slugOf, hasTranslation } from '@/lib/content';
 import { articlePaths, cardData, getAuthor, getTopics, authorColor, authorUrl, articleUrl, readMinutes, related, splitTitle, type Article } from '@/lib/articles';
 import { formatDate, authorFirstName } from '@/i18n/format';
 import { localizePath } from '@/i18n/routing';
@@ -44,15 +44,22 @@ const [before, accent, after] = splitTitle(d.title, d.titleAccent);
 const url = new URL(localizePath(articleUrl(article), lang), Astro.site).toString();
 const minutes = readMinutes(article);
 const slug = slugOf(article.id);
+// Search engines: publish date + author (BlogPosting), breadcrumb trail, and an hreflang pair only when an English text exists.
+const seo = {
+  title: `${d.title} · ${school}`, description: d.description, ogPhoto: d.cover, type: 'article' as const,
+  translated: await hasTranslation('articles', slug, 'en'),
+  article: { headline: d.title, published: d.date, author: { name: author.data.name, path: authorUrl(d.author) } },
+  crumbs: [{ name: p.hero.label, path: '/articles' }, { name: d.title, path: articleUrl(article) }],
+};
 ---
 {d.layout === 'editorial' ? (
-<BaseLayout title={`${d.title} · ${school}`} description={d.description} ogPhoto={d.cover} type="article" calmTop>
+<BaseLayout {...seo} calmTop>
   <article class="wrap ed" data-placeholder={d.placeholder || undefined}>
     <EditorialHead label={d.eyebrow ?? topics[0].label} title={d.title}>
       <p class="ed__meta"><a href={authorUrl(d.author)}>{author.data.name}</a> · {formatDate(d.date, lang)} · {ui.minutes(minutes)}{d.draft && ` · ${ui.draft}`}</p>
     </EditorialHead>
     <figure class="ed__fig">
-      <div class="ed__img"><Photo id={d.cover} loading="eager" sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1440]} /></div>
+      <div class="ed__img"><Photo id={d.cover} priority sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1440]} /></div>
       {d.coverCaption && <figcaption class="ed__cap">{d.coverCaption}</figcaption>}
     </figure>
     <EditorialBody><Untranslated entry={article} /><Content /></EditorialBody>
@@ -60,7 +67,7 @@ const slug = slugOf(article.id);
   <EditorialCta title={d.cta?.title ?? `${p.cta.title} ${p.cta.accent}`} text={d.cta ? d.cta.text : p.cta.text} button={d.cta?.button ?? p.cta.button} href={d.cta?.href} />
 </BaseLayout>
 ) : (
-<BaseLayout title={`${d.title} · ${school}`} description={d.description} ogPhoto={d.cover} type="article">
+<BaseLayout {...seo}>
   <div slot="hero" class="wrap ah" data-placeholder={d.placeholder || undefined}>
     <nav aria-label={ui.breadcrumb} class="ah__crumb"><a href="/articles">{p.hero.label}</a> <span aria-hidden="true">/</span> <a href={`/articles?topic=${topics[0].key}`}>{topics[0].label}</a></nav>
     <div class="row" style="--row-gap: 8px">{topics.map((tp) => <a href={`/articles?topic=${tp.key}`} class={`tag ${tp.tag}`}>{tp.label}</a>)}</div>
@@ -74,7 +81,7 @@ const slug = slugOf(article.id);
 
   <div class="wrap ac">
     <figure class="ac__fig">
-      <div class="ac__img"><Photo id={d.cover} loading="eager" sizes="(max-width: 1248px) 100vw, 1152px" widths={[600, 1200, 1800]} /></div>
+      <div class="ac__img"><Photo id={d.cover} priority sizes="(max-width: 1248px) 100vw, 1152px" widths={[600, 1200, 1800]} /></div>
       {(d.coverCaption || cover.consent === 'signed') && (
         <figcaption class="ac__cap">
           <span>{d.coverCaption}</span>
