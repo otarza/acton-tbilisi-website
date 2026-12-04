@@ -1,5 +1,5 @@
 ---
-# English translation of articles/ka/tatuka-school-for-parents.md (text by Tatuka, final version 2026-12-04). Date, author, topics and cover come from the Georgian file.
+# English translation of articles/ka/tatuka-school-for-parents.md (text by Tatuka, final version 2026-12-04; checked against the Georgian after the „ისიც“ fix). Date, author, topics and cover come from the Georgian file.
 title: "A school for parents like me"
 description: "Why I loved learning but not school, what I saw once I became a parent, and how I became a co-founder of Acton Academy."
 eyebrow: "A parent's notes"
