@@ -2,7 +2,7 @@
 name: "სპარკ სტუდია"
 ageMin: 5
 ageMax: 7
-photos: [spark-garden, spark-medals, spark-insects, spark-memory-game]
+photos: [spark-garden, spark-medals, spark-insects, spark-memory-game, spark-puzzle]
 color: teal
 order: 1
 points:   # text updated 2026-12-01
