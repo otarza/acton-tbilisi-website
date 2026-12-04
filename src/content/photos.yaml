@@ -467,3 +467,8 @@
   alt: "ბავშვების ბიზნეს ბაზრობა სკოლის ეზოში: მოსწავლე ნარინჯისფერ წინსაფარში ჰოთ-დოგს ამზადებს, მყიდველი დახლთან ელოდება"
   consent: signed  # enrolled learners at the school fair (same event as fair-window)
   source: "Sent by Vakho 2026-12-04, homepage hero (replaces fair-window)"
+- id: sparks-costume-day
+  file: sparks-costume-day.jpg
+  alt: "აკვარელის ილუსტრაცია: სპარკ სტუდიის მოსწავლეები კარნავალის კოსტიუმებში სტუდიაში, მათ უკან კოსტიუმში გამოწყობილი დამფუძნებელი"
+  consent: signed  # enrolled learners (Spark studio); illustration made from a school photo
+  source: "Sent by Vakho 2026-12-04 (sparks_and_me.jpg, Meta AI watercolor of a school photo), cover of why-we-started"
