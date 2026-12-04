@@ -15,19 +15,20 @@ const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).jo
 ---
 <BaseLayout title={p.seo.title} description={p.seo.description} ogPhoto="ant-quest" calmTop>
   <article class="wrap ed">
-    <EditorialHead label={p.hero.label} title={heroTitle} lead={p.hero.lead}>
+    <EditorialHead label={p.hero.label} title={heroTitle}>
+      {p.hero.photo && (
+        <figure class="pfig pfig--wide pfig--top">
+          <div class="pfig__img"><Photo id={p.hero.photo.id} sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1400]} /></div>
+          {p.hero.photo.caption && <figcaption class="pfig__cap">{p.hero.photo.caption}</figcaption>}
+        </figure>
+      )}
+      {p.hero.lead && <p class="lead">{p.hero.lead}</p>}
       <div class="stats" data-placeholder={p.hero.placeholder || undefined}>
         {p.hero.stats.map((s) => <div class="stats__c"><div class="display stats__big">{s.big}</div><span class="small">{s.text}</span></div>)}
       </div>
       {p.hero.intro && <p class="intro">{p.hero.intro}</p>}
       {p.hero.links.length > 0 && <ul class="ilinks">{p.hero.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
     </EditorialHead>
-    {p.hero.photo && (
-      <figure class="pfig pfig--wide">
-        <div class="pfig__img"><Photo id={p.hero.photo.id} sizes="(max-width: 768px) 100vw, 720px" widths={[400, 720, 1400]} /></div>
-        {p.hero.photo.caption && <figcaption class="pfig__cap">{p.hero.photo.caption}</figcaption>}
-      </figure>
-    )}
   </article>
 
   <section class="wrap sec row" style="--row-gap: 48px">
@@ -52,7 +53,9 @@ const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).jo
   .ed { padding-top: 40px; padding-bottom: 24px; }
   .pfig { max-width: 720px; margin: 8px auto 0; }
   .pfig__img { aspect-ratio: 3 / 2; border-radius: var(--radius-card); overflow: hidden; }
-  .pfig--wide .pfig__img { aspect-ratio: 1889 / 940; }
+  .pfig--wide .pfig__img { aspect-ratio: 2048 / 900; }
+  .pfig--top { margin: 24px 0 0; }
+  .lead { margin: 18px 0 0; line-height: 1.75; color: var(--color-ink); }
   .pfig__cap { margin-top: 10px; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.6; }
   .intro { margin: 28px 0 0; line-height: 1.8; color: var(--color-ink); }
   .ilinks { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; }
