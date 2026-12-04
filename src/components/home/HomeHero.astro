@@ -1,6 +1,6 @@
 ---
 /** Homepage hero, calm editorial style (2026-11-29): navy H1, lead, one button; one clean photo.
- *  Text: pages/ka/home.yaml → hero. Desktop: two columns 50/50; mobile: text first, photo below. */
+ *  Text: pages/ka/home.yaml → hero. Desktop: two columns 50/50, wide screens give the photo more room (5:7); mobile: text first, photo below. */
 import { getPage } from '@/lib/content';
 import Button from '@/components/ui/Button.astro';
 import Photo from '@/components/ui/Photo.astro';
@@ -16,7 +16,7 @@ const { hero } = await getPage('homePage', lang);
       <Button href="#join" size="lg">{hero.cta}</Button>
     </div>
   </div>
-  <div class="hero__img"><Photo id={hero.photo} loading="eager" sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1400]} /></div>
+  <div class="hero__img"><Photo id={hero.photo} loading="eager" sizes="(max-width: 860px) 100vw, (max-width: 1100px) 50vw, 680px" widths={[600, 900, 1400]} /></div>
 </section>
 <style>
   .hero { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -26,6 +26,11 @@ const { hero } = await getPage('homePage', lang);
   .hero__lead + .hero__lead { margin-top: 14px; }
   .hero__actions { margin-top: 28px; }
   .hero__img { aspect-ratio: 3 / 2; border-radius: var(--radius-big); overflow: hidden; }
+  /* Wide screens: more emphasis on the photo (school's request, 2026-12-04). */
+  @media (min-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+    .hero__img { aspect-ratio: 4 / 3; }
+  }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; padding-bottom: 40px; }
   }
