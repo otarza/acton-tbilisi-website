@@ -1,5 +1,5 @@
 ---
-# EDUCATIONAL PHILOSOPHY PAGE (English, /en/philosophy). Translation of pages/ka/philosophy.md (text by Vakho).
+# EDUCATIONAL PHILOSOPHY PAGE (English, /en/philosophy). Translation of pages/ka/philosophy.md (text by Vakho). Checked against the Georgian 2026-12-04 (8–11 studio = "Elementary Studio").
 # The body is the page text; `##` headings are the sections. Keep the <div class="pillars"> block as it is.
 seo:
   title: "Educational philosophy — Acton Academy Saburtalo"
