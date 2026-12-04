@@ -124,7 +124,7 @@ a founder). Founders are a simple list in `about.yaml → founders` (no shares; 
 author page `/articles/authors/<file name>`, so bio and photo are edited in one place.
 
 ### `testimonials/ka/<slug>.md`
-`name`, `role`, `order`, `approved` (the parent approved this exact wording). Body = quote.
+`name`, `role`, `order`, `approved` (the parent approved this exact wording), `photo` (optional avatar photo id; founders use their founder photo, shown black and white). Body = quote.
 `npm run check` refuses `placeholder: false` without `approved: true`. Only approved quotes are shown on the homepage; with none approved, the section is hidden.
 
 ### `articles/ka/<slug>.md` — articles (სტატიები)

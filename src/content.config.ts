@@ -465,6 +465,8 @@ const testimonials = defineCollection({
     order: z.number().default(100),
     /** The parent approved this exact wording for the website. */
     approved: z.boolean().default(false),
+    /** Round avatar photo (an id from photos.yaml); founders use their founder photo. Without it, the initial is shown. */
+    photo: photoId.optional(),
     placeholder,
   }),
 });

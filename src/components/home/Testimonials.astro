@@ -5,6 +5,7 @@ import Untranslated from '@/components/shared/Untranslated.astro';
 import { render } from 'astro:content';
 import { getLocalized, getPage } from '@/lib/content';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Photo from '@/components/ui/Photo.astro';
 import { t } from '@/i18n/ui';
 import { langOf } from '@/i18n/routing';
 const lang = langOf(Astro);
@@ -30,14 +31,14 @@ const { num = '07' } = Astro.props as { num?: string };
         <blockquote class="quote pop" hidden={i !== 0} data-quote={i} data-placeholder={x.data.placeholder || undefined}>
           <span class="display quote__mark" aria-hidden="true">„</span>
           <Untranslated entry={x} inline /><div class="display quote__text"><x.Content /></div>
-          <footer class="quote__by"><span class="av">{x.data.name.charAt(0)}</span><span><b>{x.data.name}</b><br />{x.data.role}</span></footer>
+          <footer class="quote__by"><span class="av">{x.data.photo ? <Photo id={x.data.photo} alt="" widths={[88]} sizes="44px" /> : x.data.name.charAt(0)}</span><span><b>{x.data.name}</b><br />{x.data.role}</span></footer>
         </blockquote>
       ))}
     </div>
     <div class="stack people" style="--stack-gap: 8px" role="tablist">
       {items.map((x, i) => (
         <button type="button" class="person" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pick={i}>
-          <span class="av av--sm">{x.data.name.charAt(0)}</span>
+          <span class="av av--sm">{x.data.photo ? <Photo id={x.data.photo} alt="" widths={[68]} sizes="34px" /> : x.data.name.charAt(0)}</span>
           <span><b>{x.data.name}</b><br /><span class="xs">{x.data.role}</span></span>
         </button>
       ))}
@@ -76,5 +77,8 @@ const { num = '07' } = Astro.props as { num?: string };
   .person { display: flex; align-items: center; gap: 12px; min-height: 52px; border-radius: var(--radius-card); padding: 6px 14px; cursor: pointer; font-size: var(--text-sm); border: 2px solid var(--color-track); background: var(--color-white); color: var(--color-ink); text-align: left; }
   .person[aria-selected="true"] { border-color: var(--color-navy); background: var(--color-bg-sky); color: var(--color-navy); }
   .av--sm { width: 34px; height: 34px; font-size: 14px; }
+  /* Founder photos: round and black and white, as in the founders list on /about. */
+  .av { overflow: hidden; }
+  .av :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
   @media (max-width: 860px) { .quote { padding: 28px; min-height: 0; } .people { display: none; } }
 </style>
