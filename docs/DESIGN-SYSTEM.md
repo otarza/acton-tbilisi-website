@@ -53,7 +53,7 @@ Dropdowns: wrap every `<select>` in `<div class="select-wrap">` (global.css) for
 | `layout/` | `Header` (desktop nav + mobile menu), `Footer`, `MobileActionBar` (book / Messenger / call + bottom-sheet form) |
 | `shared/` | `LeadForm`, `WeeklyQuestion` (voting), `Assistant`, `Countdown`, `PageHero` (cyan band hero), `CtaBand` (cyan band), `PostCard` |
 | `home/` | One component per homepage section, numbered 01–11 (08 = `LatestArticles`) |
-| `about/` | `TeamExplorer`, `ConsentDemo` |
+| `about/` | `TeamExplorer` |
 | `articles/` | `ArticleCard` (variants grid / featured / row / related), `AuthorAvatar` (photo or initial), `ShareButtons`, `Newsletter` |
 
 Interactive components use a small inline `<script>`; each finds its root by a `data-*` attribute.
