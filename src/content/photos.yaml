@@ -351,9 +351,9 @@
 - id: school-building
   file: school-building.webp
   alt: "ექტონის აკადემია — საბურთალოს ნარინჯისფერი შენობა და მოედანი, სადაც მოსწავლეები თამაშობენ"
-  consent: signed
-  source: "Sent by Vakho, 2026-12-02"
-  note: full frame, brightened; the children are enrolled learners (confirmed by Vakho 2026-12-02), contract consent
+  consent: none-needed
+  source: "Sent by Vakho, 2026-12-04 (replaces the 2026-12-02 photo)"
+  note: cropped and slightly brightened; no people in the frame
 
 # Club posters (one per club, from the school, 2026-12-03): designed title tiles, no people.
 - id: club-poster-socrates
