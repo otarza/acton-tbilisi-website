@@ -151,6 +151,7 @@ Page copy (hero, topic labels and colours, newsletter, trial-week CTA, homepage 
   alt: "ბავშვები შაბათის ბაზრობაზე…" # Georgian description, no child names
   consent: signed                  # signed | pending | none-needed (enrolled families: signed via the enrolment contract)
   source: "Facebook, 2026"
+  position: "0% 0%"               # optional: what stays in view when the photo is cropped (CSS object-position)
 ```
 Every file in `src/assets/photos/` must be listed (the check fails otherwise). Images are resized and converted
 to WebP automatically at build time.

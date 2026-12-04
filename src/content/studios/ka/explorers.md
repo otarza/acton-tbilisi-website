@@ -2,7 +2,7 @@
 name: "დაწყებითი სტუდია"
 ageMin: 8
 ageMax: 11
-photos: [ant-quest, spark-garden, spark-medals, spark-insects, spark-memory-game]   # temporary (2026-12-01): the four spark-* photos stay until this studio's own photos arrive
+photos: [elementary-microscope, elementary-art-wall, elementary-poster, elementary-focus, elementary-magnifier, elementary-goals-poster, elementary-drawing]   # the studio's own photos (2026-12-04)
 color: blue
 order: 2
 points:   # text updated 2026-12-04
