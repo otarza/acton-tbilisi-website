@@ -49,6 +49,11 @@ const jsonLd = {
   sameAs: [s.facebookUrl, s.instagramUrl],
   address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
 };
+// On the homepage also tell Google the site's name and its main address (shown as the site name in search results).
+const isHome = stripLang(Astro.url.pathname).replace(/\/$/, '') === '';
+const structured = isHome
+  ? [jsonLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: s.schoolNameShort, url: jsonLd.url, inLanguage: lang }]
+  : jsonLd;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -87,7 +92,7 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
     <Analytics />
   </head>
   <body class:list={{ 'show-placeholders': showPlaceholders }}>

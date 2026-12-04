@@ -6,7 +6,7 @@
 # `placeholder: true` = invented for the design, needs confirmation from the school.
 
 seo:
-  title: "სწავლის ძირიც ტკბილი არის — ექტონის აკადემია"
+  title: "სწავლის ძირიც ტკბილი არის — ექტონის აკადემია საბურთალო"  # full school name: Google matches searches for the school to the homepage
   description: "მშობლების შექმნილი სკოლა, სადაც ბავშვები სწავლობენ სწავლას, კეთებას და სწორ ღირებულებებს."  # share/search text, from the school 2026-12-04
   photo: school-building-share  # picture shown when the homepage link is shared (sent by the school 2026-12-04)
 
