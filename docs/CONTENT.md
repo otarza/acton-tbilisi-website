@@ -41,7 +41,7 @@ Homepage sections can be switched off with `hidden: true` (`marquee`, `progress`
 Since 2026-11-29 /about is only about who we are (founders, parents, administration). Accreditation/status and safety are answered on /faq.
 
 ### `pages/ka/privacy.yaml` — photo and data rules (/privacy)
-`seo`, `hero` (`label`, `title`), `intro`, `details` (Q&A), `consentDemo` (switches + texts). Calm editorial page, linked only from the footer ("ფოტოების და მონაცემების წესი"). Keep it in sync with the forms (docs/BACKEND.md).
+`seo`, `hero` (`label`, `title`), `intro`, `details` (Q&A). Calm editorial page, linked only from the footer ("ფოტოების და მონაცემების წესი"). Keep it in sync with the forms (docs/BACKEND.md).
 
 ### `pages/ka/faq.yaml`
 `seo`, `hero`, `categories` (id → Georgian name), `cta`.

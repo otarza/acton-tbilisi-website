@@ -194,7 +194,6 @@ const privacyPage = defineCollection({
     hero: z.object({ label: z.string(), title: z.string() }),
     intro: z.string(),
     details: z.array(z.object({ q: z.string(), a: z.string() })),
-    consentDemo: z.object({ title: z.string(), intro: z.string(), switches: z.array(z.object({ label: z.string(), hint: z.string(), on: z.boolean() })), noneText: z.string(), someText: z.string() }),
   }),
 });
 

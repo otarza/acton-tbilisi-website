@@ -1,13 +1,13 @@
 # PRIVACY PAGE COPY (English). Translation of pages/ka/privacy.yaml: texts only (see docs/I18N.md).
 seo:
   title: "Photo and data policy · Acton Academy Saburtalo"
-  description: "How we use photos and what data we collect: only with a parent's written consent."
+  description: "How we use photos and what data we collect: only with a parent's consent."
 
 hero:
   label: "Photos and data"
   title: "Your child's face is your decision"
 
-intro: "Every photo on our website and social media is real and is published only with a parent's written consent, in line with the Georgian Law on Personal Data Protection (No. 3144)."
+intro: "Every photo on our website and social media is real and is published only with a parent's consent."
 details:
   - q: "What data we collect"
     a: "Name, age, a parent's contact details, the health information we need for safety (allergies, medication), and the learning portfolio. Nothing else."
@@ -18,7 +18,7 @@ details:
   - q: "The site assistant and your questions"
     a: "The site assistant only answers with questions and answers approved by the school, and does not store your name. You can write to a person at any time."
   - q: "The website forms"
-    a: "In the meeting form we only ask for the parent's name, phone number and the child's age; for a club sign-up, also the chosen clubs and whether the child studies at our school or elsewhere. We never ask for the child's name. We also keep a record of your consent: which text you agreed to and when. The information is used only to get in touch with you."
+    a: "In the meeting form we only ask for the parent's name, phone number and the child's age; for a club sign-up, also the chosen clubs and whether the child studies at our school or elsewhere. We never ask for the child's name. We also keep a record of your consent: which text you agreed to and when."
   - q: "Where it is stored and for how long"
     a: "Form data is stored in the school's private database (Cloudflare, on servers in the European Union) and in the school's private Google spreadsheet, which only the administration can see. Administration staff get an email and a short message in the school's private group about each new request, so they can get back to you quickly. We delete meeting and club requests 12 months after we receive them. You can ask for earlier deletion at any time."
   - q: "The weekly email"
@@ -27,17 +27,5 @@ details:
     a: "The forms are protected from spam by Cloudflare Turnstile, which checks whether a person or a program is filling in the form. We do not store the data from this check. Voting on the weekly question and rating an article are anonymous: we only store the chosen answer."
   - q: "Website statistics (Google Analytics)"
     a: "To understand which pages people read and how visitors find us, we use Google Analytics. It stores cookies in your browser and collects general information: which page you opened, on what kind of device, roughly which city you are in and which link brought you here. We never send Google the name, phone number or email you type into a form: it only learns that a form was sent. We look at this data only as totals and do not use it for advertising. If you prefer not to be counted, block cookies in your browser or install Google's opt-out add-on at tools.google.com/dlpage/gaoptout."
-  - q: "Complaints and oversight"
-    a: "Data protection is supervised by the State Audit Office (since March 2026). Our contact: info@americanschool.ge."
-consentDemo:
-  title: "Sample consent form"
-  intro: "This is what you fill in at enrolment. You can change it at any time."
-  noneText: "Your child's photo will not be published anywhere. That is completely fine."
-  someText: "{n} of {total} switched on. You can change this at any time with a single email."
-  switches:
-    - label: "Photo on the school website"
-      hint: "Face visible, name never"
-    - label: "Photo on Facebook and Instagram"
-      hint: "Only on the school's official pages"
-    - label: "Group photo in the parents' chat"
-      hint: "A private group, only our families"
+  - q: "Contact"
+    a: "Our contact: info@americanschool.ge."

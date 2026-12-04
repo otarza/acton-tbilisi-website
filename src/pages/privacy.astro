@@ -5,7 +5,6 @@
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
-import ConsentDemo from '@/components/about/ConsentDemo.astro';
 import { getPage } from '@/lib/content';
 import { langOf } from '@/i18n/routing';
 const lang = langOf(Astro);
@@ -18,7 +17,6 @@ const p = await getPage('privacyPage', lang);
       <div class="acc">
         {p.details.map((d) => <details><summary>{d.q}</summary><p>{d.a}</p></details>)}
       </div>
-      <ConsentDemo />
     </div>
   </article>
 </BaseLayout>
