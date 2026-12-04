@@ -1,18 +1,19 @@
 ---
-/** Calm navy call-to-action at the end of editorial pages (/philosophy, /about, editorial articles). */
+/** Calm call-to-action at the end of editorial pages (/philosophy, /about, /faq, /price, /articles and articles).
+ *  Light sky band with navy text, so it stands apart from the navy footer right below it. */
 import Button from '@/components/ui/Button.astro';
 interface Props { title: string; text?: string; button: string; href?: string }
 const { title, text, button, href = '/#join' } = Astro.props;
 ---
-<section class="bg-navy">
+<section class="bg-sky">
   <div class="wrap edcta">
     <h2 class="display edcta__h">{title}</h2>
     {text && <p class="edcta__t">{text}</p>}
-    <div><Button href={href} size="lg" variant="light">{button}</Button></div>
+    <div><Button href={href} size="lg">{button}</Button></div>
   </div>
 </section>
 <style>
   .edcta { padding-top: 64px; padding-bottom: 64px; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
-  .edcta__h { font-size: var(--text-h3); line-height: 1.35; color: var(--color-white); margin: 0; }
-  .edcta__t { color: var(--color-white); line-height: 1.75; margin: 0; opacity: .9; }
+  .edcta__h { font-size: var(--text-h3); line-height: 1.35; color: var(--color-navy); margin: 0; }
+  .edcta__t { color: var(--color-ink); line-height: 1.75; margin: 0; }
 </style>
