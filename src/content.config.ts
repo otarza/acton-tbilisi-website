@@ -68,7 +68,8 @@ const sectionHeading = z.object({
 const homePage = defineCollection({
   loader: glob({ pattern: 'ka/home.yaml', base: './src/content/pages' }),
   schema: z.object({
-    seo: z.object({ title: z.string(), description: z.string() }),
+    /** `photo` = the picture shown when the homepage link is shared (Facebook, WhatsApp, X…). */
+    seo: z.object({ title: z.string(), description: z.string(), photo: photoId.default('fair-focus') }),
     hero: z.object({
       title: z.string(),
       /** Optional highlighted words after the title (none since the calm hero, 2026-11-29). */
