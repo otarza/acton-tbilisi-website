@@ -1,4 +1,4 @@
-# English texts for the site-wide settings (settings/ka.yaml is the source).
+# English texts for the site-wide settings (settings/ka.yaml is the source). Checked against the Georgian 2026-12-04.
 # Only texts go here: phone, email, links, dates and the spam-check key are always taken from ka.yaml.
 # Lists (nav, footer links) are matched to the Georgian ones item by item, in the same order. See docs/I18N.md.
 schoolName: "Acton Academy"

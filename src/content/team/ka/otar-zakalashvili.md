@@ -2,6 +2,7 @@
 name: "ოთარ ზაკალაშვილი"
 group: contributor   # writes articles; listed with the other founders in about.yaml → founders
 role: "დამფუძნებელი · მშობელი"
+photo: "founder-otar-zakalashvili"  # the same photo as in the founders list (about.yaml → founders)
 isParent: true
 order: 50
 facts:
