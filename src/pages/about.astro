@@ -2,7 +2,6 @@
 /** ABOUT PAGE. Copy: src/content/pages/ka/about.yaml (incl. founders list). Team: src/content/team/ka/. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EditorialHead from '@/components/editorial/EditorialHead.astro';
-import EditorialCta from '@/components/editorial/EditorialCta.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import TeamExplorer from '@/components/about/TeamExplorer.astro';
 import Founders from '@/components/about/Founders.astro';
@@ -46,8 +45,6 @@ const heroTitle = [p.hero.title, p.hero.accent, p.hero.after].filter(Boolean).jo
   <TeamExplorer />
 
   <Founders />
-
-  <EditorialCta title={p.cta.title} text={p.cta.accent} button={p.cta.button} />
 </BaseLayout>
 <style>
   .ed { padding-top: 40px; padding-bottom: 24px; }

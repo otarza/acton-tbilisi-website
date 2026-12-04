@@ -171,8 +171,3 @@ founders:
       role: "პოლიტიკოსი"
       photo: "founder-vakhtang-megrelishvili"
       isParent: true
-
-cta:
-  title: "გაიცანით გუნდი პირადად"
-  accent: "დაახლოებით 1 საათი, არანაირი ვალდებულება."
-  button: "დაგვიკავშირდი"
