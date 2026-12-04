@@ -1,6 +1,6 @@
 # HOMEPAGE COPY (English). Translation of pages/ka/home.yaml: same structure, texts only.
 # Fields left out here (photos, links, hidden/placeholder flags, numbers, colours) come from the Georgian file.
-# Lists are matched to the Georgian ones item by item, in the same order. See docs/I18N.md.
+# Lists are matched to the Georgian ones item by item, in the same order. See docs/I18N.md. Checked against the Georgian 2026-12-04 (only photos changed).
 
 seo:
   title: "Even the roots of learning can be sweet — Acton Academy"
