@@ -440,3 +440,18 @@
   alt: "ბავშვების ბიზნეს ბაზრობა სკოლის ეზოში: მოსწავლეები დახლთან პროდუქტს ამზადებენ, ფანჯარაზე ექტონის აკადემიის ლოგოა"
   consent: signed  # all children enrolled, confirmed by the school 2026-12-04
   source: "Sent by the school 2026-12-04, homepage hero (resized to 1600px)"
+- id: fair-stall-sweets
+  file: fair-stall-sweets.jpg
+  alt: "მოსწავლე ბავშვების ბაზრობაზე ტკბილეულს ყიდის, მშობელი მის პროდუქტს ტელეფონით იღებს"
+  consent: signed  # all children enrolled, confirmed by the school 2026-12-04
+  source: "Sent by the school 2026-12-04, homepage philosophy carousel (resized to 1600px)"
+- id: fair-pitch
+  file: fair-pitch.jpg
+  alt: "ორი მოსწავლე ბავშვების ბაზრობაზე ქაღალდისგან გაკეთებულ თავის ნამუშევარს წარადგენს"
+  consent: signed  # all children enrolled, confirmed by the school 2026-12-04
+  source: "Sent by the school 2026-12-04, homepage philosophy carousel (resized to 1600px)"
+- id: fair-stall-drinks
+  file: fair-stall-drinks.jpg
+  alt: "მოსწავლეები ბავშვების ბაზრობაზე პოპკორნისა და სასმელების დახლთან მყიდველს ემსახურებიან"
+  consent: signed  # all children enrolled, confirmed by the school 2026-12-04
+  source: "Sent by the school 2026-12-04, homepage philosophy carousel (resized to 1600px)"
