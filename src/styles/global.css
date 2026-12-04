@@ -79,6 +79,9 @@ a.tag:hover { text-decoration: underline; }
 /* position+z-index keep the bar under the descenders of the line above (the heading isolates the stacking). */
 .display, .hl-host { isolation: isolate; }
 .hl { position: relative; z-index: -1; background: var(--color-hl); color: var(--color-white); padding: 0 .1em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Georgian letters sit low in the font's line box (big empty space above them), so a full-height bar looks off-centre.
+   Draw the bar from just above the letters to just below them: equal space top and bottom. */
+:lang(ka) .hl { background: linear-gradient(var(--color-hl), var(--color-hl)) 0 100% / 100% calc(100% - .18em) no-repeat; padding-bottom: .08em; }
 /* White bar on cyan: shorter than the line, so it never touches the line above on two-line headings. */
 .bg-cyan .hl { background: linear-gradient(var(--color-white), var(--color-white)) 0 70% / 100% 74% no-repeat; }
 /* Small coloured words (dates, little labels) */

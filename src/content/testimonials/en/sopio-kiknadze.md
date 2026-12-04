@@ -1,5 +1,5 @@
 ---
-# English translation of testimonials/ka/sopio-kiknadze.md (texts only).
+# English translation of testimonials/ka/sopio-kiknadze.md (texts only). Checked against the Georgian 2026-12-04.
 name: "Sopio Kiknadze"
 role: "Kiki’s Kitchen"
 ---
