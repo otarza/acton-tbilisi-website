@@ -2,7 +2,7 @@
 # English translation of studios/ka/ideas-to-action.md (texts only).
 name: "Middle School Studio"
 points:
-  - "Socratic discussions and real-world challenges"
-  - "Studio self-government and the \"peace table\""
-  - "Independent planning and badges"
+  - "Socratic circles and serious projects"
+  - "Running the studio is gradually handed over to the learners"
+  - "Freedom backed by responsibility"
 ---
