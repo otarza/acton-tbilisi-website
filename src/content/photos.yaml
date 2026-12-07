@@ -525,3 +525,15 @@
   alt: "ორი მოსწავლე მაგიდასთან ფერადი ხის თავსატეხის ფიგურებს აწყობს"
   consent: signed
   source: "Sent for the Spark Studio carousel, 2026-12-04"
+- id: ninia-lazare-cover
+  file: ninia-lazare-cover.jpg
+  alt: "ნინია და ლაზარე მთაში, ღრუბლების ფონზე ჩახუტებულები იღიმიან"
+  consent: signed  # the boy is an enrolled learner (school contract); the adult is the author, who sent the photo
+  source: "Sent by Vakho for Ninia Nadiradze's article, 2026-12-07 (Ninia__Lazare.jpg)"
+  note: cover of articles/ninia-freedom
+- id: author-ninia-nadiradze
+  file: ninia-nadiradze.webp
+  alt: "პორტრეტი: ნინია ნადირაძე"
+  consent: none-needed
+  source: "Cropped from Ninia__Lazare.jpg, 2026-12-07"
+  note: author avatar
