@@ -537,3 +537,33 @@
   consent: none-needed
   source: "Cropped from Ninia__Lazare.jpg, 2026-12-07"
   note: author avatar
+- id: nikoli-family-rules
+  file: nikoli-family-rules.jpg
+  alt: "ოჯახის წესების ფერადი ფურცლები კედელზე: „მშვიდად ვლაპარაკობ“ და სხვა შეთანხმებები"
+  consent: none-needed  # no people, posters only
+  source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
+  note: cover of articles/nikoli-why-acton (left part of the wide photo)
+- id: nikoli-family-rules-wide
+  file: nikoli-family-rules-wide.jpg
+  alt: "ოჯახის წესების ფერადი ფურცლები კედელზე, თითოეულ წესს თავისი ნახატი აქვს"
+  consent: none-needed  # no people, posters only
+  source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
+  note: body photo in articles/nikoli-why-acton
+- id: nikoli-stairs
+  file: nikoli-stairs.jpg
+  alt: "გოგონა ყვითელ კაბაში ბუშტებით ხელში სკოლის კიბეზე დგას"
+  consent: signed  # enrolled learner (school contract); photo sent by her parent
+  source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
+  note: body photo in articles/nikoli-why-acton
+- id: nikoli-reading-corner
+  file: nikoli-reading-corner.jpg
+  alt: "მოსწავლეები და მეგზური სტუდიის კუთხეში ბინბეგებზე სხედან და წიგნებს კითხულობენ"
+  consent: signed  # enrolled learners (school contract)
+  source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
+  note: body photo in articles/nikoli-why-acton
+- id: nikoli-whiteboard
+  file: nikoli-whiteboard.jpg
+  alt: "გოგონა სტუდიაში სკამზე წამოწოლილი დაფას უყურებს"
+  consent: signed  # enrolled learner (school contract)
+  source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
+  note: body photo in articles/nikoli-why-acton
