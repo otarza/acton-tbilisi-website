@@ -1,5 +1,5 @@
 ---
-# English translation of studios/ka/explorers.md (texts only; ages, photos and colour come from the Georgian file).
+# English translation of studios/ka/explorers.md (texts only; ages, photos and colour come from the Georgian file). Checked against the Georgian 2026-12-07 (only photos changed there).
 name: "Elementary Studio"
 points:
   - "Play hard and learn hard!"

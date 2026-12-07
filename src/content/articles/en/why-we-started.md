@@ -1,5 +1,5 @@
 ---
-# English translation of articles/ka/why-we-started.md (text by Vakho). Date, author, topics and cover come from the Georgian file.
+# English translation of articles/ka/why-we-started.md (text by Vakho). Date, author, topics and cover come from the Georgian file. Checked against the Georgian 2026-12-07 (only photos changed there).
 title: "Why we started the school"
 description: "Why we started the school, why we chose the Acton model, and what we offer families today."
 ---
