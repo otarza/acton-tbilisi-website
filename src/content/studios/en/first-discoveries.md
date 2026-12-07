@@ -1,5 +1,5 @@
 ---
-# English translation of studios/ka/first-discoveries.md (texts only).
+# English translation of studios/ka/first-discoveries.md (texts only). Checked against the Georgian 2026-12-07 (only photos changed there).
 name: "Spark Studio"
 points:
   - "We play a lot, and we learn through play!"
