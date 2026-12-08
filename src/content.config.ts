@@ -107,22 +107,8 @@ const homePage = defineCollection({
       badges: z.array(z.object({ label: z.string(), color: z.enum(['blue', 'teal', 'red', 'gold']) })),
       exhibitionText: z.string(),
     }),
-    fit: sectionHeading.extend({
-      forYou: z.array(z.string()),
-      notForYou: z.array(z.string()),
-      quiz: z.object({
-        title: z.string(),
-        intro: z.string(),
-        audiences: z.array(
-          z.object({
-            label: z.string(),
-            questions: z.array(z.object({ q: z.string(), options: z.array(z.string()).length(3) })),
-            verdicts: z.object({ yes: z.string(), maybe: z.string(), no: z.string() }),
-          }),
-        ),
-        verdictLabels: z.object({ yes: z.array(z.string()), maybe: z.array(z.string()), no: z.array(z.string()) }),
-      }),
-    }),
+    /** Homepage quiz section: heading only. The quiz itself (questions, results…) is in pages/<lang>/quiz.yaml. */
+    fit: sectionHeading,
     videos: sectionHeading.extend({
       note: z.string(),
       items: z.array(
@@ -215,6 +201,41 @@ const editorialPages = defineCollection({
     label: z.string().optional(),
     title: z.string().optional(),
     cta: z.object({ title: z.string(), text: z.string(), button: z.string(), href: z.string().default('/#join') }).optional(),
+  }),
+});
+
+/** Quiz page (/quiz), also shown in the homepage section `fit`. Scoring rules: comments in pages/ka/quiz.yaml. */
+const quizQuestion = z.object({ q: z.string(), options: z.array(z.string()).length(3) });
+const quizPage = defineCollection({
+  loader: glob({ pattern: 'ka/quiz.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    hero: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
+    start: z.object({
+      question: z.string(), parent: z.string(), student: z.string(),
+      invite: z.object({ toChild: z.string(), toParent: z.string(), fromChild: z.string() }),
+    }),
+    topics: z.array(z.object({ name: z.string(), stances: z.array(z.string()).length(3), parent: quizQuestion, student: quizQuestion })).length(9),
+    results: z.array(z.object({
+      min: z.number().int().min(0).max(18),
+      parent: z.object({ name: z.string(), text: z.string() }),
+      student: z.object({ name: z.string(), text: z.string() }),
+      fit: z.object({ label: z.string(), text: z.string(), buttons: z.array(z.object({ label: z.string(), href: z.string() })).default([]) }),
+    })).min(1),
+    result: z.object({
+      kicker: z.object({ parent: z.string(), student: z.string() }),
+      fitTitle: z.string(), childNow: z.string(), childLink: z.string(), sendTitle: z.string(), sendText: z.string(),
+      parentNow: z.string(), parentLink: z.string(),
+    }),
+    shareText: z.object({ toParent: z.string(), toChild: z.string(), fromChild: z.string() }),
+    compare: z.object({
+      parentStudent: z.object({ kicker: z.string(), headline: z.string() }),
+      parentParent: z.object({ kicker: z.string(), headline: z.string() }),
+      studentStudent: z.object({ kicker: z.string(), headline: z.string() }),
+      labels: z.object({ parent: z.string(), student: z.string(), youParent: z.string(), otherParent: z.string(), youStudent: z.string(), otherStudent: z.string() }),
+      same: z.string(), sameNone: z.string(), diff: z.string(), diffNote: z.string(), diffNone: z.string(),
+    }),
+    story: z.object({ button: z.string(), myType: z.string(), match: z.string(), cta: z.string() }),
   }),
 });
 
@@ -562,4 +583,4 @@ const translations = defineCollection({
   schema: z.record(z.string(), z.unknown()),
 });
 
-export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos, translations };
+export const collections = { settings, homePage, aboutPage, privacyPage, pricePage, faqPage, questionsPage, quizPage, editorialPages, clubsPage, clubs, studios, faq, questions, team, testimonials, articles, articlesPage, photos, translations };

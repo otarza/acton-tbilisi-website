@@ -83,76 +83,8 @@ progress:
   exhibitionText: "The children present their quest. Parents, you are invited."
 
 fit:
-  label: "Honestly, who it is for"
-  title: "Not for everyone. Maybe just right for you"
-  forYou:
-    - "You want your child to lead their own learning"
-    - "You believe mistakes are part of learning"
-    - "You want to be part of the school community"
-  notForYou:
-    - "Grades and rankings matter most to you"
-    - "You want the teacher to explain everything"
-    - "Your child's independence worries you"
-  quiz:
-    title: "Find out whether this school is right for you!"
-    intro: "Separate versions for parents and for learners. We don't store your answers."
-    verdictLabels:
-      yes: ["A good fit", "This is your place!"]
-      maybe: ["Maybe", "Maybe"]
-      no: ["Probably not", "Probably not"]
-    audiences:
-      - label: "For parents"
-        questions:
-          - q: "When your child makes a mistake, you…"
-            options:
-              - "let them find the way out themselves"
-              - "help, but don't do it for them"
-              - "correct it so it doesn't happen again"
-          - q: "How important are grades to you?"
-            options:
-              - "I don't need them, I'd rather see the work"
-              - "Nice to have, but not the main thing"
-              - "Very important"
-          - q: "In their free time, your child…"
-            options:
-              - "comes up with something to do on their own"
-              - "sometimes needs a nudge"
-              - "prefers someone to tell them"
-          - q: "Are you ready to be an active member of the school community?"
-            options:
-              - "Yes, I'd like that"
-              - "From time to time"
-              - "I don't have time for that"
-        verdicts:
-          yes: "You trust your child's independence and see mistakes as part of learning. That is exactly how our studio works."
-          maybe: "You like a lot of it, and some of it worries you. That's normal. The trial period is the best way to find out."
-          no: "Honestly: it looks like a more structured school would suit you better. If you are still curious, we'd be happy to talk."
-      - label: "For learners"
-        questions:
-          - q: "When something doesn't work out, you…"
-            options:
-              - "try a different way"
-              - "ask someone for help"
-              - "give up"
-          - q: "Which do you like more?"
-            options:
-              - "Coming up with my own project"
-              - "Playing with friends"
-              - "Being told what to do"
-          - q: "Who should write the rules?"
-            options:
-              - "Us, the learners, together"
-              - "Learners and grown-ups"
-              - "Only grown-ups"
-          - q: "What would you like to sell at the market?"
-            options:
-              - "Something I made myself"
-              - "I don't know yet"
-              - "The market doesn't interest me"
-        verdicts:
-          yes: "You love your own ideas and you're not afraid to try. Come and spend the trial period with us."
-          maybe: "You'll like some things, and some will be new. The trial period is the best way to find out."
-          no: "Maybe you'd prefer a different school right now, and that's fine. You can still come and visit us."
+  label: "Quiz — who our school is for"
+  title: "What kind of parent are you, and what kind of school suits your family?!"
 
 videos:
   label: "Video"

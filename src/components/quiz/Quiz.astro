@@ -1,0 +1,421 @@
+---
+/**
+ * "What kind of school do you really need?" quiz: parent or learner, 9 questions, 4 result types, and a comparison of
+ * two people's answers that travels in the link (/quiz?from=parent&a=212012221&to=student), so no server is needed.
+ * Used on /quiz and in the homepage section `fit`. Copy: pages/<lang>/quiz.yaml (scoring rules are explained there).
+ * Interface words: src/i18n/ui.ts → quiz.
+ */
+import { getPage, getSettings } from '@/lib/content';
+import Button from '@/components/ui/Button.astro';
+import { t } from '@/i18n/ui';
+import { langOf, localizePath } from '@/i18n/routing';
+
+interface Props { /** show the short intro line (the /quiz page shows it in its hero instead) */ showLead?: boolean }
+const { showLead = false } = Astro.props;
+const lang = langOf(Astro);
+const q = await getPage('quizPage', lang);
+const s = await getSettings(lang);
+const ui = t(lang).quiz;
+const quizPath = localizePath('/quiz', lang);
+const storyUrl = (() => { const u = new URL(quizPath, Astro.site); return u.host + u.pathname; })();
+const data = {
+  topics: q.topics,
+  results: [...q.results].sort((a, b) => b.min - a.min).map((r) => ({ ...r, fit: { ...r.fit, buttons: r.fit.buttons.map((b) => ({ ...b, href: localizePath(b.href, lang) })) } })),
+  start: q.start, result: q.result, shareText: q.shareText, compare: q.compare, story: q.story,
+  title: q.hero.title, school: s.schoolNameShort, quizPath, storyUrl, ui,
+};
+---
+<div class="card card--float qz" data-quiz={JSON.stringify(data)}>
+  <div class="stack qz__screen" style="--stack-gap: 18px" data-screen="intro">
+    <b class="accent small">{ui.meta}</b>
+    {showLead && <p class="lead qz__lead">{q.hero.lead}</p>}
+    <p class="qz__invite" data-invite hidden></p>
+    <noscript><p class="qz__invite">{ui.noJs}</p></noscript>
+    <div class="stack" style="--stack-gap: 14px" data-js-only hidden>
+      <h3 class="display qz__ask">{q.start.question}</h3>
+      <div class="qz__roles">
+        <Button size="lg" data-role="parent">{q.start.parent}</Button>
+        <Button size="lg" variant="soft" data-role="student">{q.start.student}</Button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack qz__screen" style="--stack-gap: 18px" data-screen="question" hidden>
+    <div class="qz__top">
+      <button type="button" class="qz__back" data-back aria-label={ui.back}>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <span class="small muted qz__count" data-count></span>
+      <div class="qz__bar" role="progressbar" aria-label={ui.progress} aria-valuemin="0" data-bar><span data-bar-fill></span></div>
+    </div>
+    <h3 class="display qz__q" tabindex="-1" data-question></h3>
+    <div class="stack" style="--stack-gap: 10px" data-options></div>
+  </div>
+
+  <div class="stack qz__screen" style="--stack-gap: 22px" data-screen="result" hidden></div>
+  <div class="stack qz__screen" style="--stack-gap: 22px" data-screen="compare" hidden></div>
+  <p class="sr-only" aria-live="polite" data-status></p>
+</div>
+
+<script>
+  type Role = 'parent' | 'student';
+  type Q = { q: string; options: string[] };
+  type Topic = { name: string; stances: string[]; parent: Q; student: Q };
+  type Person = { name: string; text: string };
+  type Result = { min: number; parent: Person; student: Person; fit: { label: string; text: string; buttons: { label: string; href: string }[] } };
+  type Pair = { kicker: string; headline: string };
+  type Data = {
+    topics: Topic[]; results: Result[]; title: string; school: string; quizPath: string; storyUrl: string;
+    start: { invite: Record<'toChild' | 'toParent' | 'fromChild', string> };
+    result: { kicker: Record<Role, string>; fitTitle: string; childNow: string; childLink: string; sendTitle: string; sendText: string; parentNow: string; parentLink: string };
+    shareText: { toParent: string; toChild: string; fromChild: string };
+    compare: { parentStudent: Pair; parentParent: Pair; studentStudent: Pair; labels: Record<'parent' | 'student' | 'youParent' | 'otherParent' | 'youStudent' | 'otherStudent', string>; same: string; sameNone: string; diff: string; diffNote: string; diffNone: string };
+    story: { button: string; myType: string; match: string; cta: string };
+    ui: { restart: string; copyLink: string; copied: string; copiedMessenger: string; storyMaking: string };
+  };
+  type Answers = { role: Role; a: number[] };
+  type Story = { kicker: string; big: string; bigIsNumber?: boolean; under?: string; lines: string[] };
+
+  const ROLES: Role[] = ['parent', 'student'];
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = () => matchMedia('(pointer: coarse)').matches;
+
+  /** Tiny element builder: h('p', { class: 'x' }, 'text', child). Text is always set as text, never as HTML. */
+  function h(tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string | null | false)[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    for (const k of kids) if (k) el.append(k);
+    return el;
+  }
+  const btn = (label: string, cls: string, onClick: () => void) => {
+    const b = h('button', { type: 'button', class: cls }, label) as HTMLButtonElement;
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  const put = (el: HTMLElement, ...kids: (Node | null | false)[]) => el.replaceChildren(...kids.filter((k): k is Node => !!k));
+  const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const d: Data = JSON.parse(root.dataset.quiz!);
+    const N = d.topics.length;
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const screens = root.querySelectorAll<HTMLElement>('[data-screen]');
+    const status = $('[data-status]');
+
+    let role: Role = 'parent';
+    let answers: number[] = [];
+    let orders: number[][] = [];
+    let step = 0;
+    let first: Answers | null = null; // the other person's answers (from the link, or filled first on this device)
+
+    // A comparison link: ?from=parent&a=212012221&to=student
+    const params = new URLSearchParams(location.search);
+    const from = params.get('from') as Role | null;
+    const a = params.get('a') ?? '';
+    if (from && ROLES.includes(from) && new RegExp(`^[012]{${N}}$`).test(a)) first = { role: from, a: [...a].map(Number) };
+    const to = params.get('to') as Role | null;
+
+    const show = (name: string, focus?: HTMLElement) => {
+      screens.forEach((sc) => (sc.hidden = sc.dataset.screen !== name));
+      const top = root.getBoundingClientRect().top;
+      if (top < 0) root.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      if (focus) focus.focus({ preventScroll: true });
+    };
+    const say = (text: string) => { status.textContent = text; };
+    const score = (xs: number[]) => xs.reduce((s, x) => s + x, 0);
+    const resultFor = (xs: number[]) => d.results.find((r) => score(xs) >= r.min) ?? d.results[d.results.length - 1];
+    const linkFor = (toRole: Role) => `${location.origin}${d.quizPath}?from=${role}&a=${answers.join('')}&to=${toRole}`;
+
+    /* ---------- Intro ---------- */
+    const showIntro = () => {
+      const invite = $('[data-invite]');
+      invite.hidden = !first;
+      if (first) invite.textContent = d.start.invite[first.role === 'student' ? 'fromChild' : to === 'student' ? 'toChild' : 'toParent'];
+      show('intro');
+    };
+    $('[data-js-only]').hidden = false;
+    root.querySelectorAll<HTMLButtonElement>('[data-role]').forEach((b) => b.addEventListener('click', () => start(b.dataset.role as Role)));
+    if (to && ROLES.includes(to) && first) {
+      // Put the role the link was meant for first and make it the main button.
+      const wanted = $(`[data-role="${to}"]`), other = $(`[data-role="${to === 'parent' ? 'student' : 'parent'}"]`);
+      wanted.classList.replace('btn--soft', 'btn--primary'); other.classList.replace('btn--primary', 'btn--soft');
+      wanted.parentElement!.prepend(wanted);
+    }
+
+    /* ---------- Questions ---------- */
+    const start = (r: Role) => {
+      role = r; answers = []; step = 0;
+      orders = d.topics.map(() => shuffle([0, 1, 2]));
+      renderQuestion();
+    };
+    const renderQuestion = () => {
+      const qn = d.topics[step][role];
+      $('[data-count]').textContent = `${step + 1} / ${N}`;
+      const bar = $('[data-bar]');
+      bar.setAttribute('aria-valuemax', String(N)); bar.setAttribute('aria-valuenow', String(step + 1));
+      $('[data-bar-fill]').style.width = `${((step + 1) / N) * 100}%`;
+      const qEl = $('[data-question]');
+      qEl.textContent = qn.q;
+      qEl.classList.remove('pop'); void qEl.offsetWidth; qEl.classList.add('pop');
+      const opts = $('[data-options]');
+      opts.replaceChildren(...orders[step].map((level) => {
+        const b = btn(qn.options[level], 'qz__opt', () => choose(level));
+        if (answers[step] === level) b.setAttribute('aria-current', 'true');
+        return b;
+      }));
+      show('question', qEl);
+    };
+    const choose = (level: number) => {
+      answers[step] = level;
+      step++;
+      if (step < N) renderQuestion();
+      else if (first) renderCompare(first, { role, a: [...answers] });
+      else renderResult();
+    };
+    $('[data-back]').addEventListener('click', () => { if (step > 0) { step--; renderQuestion(); } else showIntro(); });
+
+    const restart = () => {
+      first = null;
+      if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+      showIntro();
+    };
+    /** The same device: this person's answers become "first", and the other person starts the quiz. */
+    const handOver = (next: Role) => { first = { role, a: [...answers] }; start(next); };
+
+    /* ---------- Sharing ---------- */
+    const copy = async (text: string, okText = d.ui.copied) => {
+      try { await navigator.clipboard.writeText(text); say(okText); } catch { say(text); }
+      flash(okText);
+    };
+    let flashEl: HTMLElement | null = null;
+    const flash = (text: string) => {
+      flashEl?.remove();
+      flashEl = h('span', { class: 'qz__ok' }, text);
+      const host = root.querySelector('[data-screen]:not([hidden]) [data-share-host]') ?? root;
+      host.append(flashEl);
+      const el = flashEl;
+      setTimeout(() => el.remove(), 3500);
+    };
+    const shareRow = (url: string, message: string) => {
+      const row = h('div', { class: 'qz__share', 'data-share-host': '' });
+      row.append(
+        btn(d.ui.copyLink, 'btn btn--ghost btn--sm', () => copy(url)),
+        btn('Messenger', 'btn btn--ghost btn--sm', () => {
+          if (coarse()) { location.href = `fb-messenger://share/?link=${encodeURIComponent(url)}`; return; }
+          copy(url, d.ui.copiedMessenger);
+          window.open('https://www.messenger.com/', '_blank', 'noopener');
+        }),
+        h('a', { class: 'btn btn--ghost btn--sm', href: `https://wa.me/?text=${encodeURIComponent(`${message} ${url}`)}`, target: '_blank', rel: 'noopener' }, 'WhatsApp'),
+      );
+      return row;
+    };
+    const footer = (story: Story) => h('div', { class: 'qz__foot' },
+      btn(d.story.button, 'btn btn--soft', () => makeStory(story)),
+      btn(d.ui.restart, 'btn btn--ghost', restart),
+    );
+
+    /* ---------- Result ---------- */
+    const fitBlock = (r: Result) => h('div', { class: 'qz__fit stack', style: '--stack-gap: 12px' },
+      h('b', { class: 'qz__fit-t' }, d.result.fitTitle),
+      h('span', { class: 'tag tag--blue' }, r.fit.label),
+      h('p', {}, r.fit.text),
+      r.fit.buttons.length > 0 && h('div', { class: 'row', style: '--row-gap: 10px' },
+        ...r.fit.buttons.map((b, i) => h('a', { class: `btn ${i === 0 ? 'btn--primary' : 'btn--ghost'}`, href: b.href }, b.label))),
+    );
+    const renderResult = () => {
+      const r = resultFor(answers);
+      const me = r[role];
+      const name = h('h3', { class: 'display qz__name', tabindex: '-1' }, me.name);
+      const sc = $('[data-screen="result"]');
+      const compareBox = h('div', { class: 'qz__cmp stack', style: '--stack-gap: 14px' });
+      if (role === 'parent') {
+        compareBox.append(
+          btn(d.result.childNow, 'btn btn--primary btn--lg qz__big', () => handOver('student')),
+          h('div', { 'data-share-host': '' }, btn(d.result.childLink, 'qz__link', () => copy(linkFor('student')))),
+          h('div', { class: 'qz__send stack', style: '--stack-gap: 8px' },
+            h('b', { class: 'qz__send-t' }, d.result.sendTitle),
+            h('p', { class: 'small muted' }, d.result.sendText),
+            shareRow(linkFor('parent'), d.shareText.toParent)),
+        );
+      } else {
+        compareBox.append(
+          btn(d.result.parentNow, 'btn btn--primary btn--lg qz__big', () => handOver('parent')),
+          h('div', { class: 'qz__send stack', style: '--stack-gap: 8px' },
+            h('b', { class: 'qz__send-t' }, d.result.parentLink),
+            shareRow(linkFor('parent'), d.shareText.fromChild)),
+        );
+      }
+      put(sc,
+        h('div', { class: 'stack pop', style: '--stack-gap: 10px' },
+          h('b', { class: 'accent small' }, d.result.kicker[role]), name, h('p', { class: 'qz__text' }, me.text)),
+        role === 'parent' ? fitBlock(r) : null,
+        compareBox,
+        footer({ kicker: d.story.myType, big: me.name, under: me.text, lines: [] }),
+      );
+      show('result', name);
+    };
+
+    /* ---------- Comparison ---------- */
+    const renderCompare = (x: Answers, me: Answers) => {
+      const L = d.compare.labels;
+      const mixed = x.role !== me.role;
+      const pair = mixed ? d.compare.parentStudent : me.role === 'parent' ? d.compare.parentParent : d.compare.studentStudent;
+      // The two people in display order, with their labels: parent before child; otherwise "you" first.
+      const people = mixed
+        ? (x.role === 'parent' ? [x, me] : [me, x]).map((p) => ({ ...p, label: L[p.role] }))
+        : [{ ...me, label: me.role === 'parent' ? L.youParent : L.youStudent }, { ...x, label: x.role === 'parent' ? L.otherParent : L.otherStudent }];
+      const diffs = d.topics.map((_, i) => Math.abs(x.a[i] - me.a[i]));
+      const pct = Math.round((100 * diffs.reduce((s, v) => s + (1 - v / 2), 0)) / N);
+      const same = d.topics.filter((_, i) => diffs[i] === 0);
+      const most = diffs.map((v, i) => ({ v, i })).filter((o) => o.v > 0).sort((p, q) => q.v - p.v || p.i - q.i).slice(0, 2);
+      const headline = h('h3', { class: 'display qz__headline', tabindex: '-1' }, pair.headline.replace('{p}', String(pct)));
+      const types = people.map((p) => `${p.label}: ${resultFor(p.a)[p.role].name}`);
+
+      const sc = $('[data-screen="compare"]');
+      put(sc,
+        h('div', { class: 'stack pop', style: '--stack-gap: 10px' },
+          h('b', { class: 'accent small' }, pair.kicker),
+          h('span', { class: 'display qz__pct', 'aria-hidden': 'true' }, `${pct}%`),
+          headline,
+          h('div', { class: 'row', style: '--row-gap: 8px' }, ...types.map((tx) => h('span', { class: 'tag tag--navy qz__type' }, tx)))),
+        h('div', { class: 'stack', style: '--stack-gap: 10px' },
+          h('h4', { class: 'qz__h4' }, d.compare.same),
+          same.length
+            ? h('ul', { class: 'qz__chips' }, ...same.map((tp) => h('li', { class: 'tag tag--green' }, tp.name)))
+            : h('p', {}, d.compare.sameNone)),
+        h('div', { class: 'stack', style: '--stack-gap: 10px' },
+          h('h4', { class: 'qz__h4' }, d.compare.diff),
+          most.length ? h('p', { class: 'small muted' }, d.compare.diffNote) : null,
+          most.length
+            ? h('div', { class: 'qz__diffs' }, ...most.map(({ i }) => h('div', { class: 'qz__diff' },
+                h('b', {}, d.topics[i].name),
+                ...people.map((p) => h('p', { class: 'small' }, h('span', { class: 'muted' }, `${p.label}: `), d.topics[i].stances[p.a[i]])))))
+            : h('p', {}, d.compare.diffNone)),
+        me.role === 'parent' ? fitBlock(resultFor(me.a)) : null,
+        footer({ kicker: pair.kicker, big: `${pct}%`, bigIsNumber: true, under: d.story.match, lines: types }),
+      );
+      show('compare', headline);
+    };
+
+    /* ---------- Story picture (1080×1920 PNG) ---------- */
+    const makeStory = async (st: Story) => {
+      say(d.ui.storyMaking);
+      const css = getComputedStyle(document.documentElement);
+      const c = (v: string) => css.getPropertyValue(v).trim();
+      const family = getComputedStyle(document.body).fontFamily;
+      await Promise.all(['400', '700', '900'].map((w) => document.fonts.load(`${w} 60px ${family}`).catch(() => null)));
+      const W = 1080, H = 1920, X = 96;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const g = cv.getContext('2d')!;
+      const font = (w: number, size: number) => { g.font = `${w} ${size}px ${family}`; };
+      const wrap = (text: string, max: number) => {
+        const out: string[] = []; let line = '';
+        for (const word of text.split(/\s+/)) {
+          const t = line ? `${line} ${word}` : word;
+          if (g.measureText(t).width > max && line) { out.push(line); line = word; } else line = t;
+        }
+        if (line) out.push(line);
+        return out;
+      };
+      const lines = (text: string, w: number, size: number, lh: number, y: number, color: string, max = W - 2 * X, limit = 99) => {
+        font(w, size); g.fillStyle = color;
+        let ls = wrap(text, max);
+        if (ls.length > limit) { ls = ls.slice(0, limit); ls[limit - 1] += '…'; }
+        ls.forEach((l, i) => g.fillText(l, X, y + i * lh));
+        return y + ls.length * lh;
+      };
+      // Cyan background (navy text only on cyan), a big "?" and a white card.
+      g.fillStyle = c('--color-cyan'); g.fillRect(0, 0, W, H);
+      font(900, 1100); g.fillStyle = c('--color-qmark'); g.textBaseline = 'alphabetic'; g.fillText('?', W - 560, 980);
+      g.textBaseline = 'top';
+      lines(d.school, 800, 40, 50, 120, c('--color-navy'));
+      const titleEnd = lines(d.title, 900, 78, 94, 220, c('--color-navy'));
+      // The white card: its content is laid out twice, first only to measure its height, then drawn,
+      // so the card fits the text and sits in the middle of the space between the title and the address.
+      const top = titleEnd + 60, bottom = 1590, IX = X + 40, IW = W - 2 * IX;
+      let paint = false;
+      const inner = (text: string, w: number, size: number, lh: number, y: number, color: string, limit = 99) => {
+        font(w, size); g.fillStyle = color;
+        let ls = wrap(text, IW);
+        if (ls.length > limit) { ls = ls.slice(0, limit); ls[limit - 1] += '…'; }
+        if (paint) ls.forEach((l, i) => g.fillText(l, IX, y + i * lh));
+        return y + ls.length * lh;
+      };
+      const content = (y0: number) => {
+        let y = inner(st.kicker, 800, 42, 54, y0 + 72, c('--color-blue'));
+        if (st.bigIsNumber) {
+          y = inner(st.big, 900, 280, 290, y + 20, c('--color-hl'));
+          y = inner(st.under ?? '', 800, 52, 64, y, c('--color-navy'));
+          y += 30;
+          for (const l of st.lines) y = inner(l, 700, 40, 54, y + 10, c('--color-ink'), 2);
+        } else {
+          y = inner(st.big, 900, 100, 112, y + 30, c('--color-navy'), 3);
+          y = inner(st.under ?? '', 400, 42, 60, y + 36, c('--color-ink'), 8);
+        }
+        return y + 72 - y0;
+      };
+      const cardH = Math.min(content(0), bottom - top);
+      const cardY = top + Math.max(0, (bottom - top - cardH) / 2);
+      g.fillStyle = c('--color-white'); g.beginPath(); g.roundRect(64, cardY, W - 128, cardH, 56); g.fill();
+      paint = true;
+      content(cardY);
+      lines(d.story.cta, 800, 46, 58, 1650, c('--color-navy'));
+      lines(d.storyUrl, 900, 58, 70, 1730, c('--color-navy'));
+
+      cv.toBlob(async (blob) => {
+        if (!blob) return;
+        const name = 'acton-quiz-story.png';
+        const file = new File([blob], name, { type: 'image/png' });
+        if (coarse() && navigator.canShare?.({ files: [file] })) {
+          try { await navigator.share({ files: [file] }); say(''); return; } catch { /* fall back to a download */ }
+        }
+        const url = URL.createObjectURL(blob);
+        const link = h('a', { href: url, download: name }) as HTMLAnchorElement;
+        document.body.append(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        say('');
+      }, 'image/png');
+    };
+
+    showIntro();
+  }
+</script>
+
+<style>
+  .qz { max-width: 860px; width: 100%; }
+  .qz__screen[hidden], .qz [hidden] { display: none !important; }
+  .qz__lead { max-width: none; }
+  .qz__invite { background: var(--color-bg-ice); border-left: 4px solid var(--color-blue); border-radius: var(--radius-control); padding: 14px 18px; color: var(--color-navy); font-weight: 600; }
+  .qz__ask { font-size: var(--text-h3); }
+  .qz__roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .qz__top { display: flex; align-items: center; gap: 14px; }
+  .qz__back { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1.5px solid var(--color-line-strong); background: var(--color-white); color: var(--color-navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .qz__back:hover { border-color: var(--color-blue); background: var(--color-bg-ice); }
+  .qz__count { flex: none; font-weight: 700; min-width: 3.2em; }
+  .qz__bar { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--color-track); overflow: hidden; }
+  .qz__bar span { display: block; height: 100%; background: var(--color-blue); border-radius: inherit; transition: width .25s ease-out; }
+  .qz__q { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; outline: none; }
+  .qz :global(.qz__opt) { min-height: 64px; text-align: left; padding: 14px 20px; border-radius: var(--radius-control); border: 1.5px solid var(--color-line); background: var(--color-white); color: var(--color-navy); font: inherit; font-size: 17px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+  .qz :global(.qz__opt:hover) { border-color: var(--color-blue); background: var(--color-bg-ice); }
+  .qz :global(.qz__opt[aria-current="true"]) { border-color: var(--color-blue); background: var(--color-bg-ice); }
+  .qz :global(.qz__name), .qz :global(.qz__headline) { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; outline: none; }
+  .qz :global(.qz__headline) { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+  .qz :global(.qz__pct) { font-size: clamp(64px, 9vw, 104px); line-height: 1; color: var(--color-hl); }
+  .qz :global(.qz__text) { font-size: var(--text-lg); color: var(--color-navy); }
+  .qz :global(.qz__type) { font-size: var(--text-sm); padding: 6px 14px; }
+  .qz :global(.qz__fit) { background: var(--color-bg-sky); border-radius: var(--radius-control); padding: 22px; }
+  .qz :global(.qz__fit-t), .qz :global(.qz__send-t) { color: var(--color-navy); font-size: var(--text-lg); }
+  .qz :global(.qz__cmp) { border-top: 1px solid var(--color-line); padding-top: 22px; }
+  .qz :global(.qz__big) { width: 100%; }
+  .qz :global(.qz__link) { background: none; border: 0; padding: 8px 0; min-height: var(--tap); font: inherit; font-weight: 700; color: var(--color-blue-dark); text-decoration: underline; cursor: pointer; }
+  .qz :global(.qz__share) { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .qz :global(.qz__ok) { display: block; width: 100%; font-size: var(--text-sm); font-weight: 800; color: var(--tag-green-fg); }
+  .qz :global(.qz__foot) { display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--color-line); padding-top: 22px; }
+  .qz :global(.qz__h4) { font-size: var(--text-lg); color: var(--color-navy); }
+  .qz :global(.qz__chips) { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .qz :global(.qz__chips .tag) { font-size: var(--text-sm); padding: 6px 14px; }
+  .qz :global(.qz__diffs) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+  .qz :global(.qz__diff) { border: 1.5px solid var(--color-line); border-radius: var(--radius-control); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; color: var(--color-navy); }
+  @media (max-width: 860px) { .qz :global(.qz__opt) { font-size: 16px; } }
+</style>

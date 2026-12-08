@@ -1,0 +1,248 @@
+# QUIZ PAGE COPY (English). Translation of pages/ka/quiz.yaml: same structure, texts only.
+# Fields left out here (scores, links) come from the Georgian file. Lists match the Georgian ones item by item. See docs/I18N.md.
+
+seo:
+  title: "What kind of school do you really need?"
+  description: "A 2-minute quiz for parents and children — and at the end, compare your answers with each other."
+
+hero:
+  label: "Quiz"
+  title: "What kind of school do you really need?"
+  lead: "A 2-minute quiz for parents and children — and at the end, compare your answers with each other."
+
+start:
+  question: "Who is taking the quiz?"
+  parent: "I'm a parent"
+  student: "I'm a learner"
+  invite:
+    toChild: "Your parent has already taken the quiz. Now it's your turn — choose “I'm a learner”, and at the end you'll see how much your answers match."
+    toParent: "The person who sent you this link has already taken the quiz. Now it's your turn — choose “I'm a parent”, and at the end you'll see how much your views on school match."
+    fromChild: "Your child has already taken the quiz. Now it's your turn — choose “I'm a parent”, and at the end you'll see how much your answers match."
+
+topics:
+  - name: "Time and the school bell"
+    stances: ["A bell and a clear timetable", "A reminder now and then", "Managing their own time"]
+    parent:
+      q: "There is no bell at school — children manage their own time. What do you think?"
+      options:
+        - "A clear timetable and a bell give a child calm — they know exactly when to work and when to rest"
+        - "A bell isn't necessary, as long as an adult reminds them now and then how much time is left"
+        - "Taking charge of their own time teaches a child to organise themselves and to be responsible"
+    student:
+      q: "At school, no bell tells you that work time is over. How would that feel?"
+      options:
+        - "I'd rather have a bell — that way I always know exactly when to start and when to stop"
+        - "It would be nice if someone reminded me once how much time I have left, and I'd handle the rest"
+        - "I'd look at the clock and decide myself how much time to give each task and when to take a break"
+
+  - name: "Homework"
+    stances: ["Homework every day", "Homework only when needed", "A free evening"]
+    parent:
+      q: "How important is daily homework to you?"
+      options:
+        - "Important — it gives a child a steady routine, and I can see exactly what they learned"
+        - "Only when they need extra practice on something specific or didn't finish at school"
+        - "I'd rather they finish the main work at school and keep their time at home for family, play and their own interests"
+    student:
+      q: "You get home and there's no required homework. What do you think?"
+      options:
+        - "I'd rather know every day exactly what I have to do at home — that way I don't miss anything"
+        - "That's fine if I understood everything at school; whatever was hard, I'll look over on my own for a bit"
+        - "Great — I can rest, play, or get back to something I'm really into"
+
+  - name: "Books and reading"
+    stances: ["A set reading list", "Choosing from suggested books", "Finding books on their own"]
+    parent:
+      q: "How would you like your child to fall in love with reading?"
+      options:
+        - "Through a proven programme and a chosen list, so they read the important books in order"
+        - "An adult suggests a few good books, and the child picks one of them"
+        - "They find a book on the shelf themselves — one they can't wait to keep reading the next day"
+    student:
+      q: "There are lots of different books on the shelf. How would you choose what to read?"
+      options:
+        - "I'd ask the teacher which book is best for me to read today"
+        - "I'd ask for three good suggestions and pick one of them myself"
+        - "I'd leaf through a few and take the one that grabs me from the very first page"
+
+  - name: "Mixed-age group"
+    stances: ["A group of the same age", "Together only for projects", "A mixed-age group"]
+    parent:
+      q: "Your child's group includes children 1–2 years younger and older than them. What do you think?"
+      options:
+        - "I'd rather they learn with children their own age — the programme and pace are more even that way"
+        - "I like them working together on shared projects, but for the main learning I prefer peers"
+        - "I like it — that's how real life works: today they learn from an older child, tomorrow they help a younger one"
+    student:
+      q: "Your group has kids two years older and two years younger than you. What do you think?"
+      options:
+        - "I'd rather everyone in my group was my age — it's easier to understand each other"
+        - "I'd work together on projects, but every day I'd still rather be with kids my age"
+        - "Cool — I'll learn some things from older kids and show others to the younger ones, like in the yard"
+
+  - name: "Shared space and rules"
+    stances: ["Adults set the rules", "Adults set rules, kids share tasks", "Kids make their own agreement"]
+    parent:
+      q: "Who should set the rules, and how should children look after their shared room?"
+      options:
+        - "It's best if an adult assigns the rules and duties and checks them — that guarantees order"
+        - "An adult sets the main rules, and the children share out the daily tasks"
+        - "The children write their own agreement and keep it themselves — they take their own promises more seriously"
+    student:
+      q: "Your group can't agree on who tidies the room after work. What would you prefer?"
+      options:
+        - "The teacher gives everyone an exact job — then there's no arguing"
+        - "This time the teacher splits the jobs, and next week we try it ourselves"
+        - "We make a simple rota ourselves and try it out — we know best where everything goes"
+
+  - name: "Struggle and the adult's role"
+    stances: ["An adult shows the right way", "One hint", "Finding the way out alone"]
+    parent:
+      q: "A child is stuck on a hard problem or doesn't know the answer. What should the teacher do?"
+      options:
+        - "Clearly explain the right way and show an example, so the child doesn't get confused and can move on"
+        - "Give one hint and leave the rest of the steps to the child"
+        - "Instead of a ready answer, ask questions that get them thinking, and show where or from whom to find a solution"
+    student:
+      q: "You built a model bridge and it fell apart during the test. What do you do now?"
+      options:
+        - "I ask the teacher to show me exactly where I went wrong and how to fix it"
+        - "With the teacher or a friend, I come up with two options and try one of them"
+        - "First I look closely at where it broke and build it again — I want to figure out why myself"
+
+  - name: "Disagreement in a team"
+    stances: ["An adult decides", "An adult helps start the talk", "Kids agree on their own"]
+    parent:
+      q: "Your child and their teammate can't agree on how to continue a project. What would you prefer?"
+      options:
+        - "An adult listens to both and uses their experience to decide which way is better"
+        - "An adult helps them start the conversation, but leaves the final agreement to the children"
+        - "The children listen to each other and find a solution themselves — that's the real lesson in negotiation"
+    student:
+      q: "There's an hour left before your project presentation, and your team can't agree on what to change. What do you do?"
+      options:
+        - "I ask the teacher to decide what's best while we still have time"
+        - "I ask the teacher to help us pick the single most important problem, and we handle the rest"
+        - "We quickly agree as a team on what we can fix in time and what we'll explain to the guests"
+
+  - name: "Assessment and progress"
+    stances: ["Grades and scores", "Teacher feedback and work samples", "A portfolio, no grades"]
+    parent:
+      q: "How would you like to know whether your child has really made progress?"
+      options:
+        - "Through clear scores and grades, so I can see exactly how they compare with a common standard"
+        - "The teacher assesses their progress, and my child shows me their work at a meeting"
+        - "Without grades — my child presents a portfolio and explains what they learned and what still needs work"
+    student:
+      q: "At the end of the school week, how do you want to find out whether you made progress?"
+      options:
+        - "Get an exact grade — that way it's easy to see how well I worked"
+        - "The teacher tells me what went well, and I show my best piece of work"
+        - "Compare my old work with my new work and see for myself what I can do better today"
+
+  - name: "The main outcome of school"
+    stances: ["Solid knowledge and top results", "Knowing their own strengths", "Being able to learn anything new"]
+    parent:
+      q: "Your child is finishing school. Which words would make you happiest to hear?"
+      options:
+        - "“I gained solid academic knowledge, finished with high results, and I'm ready for any exam”"
+        - "“I know what I'm good at; when I face an important choice, I can share my view and make a sensible decision”"
+        - "“I tried lots of things and I know what interests me. When I don't know something, I'm not afraid — I can figure it out and take the first step”"
+    student:
+      q: "Imagine a big stage of school is over. What do you most want to take with you?"
+      options:
+        - "Good grades and the calm of knowing I learned every subject well"
+        - "Knowing what I'm good at and how to choose my next path from good options"
+        - "That I tried lots of things, found what I'm into, and know how to learn anything new"
+
+results:
+  - parent:
+      name: "The Compass Giver"
+      text: "You believe that challenge and choice make a person stronger. You give your child trust and space."
+    student:
+      name: "The Independent Explorer"
+      text: "You love working on your own ideas, experimenting and finding answers yourself."
+    fit:
+      label: "A strong match"
+      text: "Your view is very close to how Acton Academy Saburtalo works: in the studio, the guide doesn't hand out ready answers, and learners get used to responsibility and their own pace. It's worth coming to see us in person."
+      buttons:
+        - label: "Request a meeting"
+        - label: "Find out how the school works"
+  - parent:
+      name: "The Supportive Partner"
+      text: "You want your child to grow up independent, but you also value sensible support and clear boundaries."
+    student:
+      name: "The Team Captain"
+      text: "You love freedom and teamwork, but a good sense of direction helps you too."
+    fit:
+      label: "A good match"
+      text: "People often think that at Acton “anything goes”, but in fact freedom rests on clear agreements and safe boundaries. See how the guide's role and our badge system work."
+      buttons:
+        - label: "See how we learn"
+  - parent:
+      name: "The Keeper of Balance"
+      text: "You value your child's choices, but predictable order, adult involvement and a steady rhythm matter to you too."
+    student:
+      name: "The Careful Discoverer"
+      text: "New things interest you, but you feel calmer when you know the rules and steps in advance."
+    fit:
+      label: "A partial match"
+      text: "You may like a lot about our school, but having no grades and no required homework may raise natural questions at first. The best way is to look through the frequently asked questions first, or to try the environment in our after-school clubs."
+      buttons:
+        - label: "See frequently asked questions"
+        - label: "Explore the clubs"
+  - parent:
+      name: "The Architect of Structure"
+      text: "You value a clear plan, discipline, guidance from an experienced teacher and transparent assessment."
+    student:
+      name: "The Precise Master"
+      text: "You love order, a clear goal and the calm of knowing exactly what is expected of you."
+    fit:
+      label: "An honest answer"
+      text: "Our model probably won't match your expectations — and that's completely fine. You value clear structure, grades and a classic routine, which a strong traditional school will provide much better. Still, it would be really interesting to see how your child answers!"
+
+result:
+  kicker:
+    parent: "Your type"
+    student: "Your type"
+  fitTitle: "Is Acton Academy right for you?"
+  childNow: "Now let your child take it"
+  childLink: "or send your child the link"
+  sendTitle: "Send it to your partner or a friend"
+  sendText: "See how much your views on school match."
+  parentNow: "Compare with your parent's answers!"
+  parentLink: "or send the link to your parent"
+
+shareText:
+  toParent: "Mum vs. Dad — how much do our views on school match? Take the quiz and see:"
+  toChild: "Take this quiz and let's see how much our ideas of the perfect school match:"
+  fromChild: "Take this quiz and let's see how much our ideas of the perfect school match:"
+
+compare:
+  parentStudent:
+    kicker: "Parent vs. child"
+    headline: "Your and your child's ideas of the perfect school match by {p}%!"
+  parentParent:
+    kicker: "Mum vs. Dad"
+    headline: "Your views on school match by {p}%!"
+  studentStudent:
+    kicker: "Friend vs. friend"
+    headline: "Your ideas of the perfect school match by {p}%!"
+  labels:
+    parent: "Parent"
+    student: "Child"
+    youParent: "You"
+    otherParent: "Other parent"
+    youStudent: "You"
+    otherStudent: "Friend"
+  same: "Where you agree"
+  sameNone: "This time you didn't pick the same answer on any topic — you'll have plenty to talk about!"
+  diff: "Where you differ"
+  diffNote: "A fun topic for tonight's dinner"
+  diffNone: "You think alike on every topic!"
+
+story:
+  button: "Download for Stories"
+  myType: "My type"
+  match: "match"
+  cta: "Which one are you? Take the quiz:"

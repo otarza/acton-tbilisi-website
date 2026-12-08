@@ -101,6 +101,7 @@ src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every fiel
   faq/ka/*.md                one file per FAQ question (body = answer)
   questions/ka/NNN.md        question of the week archive; highest number = current week (archive page: /questions)
   pages/ka/questions.yaml    weekly-question archive page copy + topic names
+  pages/ka/quiz.yaml         the quiz /quiz (also on the homepage): 9 questions × 2 roles, 4 results, comparison by link
   pages/ka/price.yaml        admissions & fees page /price (fee card, per-day calculator, extras, terms, 4 steps)
   pages/ka/philosophy.md     educational philosophy page /philosophy (frontmatter: SEO, heading, CTA; body = text)
   studios/ka/*.md            age groups (5–7, 8–11, 12–14)
@@ -113,7 +114,7 @@ src/content/                 ← ALL CONTENT (see docs/CONTENT.md for every fiel
   photos.yaml                photo register: id, file, alt, consent
 src/assets/photos/           photo files (referenced by id, never by path)
 src/content.config.ts        the content schema (field names + types). Change docs/CONTENT.md with it.
-src/pages/                   routes: index, about, privacy, price, faq, questions, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
+src/pages/                   routes: index, about, privacy, price, faq, questions, quiz, philosophy, clubs/ (list, [slug]), articles/ (list, [slug], authors/[author]), design-system, 404
 src/components/              home/, about/, articles/, clubs/, shared/, layout/, ui/ (see docs/DESIGN-SYSTEM.md)
 src/lib/articles.ts          article helpers: reading time, author lookup, related articles
 src/lib/accordion.ts         animated FAQ accordion, one question open at a time (/faq and the homepage)
