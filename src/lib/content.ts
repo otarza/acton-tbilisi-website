@@ -17,7 +17,7 @@ type Translatable = Exclude<CollectionKey, 'photos' | 'translations'>;
 /** Folder of each collection under src/content/ (page copy shares pages/). */
 const FOLDER: Record<Translatable, string> = {
   settings: 'settings', homePage: 'pages', aboutPage: 'pages', privacyPage: 'pages', pricePage: 'pages', faqPage: 'pages',
-  questionsPage: 'pages', editorialPages: 'pages', clubsPage: 'pages', articlesPage: 'pages',
+  questionsPage: 'pages', quizPage: 'pages', editorialPages: 'pages', clubsPage: 'pages', articlesPage: 'pages',
   clubs: 'clubs', studios: 'studios', faq: 'faq', questions: 'questions', team: 'team', testimonials: 'testimonials', articles: 'articles',
 };
 
@@ -90,8 +90,8 @@ export async function getSettings(lang: Lang = defaultLang) {
   return (await localize('settings', entry, lang)).data;
 }
 
-type PageKey = 'homePage' | 'aboutPage' | 'privacyPage' | 'pricePage' | 'faqPage' | 'questionsPage' | 'articlesPage' | 'clubsPage';
-const PAGE_FILES: Record<PageKey, string> = { homePage: 'home', aboutPage: 'about', privacyPage: 'privacy', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', articlesPage: 'articles', clubsPage: 'clubs' };
+type PageKey = 'homePage' | 'aboutPage' | 'privacyPage' | 'pricePage' | 'faqPage' | 'questionsPage' | 'quizPage' | 'articlesPage' | 'clubsPage';
+const PAGE_FILES: Record<PageKey, string> = { homePage: 'home', aboutPage: 'about', privacyPage: 'privacy', pricePage: 'price', faqPage: 'faq', questionsPage: 'questions', quizPage: 'quiz', articlesPage: 'articles', clubsPage: 'clubs' };
 
 /** An editorial page text (philosophy) from pages/<lang>/<name>.md, for render(). */
 export async function getEditorial(name: 'philosophy', lang: Lang = defaultLang) {
@@ -110,7 +110,7 @@ export async function getPage<C extends PageKey>(collection: C, lang: Lang = def
 /** Which page-copy file each page uses (path without language prefix). Used for the "page not translated" note. */
 const ROUTE_FILES: Record<string, string> = {
   '/': 'home', '/about': 'about', '/privacy': 'privacy', '/price': 'price', '/faq': 'faq',
-  '/questions': 'questions', '/articles': 'articles', '/clubs': 'clubs', '/philosophy': 'philosophy',
+  '/questions': 'questions', '/quiz': 'quiz', '/articles': 'articles', '/clubs': 'clubs', '/philosophy': 'philosophy',
 };
 
 /** True when the page at `path` (no language prefix) has no translation of its page-copy file in `lang`. */

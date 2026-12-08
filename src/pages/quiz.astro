@@ -1,0 +1,25 @@
+---
+/**
+ * QUIZ (ქვიზი): "What kind of school do you really need?" for parents and learners, with a link-based comparison.
+ * Copy: pages/ka/quiz.yaml   ·   Widget: src/components/quiz/Quiz.astro (also on the homepage, section `fit`)
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Quiz from '@/components/quiz/Quiz.astro';
+import { getPage } from '@/lib/content';
+import { langOf } from '@/i18n/routing';
+const lang = langOf(Astro);
+const q = await getPage('quizPage', lang);
+---
+<BaseLayout title={q.seo.title} description={q.seo.description}>
+  <PageHero slot="hero" label={q.hero.label} title={q.hero.title} lead={q.hero.lead} />
+  <section class="sec bg-sky quiz-sec">
+    <div class="wrap">
+      <Quiz />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .quiz-sec { padding-top: 48px; }
+  @media (max-width: 860px) { .quiz-sec { padding-top: 24px; } }
+</style>

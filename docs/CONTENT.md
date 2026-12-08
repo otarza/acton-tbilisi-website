@@ -29,8 +29,7 @@ forms' spam check, empty = off, see docs/BACKEND.md),
 
 ### `pages/ka/home.yaml` — homepage, in page order
 `seo` (`title`, `description` and `photo` = the picture shown when the link is shared), `hero` (`lead` = list of paragraphs), `marquee`, `honest` (01 quote + 3 values), `studios` (02 heading), `day` (03 schedule),
-`progress` (04 portfolio sample, badges), `fit` (05 "for you / not for you" + quiz with 2 audiences × 4
-questions × exactly 3 options, best answer first), `videos` (06; add `youtubeId` to make a video play),
+`progress` (04 portfolio sample, badges), `fit` (05 quiz section: only `label` + `title`; the quiz itself comes from `pages/ka/quiz.yaml`), `videos` (06; add `youtubeId` to make a video play),
 `testimonials` (07 heading), `trust` (08 cards), `price` (short block: `title`, `text`, `link`, `href` → /price; keeps `id="price"`), `join` (10 steps + form text), `faqPreview`,
 `clubs` (compact block after `day`: `kicker`, `title`, `text`, `link`, `href` → /clubs, 1–3 `photos`; the full catalogue is only on /clubs),
 
@@ -61,6 +60,14 @@ Frontmatter: `seo`, `label`, `title`, `cta` (`title`, `text`, `button`, `href`).
 
 ### `pages/ka/questions.yaml` — weekly-question archive page (/questions)
 `seo`, `hero` (`title` may contain `{n}` = number of archived questions), `topics` (id → name), `cta`.
+
+### `pages/ka/quiz.yaml` — the quiz (/quiz, also the homepage section `fit`)
+`seo` (`title` = also the Facebook / Open Graph title, keep it equal to `hero.title`), `hero`, `start` (role buttons,
+`invite` texts for comparison links), `topics` (exactly 9: `name`, 3 short `stances` for the comparison screen, a `parent`
+and a `student` question with exactly 3 `options` in the order structured → balanced → self-directed; the screen shuffles
+them), `results` (highest first: `min` score of 0–18, `parent`/`student` type `name` + `text`, `fit` = the honest answer
+about Acton shown to parents, with `buttons` `label` + `href`), `result`, `shareText`, `compare` (`{p}` = match %),
+`story` (the 1080×1920 PNG). Comparison works through the link only (`/quiz?from=parent&a=212012221&to=student`), no server.
 
 ### `pages/ka/clubs.yaml` — clubs page + every single club page
 `seo`; `facts` (shared by all clubs: `ages`, `agesText`, `ageMin`/`ageMax` (form age list), `frequency`, `time`,
