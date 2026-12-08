@@ -1,21 +1,19 @@
 ---
 title: "რატომ მივიყვანე ჩემი შვილი Acton Academy-ში"
-description: "ნიკოლის დედა იმაზე, რას არ ეძებდა სკოლაში, რატომ აირჩია ექტონის აკადემია და როგორ შეიცვალა ერთ წელიწადში ნიკოლიც და მთელი ოჯახიც."
+description: "მშობელი იაკო აბაშიშვილი იმაზე, რას არ ეძებდა სკოლაში, რატომ აირჩია ექტონის აკადემია და როგორ შეიცვალა ერთ წელიწადში ნიკოლიც და მთელი ოჯახიც."
 date: 2026-12-07
-author: nikoli-mother   # file name in src/content/team/ka/
+author: iako-abashishvili   # file name in src/content/team/ka/
 topics: [parents, acton]
 cover: nikoli-family-rules
 draft: false
-# Text by Nikoli's mother, from her Word file (აა_პატარა_ნიკოლი.docx, sent by Vakho 2026-12-07), word for word
+# Text by parent Iako Abashishvili (Nikoli's mother), from her Word file (აა_პატარა_ნიკოლი.docx, sent by Vakho 2026-12-07), word for word
 # apart from punctuation (dashes). Title is hers; the bold „მთავარი მიზანი“ became a subheading.
-# The four photos come from the same file and are registered in photos.yaml.
+# Photos come from the same file (her first photo left out at Vakho's request, 2026-12-08) and are registered in photos.yaml.
 layout: editorial
 eyebrow: "მშობლის ჩანაწერები"
 ---
 
 როდესაც შვილი გყავს, ძალიან მალე ხვდები, რომ სკოლის არჩევა მხოლოდ განათლების არჩევა არ არის. ეს არის არჩევანი იმისა, თუ **როგორი ადამიანი გინდა გაიზარდოს**.
-
-![გოგონა ყვითელ კაბაში ბუშტებით ხელში სკოლის კიბეზე დგას](../../../assets/photos/nikoli-stairs.jpg)
 
 ბევრი მშობელი ჯერ კიდევ ეძებს სკოლას, სადაც ბავშვს კარგი ნიშნები ექნება, ბევრ დავალებას შეასრულებს და საუკეთესო აკადემიურ შედეგებს აჩვენებს. მე კი სულ სხვა რამეს ვეძებდი — ალბათ იმიტომ, რომ თავადაც სტანდარტულ სკოლაში გავიზარდე. დღემდე მახსოვს, როგორ შეუძლია ტრადიციულ განათლების სისტემას ბავშვს საკუთარი თავის რწმენა შეურყიოს. მუდმივი შეფასებები, სხვებთან შედარება და შეცდომის დაშვების შიში... წლები დამჭირდა, რომ საკუთარი თავისთვის დამებრუნებინა ის თვითშეფასება, რომელიც ბავშვობაში დავკარგე. სწორედ მაშინ მივხვდი: ჩემს შვილს იგივე გზის გავლა არ უნდა დაჭირვებოდა.
 

@@ -1,11 +1,11 @@
 ---
-name: "ნიკოლის დედა"
-group: contributor   # article author (parent); name not given yet
+name: "იაკო აბაშიშვილი"
+group: contributor   # article author (parent)
 role: "მშობელი"
 isParent: true
 order: 61
 facts: []
-placeholder: true  # name and bio must be confirmed
+placeholder: true  # bio must be confirmed by the person
 ---
 
 ექტონის აკადემიის მოსწავლის, ნიკოლის დედა.
