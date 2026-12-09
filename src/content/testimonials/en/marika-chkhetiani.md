@@ -1,5 +1,5 @@
 ---
-# English translation of testimonials/ka/marika-chkhetiani.md (texts only). Checked against the Georgian 2026-12-04.
+# English translation of testimonials/ka/marika-chkhetiani.md (texts only). Checked against the Georgian 2026-12-09.
 name: "Marika Chkhetiani"
 role: "Biologist"
 ---

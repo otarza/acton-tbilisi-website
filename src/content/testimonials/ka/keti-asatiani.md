@@ -1,9 +1,10 @@
 ---
 name: ქეთი ასათიანი
 role: "მსახიობი"
+photo: "parent-keti-asatiani"  # the parent's own photo, shown in colour
 order: 6
-approved: true   # the parent approved this wording (confirmed by the school 2026-12-04)
+approved: true   # new wording given by the school 2026-12-09
 placeholder: false
 ---
 
-მთლიანად ოჯახი შევიცვალეთ. როცა შვილმა სწავლაზე პასუხისმგებლობა აიღო, ჩვენც სხვანაირად დავიწყეთ ფიქრი.
+დაძალებით სწავლისას ბავშვი მხოლოდ მოკლევადიან ცოდნას იღებს მშობლების, დეიდების და ბიძიებისთვის — ასე ვაზიანებთ მათ ფსიქიკას და ვუკლავთ ყველაზე მთავარს: გააზრებული ცოდნის შეძენის სურვილს.
