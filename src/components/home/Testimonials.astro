@@ -20,66 +20,77 @@ const { num = '07' } = Astro.props as { num?: string };
   <div class="row" style="justify-content: space-between; align-items: flex-end; --row-gap: 20px">
     <SectionHeading num={num} label={h.label} title={h.title} accent={h.accent} />
     <div class="row" style="--row-gap: 10px; align-items: center">
-      <span class="strong-navy" data-count>1 / {items.length}</span>
+      <span class="strong-navy" data-count>1 / {Math.ceil(items.length / 2)}</span>
       <button type="button" class="arrow" aria-label={ui.prev} data-prev>←</button>
       <button type="button" class="arrow arrow--dark" aria-label={ui.next} data-next>→</button>
     </div>
   </div>
-  <div class="row" style="--row-gap: 20px">
-    <div class="quotes" aria-live="polite">
-      {rendered.map((x, i) => (
-        <blockquote class="quote pop" hidden={i !== 0} data-quote={i} data-placeholder={x.data.placeholder || undefined}>
-          <span class="display quote__mark" aria-hidden="true">„</span>
-          <Untranslated entry={x} inline /><div class="display quote__text"><x.Content /></div>
-          <footer class="quote__by"><span class:list={['av', { 'av--mono': x.data.photo?.startsWith('founder-') }]}>{x.data.photo ? <Photo id={x.data.photo} alt="" widths={[88]} sizes="44px" /> : x.data.name.charAt(0)}</span><span><b>{x.data.name}</b><br />{x.data.role}</span></footer>
-        </blockquote>
-      ))}
-    </div>
-    <div class="stack people" style="--stack-gap: 8px" role="tablist">
-      {items.map((x, i) => (
-        <button type="button" class="person" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pick={i}>
-          <span class:list={['av av--sm', { 'av--mono': x.data.photo?.startsWith('founder-') }]}>{x.data.photo ? <Photo id={x.data.photo} alt="" widths={[68]} sizes="34px" /> : x.data.name.charAt(0)}</span>
-          <span><b>{x.data.name}</b><br /><span class="xs">{x.data.role}</span></span>
-        </button>
-      ))}
-    </div>
+  <div class="quotes" aria-live="polite">
+    {rendered.map((x, i) => (
+      <blockquote class="quote" hidden={i > 1} style={`--col: ${(i % 2) + 1}`} data-quote={i} data-placeholder={x.data.placeholder || undefined}>
+        <span class="display quote__mark" aria-hidden="true">„</span>
+        <Untranslated entry={x} inline /><div class="display quote__text"><x.Content /></div>
+        <footer class="quote__by"><span class:list={['av', { 'av--mono': x.data.photo?.startsWith('founder-') }]}>{x.data.photo ? <Photo id={x.data.photo} alt="" widths={[88]} sizes="44px" /> : x.data.name.charAt(0)}</span><span><b>{x.data.name}</b><br />{x.data.role}</span></footer>
+      </blockquote>
+    ))}
   </div>
 </section>
 )}
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-testimonials]')) {
     const quotes = root.querySelectorAll<HTMLElement>('[data-quote]');
-    const picks = root.querySelectorAll<HTMLElement>('[data-pick]');
     const count = root.querySelector('[data-count]')!;
-    let cur = 0;
-    const go = (i: number) => {
-      cur = (i + quotes.length) % quotes.length;
-      quotes.forEach((q, k) => (q.hidden = k !== cur));
-      picks.forEach((p, k) => p.setAttribute('aria-selected', String(k === cur)));
-      count.textContent = `${cur + 1} / ${quotes.length}`;
+    // Two quotes side by side on wide screens, one on phones; the arrows move a whole pair.
+    const wide = window.matchMedia('(min-width: 861px)');
+    const per = () => (wide.matches ? 2 : 1);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const box = root.querySelector<HTMLElement>('.quotes')!;
+    let cur = 0; // index of the first quote shown
+    const go = (i: number, dir = 0) => {
+      const n = per();
+      const last = Math.floor((quotes.length - 1) / n) * n;
+      const prev = cur;
+      cur = i < 0 ? last : i > last ? 0 : Math.floor(i / n) * n;
+      const end = Math.min(cur + n, quotes.length);
+      const shown = (k: number) => k >= cur && k < end;
+      // Carousel: the old cards slide out and the new ones slide in from the side, like one moving strip.
+      const shift = box.offsetWidth + 20; // one strip width + the gap
+      const animate = dir !== 0 && !calm.matches;
+      quotes.forEach((q, k) => {
+        q.getAnimations().forEach((a) => a.finish());
+        const wasShown = k >= prev && k < prev + n;
+        if (shown(k)) {
+          q.hidden = false;
+          if (animate) q.animate([{ transform: `translateX(${dir * shift}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.65, 0, .35, 1)' });
+        } else if (animate && wasShown) {
+          q.animate([{ transform: 'none' }, { transform: `translateX(${-dir * shift}px)` }], { duration: 550, easing: 'cubic-bezier(.65, 0, .35, 1)' }).finished.then(() => (q.hidden = !shown(k)), () => {});
+        } else {
+          q.hidden = true;
+        }
+      });
+      count.textContent = `${cur / n + 1} / ${Math.ceil(quotes.length / n)}`; // pages, not quotes
     };
-    picks.forEach((p) => p.addEventListener('click', () => go(Number(p.dataset.pick))));
-    root.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - 1));
-    root.querySelector('[data-next]')!.addEventListener('click', () => go(cur + 1));
+    wide.addEventListener('change', () => go(cur));
+    go(0);
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - per(), -1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(cur + per(), 1));
   }
 </script>
 <style>
   .arrow { width: var(--tap); height: var(--tap); border-radius: var(--radius-control); border: 1.5px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); cursor: pointer; font-size: 18px; }
   .arrow--dark { background: var(--color-navy); color: var(--color-white); }
-  .quotes { flex: 2 1 520px; display: grid; }
-  .quote { grid-area: 1 / 1; margin: 0; background: var(--color-navy); border-radius: var(--radius-card); padding: 44px; display: flex; flex-direction: column; gap: 20px; min-height: 300px; }
-  .quote[hidden] { display: none; }
+  /* Two columns: each quote sits in its column (--col), all in one row, so the row is as tall as the longest quote. */
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; overflow-x: clip; }
+  .quote { grid-row: 1; grid-column: var(--col); margin: 0; background: var(--color-navy); border-radius: var(--radius-card); padding: 14px 44px 44px; display: flex; flex-direction: column; gap: 20px; }
+  /* Hidden quotes stay in the grid (invisible), so the card is always as tall as the longest quote. */
+  .quote[hidden] { display: flex; visibility: hidden; }
   .quote__mark { color: var(--color-hl) !important; font-size: 80px; line-height: .6; }
-  .quote__text { color: var(--color-white) !important; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.4; }
-  .quote__by { display: flex; align-items: center; gap: 12px; color: var(--color-on-dark); }
+  .quote__text { color: var(--color-white) !important; font-size: var(--text-base); line-height: 1.5; }
+  .quote__by { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: var(--text-base); color: var(--color-on-dark); } /* pinned to the bottom of the card */
   .quote__by b { color: var(--color-white); }
-  .people { flex: 1 1 280px; }
-  .person { display: flex; align-items: center; gap: 12px; min-height: 52px; border-radius: var(--radius-card); padding: 6px 14px; cursor: pointer; font-size: var(--text-sm); border: 2px solid var(--color-track); background: var(--color-white); color: var(--color-ink); text-align: left; }
-  .person[aria-selected="true"] { border-color: var(--color-navy); background: var(--color-bg-sky); color: var(--color-navy); }
-  .av--sm { width: 34px; height: 34px; font-size: 14px; }
   /* Photos are round; founder photos (ids `founder-…`) are black and white, as in the founders list on /about. Parents' photos stay in colour. */
   .av { overflow: hidden; }
   .av :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .av--mono :global(img) { filter: grayscale(1) contrast(1.05); }
-  @media (max-width: 860px) { .quote { padding: 28px; min-height: 0; } .people { display: none; } }
+  @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } .quote { grid-column: 1; padding: 9px 28px 28px; } }
 </style>
