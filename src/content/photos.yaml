@@ -561,3 +561,28 @@
   consent: signed  # enrolled learner (school contract)
   source: "From the parent's Word file (აა_პატარა_ნიკოლი.docx), sent by Vakho 2026-12-07"
   note: body photo in articles/nikoli-why-acton
+- id: parent-ana-midelashvili
+  file: parent-ana-midelashvili.jpg
+  alt: "პორტრეტი: ანა მიდელაშვილი"
+  consent: none-needed
+  source: "Sent by the school for the parent quotes, 2026-12-09 (ana midelashvili.jpg)"
+- id: parent-keti-asatiani
+  file: parent-keti-asatiani.jpg
+  alt: "პორტრეტი: ქეთი ასათიანი"
+  consent: none-needed
+  source: "Sent by the school for the parent quotes, 2026-12-09 (keti asatiani.jpg)"
+- id: parent-iako-abashishvili
+  file: parent-iako-abashishvili.jpg
+  alt: "პორტრეტი: იაკო აბაშიშვილი"
+  consent: none-needed
+  source: "Sent by the school for the parent quotes, 2026-12-09 (iako abashisvili.jpg)"
+- id: parent-sopio-kiknadze
+  file: parent-sopio-kiknadze.jpg
+  alt: "პორტრეტი: სოფიო კიკნაძე"
+  consent: none-needed
+  source: "Sent by the school for the parent quotes, 2026-12-09 (sofia kiknadze.jpg)"
+- id: parent-marika-chkhetiani
+  file: parent-marika-chkhetiani.jpg
+  alt: "ფერადი ფანქრით დახატული პორტრეტი: მარიკა ჩხეტიანი"
+  consent: none-needed
+  source: "Sent by the school for the parent quotes, 2026-12-09 (marika chkhetiani.jpg)"
