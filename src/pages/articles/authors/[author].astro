@@ -9,7 +9,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleCard from '@/components/articles/ArticleCard.astro';
 import AuthorAvatar from '@/components/articles/AuthorAvatar.astro';
 import { getSettings, getPage } from '@/lib/content';
-import { authorPaths, getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl, readMinutes } from '@/lib/articles';
+import { authorPaths, getArticles, cardData, getAuthor, getTopics, authorColor, authorUrl } from '@/lib/articles';
 import { authorFirstName } from '@/i18n/format';
 import { t } from '@/i18n/ui';
 import { langOf } from '@/i18n/routing';
@@ -26,7 +26,6 @@ const { Content: Bio } = await render(person);
 const color = await authorColor(slug, lang);
 const mine = all.filter((a) => a.data.author === slug);
 const cards = await Promise.all(mine.map((a) => cardData(a, lang)));
-const minutes = mine.reduce((s, a) => s + readMinutes(a), 0);
 const topics = (await getTopics(lang)).map((tp) => ({ ...tp, count: cards.filter((c) => c.topics.some((x) => x.key === tp.key)).length })).filter((tp) => tp.count > 0);
 const otherSlugs = [...new Set(all.map((a) => a.data.author))].filter((s) => s !== slug);
 const others = await Promise.all(otherSlugs.map(async (s) => {
@@ -47,11 +46,11 @@ const gen = authorFirstName(person.data.name, lang);
         {person.data.facts.length > 0 && <div class="row" style="--row-gap: 8px">{person.data.facts.map((f) => <span class="auh__fact">{f}</span>)}</div>}
       </div>
     </div>
-    <div class="auh__stats">
-      <div><b class="display">{mine.length}</b><span>{ui.articlesWord}</span></div>
-      <div><b class="display">{minutes}</b><span>{ui.minutesTotal}</span></div>
-      {person.data.since && <div><b class="display auh__since">{person.data.since}</b><span>{ui.atSchool}</span></div>}
-    </div>
+    {person.data.since && (
+      <div class="auh__stats">
+        <div><b class="display auh__since">{person.data.since}</b><span>{ui.atSchool}</span></div>
+      </div>
+    )}
   </div>
 
   <section class="wrap sec stack" style="--stack-gap: 28px" data-author-list>

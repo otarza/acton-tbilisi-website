@@ -5,9 +5,7 @@ role: "დამფუძნებელი · მშობელი"
 photo: "founder-tamta-nartyoshvili"  # the same photo as in the founders list (about.yaml → founders)
 isParent: true
 order: 51
-facts:
-  - "სკოლის თანადამფუძნებელი"
-  - "სკოლის მშობელი"
+facts: []   # the role line already says founder and parent
 placeholder: true  # bio must be confirmed by the person
 ---
 
