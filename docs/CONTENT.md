@@ -73,7 +73,7 @@ about Acton shown to parents, with `buttons` `label` + `href`), `result`, `share
 `seo`; `facts` (shared by all clubs: `ages`, `agesText`, `ageMin`/`ageMax` (form age list), `frequency`, `time`,
 `price` (a number, GEL per club per month: the sign-up form multiplies it), `currency`, `perMonth`, `phone`/`phoneHref`,
 `audience`); `categories` (interest id → name; ids: create | tech | think | move); `days` (5 weekdays, Monday first,
-`short` + `full`); `hero` (+ `facts`, 3 `photos`, `cta`); `steps` (how it works); `list` (filter, view and card labels;
+`short` + `full`); `hero` (+ `facts`, 3 `photos`, `cta`); `list` (filter, view and card labels;
 `{n}` = number of clubs); `join` (sign-up form text; `{n}`, `{clubs}`); `faq` (`title`/`accent` + `pending`: questions
 the school has not answered yet, shown with `placeholder: true`. Confirmed club answers live in `faq/ka/` with
 `category: clubs`, so the assistant can answer them too); `club` (single club page: section titles, the sample
@@ -82,10 +82,10 @@ the school has not answered yet, shown with `placeholder: true`. Confirmed club 
 ### `clubs/ka/<slug>.md` — one after-school club per file (URL `/clubs/<slug>`)
 ```yaml
 name: "რობოტიკა"
-order: 3                     # position everywhere (list, switcher, form)
+order: 3                     # position everywhere (list, form)
 category: tech               # create | tech | bizsport (labels in pages/ka/clubs.yaml → categories)
 summary: "…"                 # card text on /clubs: short (about 100–120 characters, so cards stay even), matching the full text
-icon: "M6 9h12v10H6z …"      # SVG path data, 24×24, stroked line icon
+icon: "M6 9h12v10H6z …"      # SVG path data, 24×24, stroked line icon, centred on 12,12
 colors: { bg: "#E9FDFE", fg: "#00707A" }   # light tile + dark icon/text; check-content requires 4.5:1 contrast
 photo: club-poster-robotics  # optional photo id (square club poster); card crops it 2:1 around the name, club page shows it whole
 days: [1, 3]                 # weekdays it meets: 0 = Monday … 4 = Friday (drives the day filter + weekly schedule)
@@ -95,7 +95,7 @@ draftDetails: true           # activities and gains still drafts (outlined on pr
 activities:                  # "რას აკეთებენ მოსწავლეები" cards
   - { title: "აწყობა", text: "…" }
 gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills
-guide: { name: "…", bio: "…" }   # optional; without it a placeholder guide card is shown
+guide: { name: "…", bio: "…", photo: guide-… }   # optional (photo too: without it the first letter shows); without it a placeholder guide card is shown
 placeholder: true
 ```
 Body (Markdown) = the full description, shown on the club page (the card uses `summary`). The sign-up form on `/clubs#join`

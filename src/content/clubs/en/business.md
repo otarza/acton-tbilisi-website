@@ -7,6 +7,9 @@ activities:
   - { title: "Costs and price", text: "Counting materials and time, and setting a price" }
   - { title: "Market", text: "Selling, talking to customers and counting the result" }
 gains: ["Handling money", "Talking to customers", "Coping with \"no\"", "Team decisions"]
+guide:
+  name: "Marika Verulidze"
+  bio: "Marika has been a guide at Acton Academy since the day we opened. In this club, Marika helps learners discover their talent for entrepreneurship, build a business from scratch, understand the principles of economics and have fun while learning."
 ---
 
 You can explain entrepreneurship to a child from a book. But they will only understand business when, for the first time, they have to ask themselves:

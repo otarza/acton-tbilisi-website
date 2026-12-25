@@ -7,6 +7,9 @@ activities:
   - { title: "Script", text: "Inventing a story and sharing out the roles" }
   - { title: "Premiere", text: "A show for parents and friends" }
 gains: ["Confidence", "Speaking", "Imagination", "A role in a team"]
+guide:
+  name: "Tatia Bakradze"
+  bio: "Tatia is an actor at the Tbilisi State Puppet Theatre. With Tatia's help, children learn acting, speech and puppet making, and they will have several premieres a year. Come and be our guest!"
 ---
 
 You won't find a club like this anywhere else!

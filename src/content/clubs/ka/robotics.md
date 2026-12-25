@@ -1,21 +1,21 @@
 ---
 name: "რობოტიკა"  # confirmed (Vakho, 2026-11-29)
-order: 3
+order: 5
 category: tech
 summary: "პრაქტიკული პროექტებით მოსწავლეები ტექნოლოგიებსა და ინჟინერიას ეცნობიან და ახალ პროდუქტებს იგონებენ."  # card text on /clubs: short, from the full text below
-icon: "M6 9h12v10H6z M12 9V5 M10 4h4 M9.5 13h.01 M14.5 13h.01 M9 16h6 M3 13v3 M21 13v3"
+icon: "M6 9.5h12v10H6z M12 9.5V5.5 M10 4.5h4 M9.5 13.5h.01 M14.5 13.5h.01 M9 16.5h6 M3 13.5v3 M21 13.5v3"
 colors: { bg: "#E9FDFE", fg: "#00707A" }
 photo: club-poster-robotics
-days: [1, 3]  # confirmed weekdays: 0 = Monday … 4 = Friday
+days: []  # not fixed yet: set the weekdays once the group is formed
 ages: "7–12"  # confirmed
-status: active  # active = meets on fixed days; forming = group is being formed, days not fixed yet
+status: forming  # active = meets on fixed days; forming = group is being formed, days not fixed yet
 activities:
   - { title: "აწყობა", text: "დეტალებიდან, ძრავებიდან და სენსორებიდან" }
   - { title: "პროგრამა", text: "ბლოკებით, მერე ტექსტური კოდით" }
   - { title: "გამოწვევა", text: "ლაბირინთი, შეჯიბრი ან დავალება გუნდისთვის" }
 gains: ["ლოგიკური ფიქრი", "მოთმინება", "შეცდომის პოვნა", "გუნდური მუშაობა"]
 # guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
-placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
+placeholder: false  # name, ages, description (card text) confirmed by Vakho 2026-11-29; status changed to forming by the school 2026-12-25
 draftDetails: true  # activities and gains on the club page were drafted for the design: still to be reviewed
 ---
 
