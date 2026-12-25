@@ -76,8 +76,8 @@ about Acton shown to parents, with `buttons` `label` + `href`), `result`, `share
 `short` + `full`); `hero` (+ `facts`, 3 `photos`, `cta`); `list` (filter, view and card labels;
 `{n}` = number of clubs); `join` (sign-up form text; `{n}`, `{clubs}`); `faq` (`title`/`accent` + `pending`: questions
 the school has not answered yet, shown with `placeholder: true`. Confirmed club answers live in `faq/ka/` with
-`category: clubs`, so the assistant can answer them too); `club` (single club page: section titles, the sample
-`timeline`, `groupSize`, facts card labels, related clubs).
+`category: clubs`, so the assistant can answer them too); `club` (single club page: section titles,
+`groupSize`, facts card labels, related clubs).
 
 ### `clubs/ka/<slug>.md` — one after-school club per file (URL `/clubs/<slug>`)
 ```yaml

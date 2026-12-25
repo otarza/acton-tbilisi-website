@@ -83,14 +83,6 @@ club:
   breadcrumb: "Clubs"
   signUp: "Sign up for this club"
   activities: { title: "What", accent: "learners", after: "do" }
-  timeline:
-    title: "One session,"
-    items:
-      - { title: "Gathering", text: "Learners meet up, have a short break and a snack" }
-      - { title: "The day's challenge", text: "The guide asks a question or sets a task. Learners plan how to tackle it" }
-      - { title: "Hands-on work", text: "Working in pairs or as a team" }
-      - { title: "Show and tell", text: "Everyone shows what they made and what they learned" }
-      - { title: "Parents arrive", text: "Pick-up until 18:00. Learners tell their parents what they did today" }
   gains: { title: "What", accent: "learners", after: "take away" }
   guide:
     label: "Club guide"
