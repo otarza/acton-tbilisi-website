@@ -361,7 +361,7 @@ const clubsPage = defineCollection({
       activities: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
       timeline: z.object({ title: z.string(), accent: z.string(), placeholder, items: z.array(z.object({ time: z.string(), title: z.string(), text: z.string() })) }),
       gains: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),
-      guide: z.object({ label: z.string(), emptyName: z.string(), emptyBio: z.string() }),
+      guide: z.object({ label: z.string() }),
       factsTitle: z.string(),
       factLabels: z.object({ ages: z.string(), frequency: z.string(), time: z.string(), days: z.string(), group: z.string(), audience: z.string(), price: z.string() }),
       groupSize: z.object({ value: z.string(), placeholder }),

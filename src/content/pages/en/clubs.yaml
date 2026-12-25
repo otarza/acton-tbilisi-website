@@ -94,8 +94,6 @@ club:
   gains: { title: "What", accent: "learners", after: "take away" }
   guide:
     label: "Club guide"
-    emptyName: "[Guide's name]"
-    emptyBio: "[2–3 sentences: who they are, their experience in this field and why they love working with learners.]"
   factsTitle: "In short"
   factLabels:
     ages: "Ages"

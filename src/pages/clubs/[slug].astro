@@ -77,14 +77,16 @@ const related = relatedClubs(club, all);
         </section>
       )}
 
-      <section class="cguide" data-placeholder={!c.guide || c.placeholder || undefined}>
-        <span class="cguide__av" aria-hidden="true">{c.guide?.photo ? <Photo id={c.guide.photo} alt="" widths={[168, 252]} sizes="84px" /> : c.guide ? c.guide.name.trim()[0] : '?'}</span>
-        <div class="stack" style="--stack-gap: 4px; flex: 1 1 300px">
-          <b class="strong-navy small">{k.guide.label}</b>
-          <b class="display h3">{c.guide?.name ?? k.guide.emptyName}</b>
-          <span class="small">{c.guide?.bio ?? k.guide.emptyBio}</span>
-        </div>
-      </section>
+      {c.guide && (
+        <section class="cguide" data-placeholder={c.placeholder || undefined}>
+          <span class="cguide__av" aria-hidden="true">{c.guide.photo ? <Photo id={c.guide.photo} alt="" widths={[168, 252]} sizes="84px" /> : c.guide.name.trim()[0]}</span>
+          <div class="stack" style="--stack-gap: 4px; flex: 1 1 300px">
+            <b class="strong-navy small">{k.guide.label}</b>
+            <b class="display h3">{c.guide.name}</b>
+            <span class="small">{c.guide.bio}</span>
+          </div>
+        </section>
+      )}
     </div>
 
     <aside class="cside stack" style="--stack-gap: 16px">
