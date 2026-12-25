@@ -95,7 +95,7 @@ draftDetails: true           # activities and gains still drafts (outlined on pr
 activities:                  # "რას აკეთებენ მოსწავლეები" cards
   - { title: "აწყობა", text: "…" }
 gains: ["ლოგიკური ფიქრი", "…"]   # "რას წაიღებს მოსწავლე" pills
-guide: { name: "…", bio: "…", photo: guide-… }   # optional (photo too: without it the first letter shows); without it a placeholder guide card is shown
+guide: { name: "…", bio: "…", photo: guide-… }   # optional (photo too: without it the first letter shows); without it the guide block is hidden
 placeholder: true
 ```
 Body (Markdown) = the full description, shown on the club page (the card uses `summary`). The sign-up form on `/clubs#join`
