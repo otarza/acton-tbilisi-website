@@ -3,7 +3,7 @@ name: "თოჯინების თეატრი"  # confirmed (Vakho, 2026
 order: 2
 category: create
 summary: "პატარები ერთად კითხულობენ ზღაპრებს, ამზადებენ თოჯინებსა და დეკორაციებს და თავად დგამენ საკუთარ წარმოდგენას."  # card text on /clubs: short, from the full text below
-icon: "M5 4h14v7a7 7 0 0 1-14 0z M9 9h.01 M15 9h.01 M9 14c1.5 1.5 4.5 1.5 6 0"
+icon: "M5 5h14v7a7 7 0 0 1-14 0z M9 10h.01 M15 10h.01 M9 15c1.5 1.5 4.5 1.5 6 0"
 colors: { bg: "#F6ECFD", fg: "#6B2C91" }
 photo: club-poster-puppet-theatre
 days: [1, 3]  # confirmed weekdays: 0 = Monday … 4 = Friday
@@ -14,7 +14,10 @@ activities:
   - { title: "სცენარი", text: "იგონებენ ამბავს და ანაწილებენ როლებს" }
   - { title: "პრემიერა", text: "წარმოდგენა მშობლებისა და მეგობრებისთვის" }
 gains: ["თავდაჯერებულობა", "მეტყველება", "ფანტაზია", "გუნდში როლი"]
-# guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
+guide:  # text and photo from the school (Herman, 2026-12-25)
+  name: "თათია ბაქრაძე"
+  bio: "თათია თბილისის თოჯინების სახელმწიფო თეატრის მსახიობია. მისი დახმარებით, ბავშვები სწავლობენ სამსახიობო ხელოვნებას, მეტყველებას, თოჯინების დამზადებას და წელიწადში რამდენიმე პრემიერაც ექნებათ — სტუმრად გელოდებით!"
+  photo: guide-tatia-bakradze
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
 draftDetails: true  # activities and gains on the club page were drafted for the design: still to be reviewed
 ---

@@ -3,7 +3,7 @@ name: "ლაშქრობა"  # from the school's club texts (2026-12-03)
 order: 10
 category: bizsport
 summary: "6-თვიანი კურსი: ნავიგაცია, ამინდის წაკითხვა, აღჭურვილობა და პირველადი დახმარება, ყოველთვიური გასვლებით."  # card text on /clubs: short, from the full text below
-icon: "M3 20l6-10 4 6 2-3 6 7z M9 10l1.5-2.5 M15.5 6.5a1.5 1.5 0 1 0 .01 0"
+icon: "M3 18.75l6-10 4 6 2-3 6 7z M9 8.75l1.5-2.5 M15.5 5.25a1.5 1.5 0 1 0 .01 0"
 colors: { bg: "#E8F4F0", fg: "#1D6650" }
 photo: club-poster-hiking
 days: []  # not fixed yet: set the weekdays once the group is formed

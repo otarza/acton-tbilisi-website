@@ -14,7 +14,10 @@ activities:
   - { title: "დიდი ნამუშევარი", text: "ერთად ვხატავთ კედლის ნახატს, როგორიც ცისარტყელაა" }
   - { title: "გამოფენა", text: "ნამუშევრებს მშობლებს ვაჩვენებთ და ვყვებით მათზე" }
 gains: ["თავისუფალი გამოხატვა", "დაკვირვება", "ნამუშევრის წარდგენა", "ხელის მოტორიკა"]
-# guide: { name: "…", bio: "…" }   # add the club guide here once confirmed
+guide:  # text and photo from the school (Herman, 2026-12-25)
+  name: "თეა გელაშვილი"
+  bio: "თეა კინოს მხატვარია, 12 წელია ბავშვებთან ურთიერთობის და მათთვის ხელოვნების სწავლების გამოცდილება აქვს. მისი მეგზურობით, ბავშვებმა უკვე მოახერხეს საკუთარი თავის უკეთ გამოხატვის, ახალი ტექნიკებისა და ადამიანის ცხოვრებაში ხელოვნების მნიშვნელობის სწავლა."
+  photo: guide-tea-gelashvili
 placeholder: false  # name, ages, days, status and the description (card text) confirmed by Vakho 2026-11-29
 draftDetails: true  # activities and gains on the club page were drafted for the design: still to be reviewed
 ---

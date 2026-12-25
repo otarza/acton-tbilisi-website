@@ -33,16 +33,6 @@ hero:
     - { big: "150 ₾ / month", text: "one club · 300 ₾ for two clubs" }
   cta: "Sign up for a club"
 
-steps:
-  - title: "Choose a club"
-    text: "One or several, depending on what your child is interested in"
-  - title: "Get in touch"
-    text: "Fill in the form or call us: +995 500 50 36 05"
-  - title: "First session"
-    text: "Your child meets the guide and the group, at 16:00"
-  - title: "150 ₾ a month"
-    text: "per club, two sessions a week (for every learner)"
-
 list:
   title: "Choose a club"
   viewCards: "Cards"
@@ -90,7 +80,6 @@ faq:
   pending: []
 
 club:
-  switcher: "Go to another club"
   breadcrumb: "Clubs"
   signUp: "Sign up for this club"
   activities: { title: "What", accent: "learners", after: "do" }

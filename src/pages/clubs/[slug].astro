@@ -1,7 +1,7 @@
 ---
 /**
  * ONE CLUB: /clubs/<file name without .md> (src/content/clubs/ka/).
- * Club switcher, hero (photo or coloured icon tile), activities, a typical session, takeaways, guide,
+ * Hero (photo or coloured icon tile), activities, a typical session, takeaways, guide,
  * sticky facts card with the price, related clubs. Shared facts + copy: src/content/pages/ka/clubs.yaml.
  */
 import Untranslated from '@/components/shared/Untranslated.astro';
@@ -34,15 +34,6 @@ const related = relatedClubs(club, all);
 ---
 <BaseLayout title={`${c.name} · ${p.seo.title}`} description={`${c.name}: ${c.ages} ${t(lang).years}, ${p.facts.frequency}, ${timeLine}, ${p.facts.price} ${p.facts.currency} ${p.facts.perMonth}.`} ogPhoto={c.photo ?? p.hero.photos[0]}>
   <Fragment slot="hero">
-    <div class="wrap">
-      <nav class="csw" aria-label={k.switcher}>
-        {all.map((x) => (
-          <a href={clubUrl(x)} class="csw__chip" style={clubVars(x)} aria-current={x.id === club.id ? 'page' : undefined}>
-            <span class="csw__dot"><ClubIcon d={x.data.icon} size={16} stroke={2.4} /></span>{x.data.name}
-          </a>
-        ))}
-      </nav>
-    </div>
     <section class="wrap row chero" style={`--row-gap: 48px; ${clubVars(club)}`}>
       <div class="stack chero__text" style="--stack-gap: 18px">
         <nav aria-label={ui.breadcrumb} class="crumb"><a href="/clubs">{k.breadcrumb}</a> <span aria-hidden="true">›</span> <span aria-current="page">{c.name}</span></nav>
@@ -87,7 +78,7 @@ const related = relatedClubs(club, all);
       )}
 
       <section class="cguide" data-placeholder={!c.guide || c.placeholder || undefined}>
-        <span class="cguide__av" aria-hidden="true">{c.guide ? c.guide.name.trim()[0] : '?'}</span>
+        <span class="cguide__av" aria-hidden="true">{c.guide?.photo ? <Photo id={c.guide.photo} alt="" widths={[168, 252]} sizes="84px" /> : c.guide ? c.guide.name.trim()[0] : '?'}</span>
         <div class="stack" style="--stack-gap: 4px; flex: 1 1 300px">
           <b class="strong-navy small">{k.guide.label}</b>
           <b class="display h3">{c.guide?.name ?? k.guide.emptyName}</b>
@@ -138,17 +129,11 @@ const related = relatedClubs(club, all);
 </BaseLayout>
 
 <style>
-  .csw { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 14px; scrollbar-width: thin; }
-  .csw__chip { min-height: var(--tap); padding: 0 14px 0 8px; border-radius: var(--radius-pill); border: 2px solid var(--color-navy); background: var(--color-white); color: var(--color-navy); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; flex: none; box-sizing: border-box; }
-  .bg-cyan .csw__chip { color: var(--color-navy); }
-  .csw__chip:hover { background: var(--color-bg-sky); }
-  .csw__chip[aria-current="page"], .bg-cyan .csw .csw__chip[aria-current="page"] { background: var(--color-navy); color: var(--color-white); }
-  .csw__dot { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--club-bg); color: var(--club-fg); }
-
   /* Top-aligned: the full club text is long, the poster stays next to the title. */
   .chero { padding-top: 24px; padding-bottom: 80px; align-items: flex-start; }
   .chero__text { flex: 1 1 520px; min-width: 0; }
   .crumb { font-size: var(--text-sm); font-weight: 700; color: var(--color-navy); }
+  .crumb a { text-decoration: none; }
   .chero__ico { width: 76px; height: 76px; border-radius: 20px; background: var(--color-white); color: var(--club-fg); display: flex; align-items: center; justify-content: center; }
   /* Same size as the footer headline. */
   .chero__h1 { margin: 0; font-size: clamp(36px, 6vw, 44px); line-height: var(--leading-tight); }
@@ -175,7 +160,7 @@ const related = relatedClubs(club, all);
   .cgains li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-weight: 800; font-size: 16px; }
   .cgains svg { color: var(--color-hl); }
   .cguide { display: flex; gap: 20px; align-items: center; background: var(--color-bg-sky); padding: 24px; border-radius: 22px; flex-wrap: wrap; }
-  .cguide__av { width: 84px; height: 84px; border-radius: 50%; background: var(--color-hl); color: var(--color-white); font-weight: var(--weight-display); font-size: 32px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .cguide__av { width: 84px; height: 84px; border-radius: 50%; background: var(--color-hl); color: var(--color-white); font-weight: var(--weight-display); font-size: 32px; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; }
 
   .cside { flex: 0 1 360px; position: sticky; top: 24px; min-width: 0; }
   .cfacts { border: 3px solid var(--color-navy); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; gap: 4px; }

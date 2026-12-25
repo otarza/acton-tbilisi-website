@@ -304,7 +304,6 @@ const clubsPage = defineCollection({
       photos: z.array(photoId).length(3),
       cta: z.string(),
     }),
-    steps: z.array(z.object({ title: z.string(), text: z.string() })),
     list: z.object({
       title: z.string(),
       accent: z.string().default(''),
@@ -357,7 +356,6 @@ const clubsPage = defineCollection({
       pending: z.array(z.object({ q: z.string(), a: z.string(), placeholder })).default([]),
     }),
     club: z.object({
-      switcher: z.string(),
       breadcrumb: z.string(),
       signUp: z.string(),
       activities: z.object({ title: z.string(), accent: z.string(), after: z.string().optional() }),

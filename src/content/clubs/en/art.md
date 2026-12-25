@@ -7,6 +7,9 @@ activities:
   - { title: "A big piece", text: "Together we paint a mural, like a rainbow" }
   - { title: "Exhibition", text: "We show our work to parents and talk about it" }
 gains: ["Free expression", "Observation", "Presenting your work", "Fine motor skills"]
+guide:
+  name: "Tea Gelashvili"
+  bio: "Tea is a film production designer with 12 years of experience working with children and teaching them art. With Tea as their guide, children have already learned to express themselves better, picked up new techniques and discovered why art matters in people's lives."
 ---
 
 The Art and Creativity club will be a space where learners, together with their guide, discover different directions in art, from primitive art all the way to contemporary art.

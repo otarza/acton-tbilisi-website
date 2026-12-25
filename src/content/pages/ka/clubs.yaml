@@ -48,16 +48,6 @@ hero:
   photos: [clubs-art-group, clubs-science, clubs-gamelab]
   cta: "კლუბში ჩაწერა"
 
-steps:
-  - title: "აირჩიეთ კლუბი"
-    text: "ერთი ან რამდენიმე, მოსწავლის ინტერესის მიხედვით"
-  - title: "დაგვიკავშირდით"
-    text: "შეავსეთ ფორმა ან დაგვირეკეთ: +995 500 50 36 05"
-  - title: "პირველი შეხვედრა"
-    text: "მოსწავლე გაიცნობს მეგზურს და ჯგუფს, 16:00 საათზე"
-  - title: "150 ₾ თვეში"
-    text: "თითოეულ კლუბზე, კვირაში ორი შეხვედრა (ყველა მოსწავლისთვის)"
-
 list:
   title: "აირჩიეთ კლუბი"
   viewCards: "ბარათები"
@@ -106,7 +96,6 @@ faq:
 
 # Single club page (/clubs/<club>)
 club:
-  switcher: "სხვა კლუბზე გადასვლა"
   breadcrumb: "კლუბები"
   signUp: "ჩაწერა ამ კლუბში"
   activities: { title: "რას", accent: "აკეთებენ", after: "მოსწავლეები" }

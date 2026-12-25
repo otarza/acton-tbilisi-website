@@ -48,12 +48,6 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
     </div>
   </section>
 
-  <section class="wrap csteps" aria-label={p.hero.cta}>
-    <ol class="grid-auto" style="--min: 240px; --grid-gap: 16px" role="list">
-      {p.steps.map((s, i) => <li class="cstep"><span class="display cstep__n">{i + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
-    </ol>
-  </section>
-
   <section id="all" class="wrap sec stack" style="--stack-gap: 28px" data-clubs-list>
     <div class="row" style="justify-content: space-between; align-items: flex-end; --row-gap: 20px">
       <SectionHeading title={p.list.title} accent={p.list.accent} />
@@ -213,18 +207,12 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   .cphoto--wide { grid-column: span 2; }
   .cphoto--wide :global(img) { object-position: center 30%; }
 
-  .csteps { padding-top: 64px; }
-  .csteps ol { list-style: none; margin: 0; padding: 0; }
-  .cstep { background: var(--color-bg-sky); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
-  .cstep__n { font-size: 40px; line-height: 1; color: var(--color-blue); }
-  .cstep b { color: var(--color-navy); font-size: 19px; }
-
   .cfilters { background: var(--color-bg-sky); border-radius: var(--radius-card); padding: 24px 28px; }
   .cfilters__label { color: var(--color-navy); font-size: var(--text-sm); min-width: 120px; }
   .linkbtn { background: none; border: 0; font: inherit; font-weight: 800; color: var(--color-blue-dark); cursor: pointer; min-height: var(--tap); text-decoration: underline; padding: 0; }
 
   .cgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 24px; }
-  .ccard { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-card); overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  .ccard { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-card); overflow: hidden; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
   .ccard[hidden] { display: none; }
   .ccard:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
   .ccard.is-chosen { border: 3px solid var(--color-navy); }
@@ -241,7 +229,6 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   .cico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--club-bg); color: var(--club-fg); }
   .ccard__name { margin: 0; font-size: 24px; line-height: 1.2; }
   .ccard__name a { color: inherit; text-decoration: none; }
-  .ccard__name a:hover { text-decoration: underline; }
   /* Grows to fill, so the days, facts and buttons line up across a row even when one text is a line longer. */
   .ccard__desc { margin: 0; font-size: 16px; line-height: 1.55; flex: 1; }
   .ccard__days { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -280,7 +267,6 @@ const forming = clubs.filter((c) => c.data.status === 'forming');
   @media (max-width: 860px) {
     .chero { grid-template-columns: 1fr; padding-top: 20px; gap: 28px; }
     .chero__photos { grid-template-rows: 190px 130px; gap: 10px; }
-    .csteps { padding-top: 40px; }
     .cfilters { padding: 18px; }
     .cfilters__label { min-width: 100%; }
   }
